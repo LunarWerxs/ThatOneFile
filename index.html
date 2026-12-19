@@ -38,8 +38,7 @@
     } catch (e) {}
   })(window, document, 'ak_e64e5b5bd149fff6a5376a63e9ceae0874e5');
 </script>
-<style>
-  :root, [data-theme="dark"] {
+<style>  :root, [data-theme="dark"] {
     --bg: #121214;
     --surface: #1a1a1e;
     --surface-2: #222227;
@@ -661,98 +660,6 @@
   </div>
 </footer>
 
-<script>
-(function () {
-  var sun = '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>';
-  var moon = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
-  var themeBtn = document.getElementById('themeBtn');
-  var themeIco = document.getElementById('themeIco');
-  var iframe = document.getElementById('liveApp');
-  var frame = document.getElementById('appFrame');
-  var btnFrameFull = document.getElementById('btnFrameFull');
-  var btnPickFolder = document.getElementById('btnPickFolder');
-  var liveStatusPill = document.getElementById('liveStatusPill');
-  var frameHint = document.getElementById('frameHint');
-
-  function sendApp(msg) {
-    try { if (iframe && iframe.contentWindow) iframe.contentWindow.postMessage(msg, '*'); } catch (e) {}
-  }
-  function getTheme() {
-    return document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
-  }
-  function applyTheme(t, syncApp) {
-    document.documentElement.setAttribute('data-theme', t);
-    try { localStorage.setItem('t1f-theme', t); } catch (e) {}
-    themeIco.innerHTML = t === 'light' ? moon : sun;
-    if (syncApp) sendApp({ type: 't1f:theme', theme: t });
-  }
-  themeIco.innerHTML = getTheme() === 'light' ? moon : sun;
-  themeBtn.addEventListener('click', function () { applyTheme(getTheme() === 'light' ? 'dark' : 'light', true); });
-
-  // Highlight detected OS pill
-  var ua = (navigator.userAgent || '').toLowerCase();
-  var os = ua.indexOf('mac') >= 0 ? 'mac' : (ua.indexOf('linux') >= 0 && ua.indexOf('android') < 0 ? 'linux' : 'win');
-  var pill = document.querySelector('.os-pill[data-os="' + os + '"]');
-  if (pill) pill.classList.add('on');
-
-  // Interactive showcase tabs drive the live embedded browser search directly
-  var tabs = document.querySelectorAll('.tab');
-  tabs.forEach(function (tab) {
-    tab.addEventListener('click', function () {
-      tabs.forEach(function (x) { x.classList.toggle('active', x === tab); });
-      var m = tab.getAttribute('data-mode');
-      if (m === 'dark' || m === 'light' || m === 'oled') {
-        sendApp({ type: 't1f:theme', theme: m });
-        sendApp({ type: 't1f:view', view: 'list' });
-      } else {
-        sendApp({ type: 't1f:view', view: m });
-      }
-    });
-  });
-
-  // Fullscreen expand / minimize toggle (single button inside frame bar)
-  var isFull = false;
-  function setFull(next) {
-    isFull = next;
-    frame.classList.toggle('fullscreen', isFull);
-    document.body.style.overflow = isFull ? 'hidden' : '';
-    btnFrameFull.textContent = isFull ? '⤡ Minimize' : '⤢ Fullscreen';
-    if (isFull) sendApp({ type: 't1f:focus' });
-  }
-  btnFrameFull.addEventListener('click', function () { setFull(!isFull); });
-  if (btnPickFolder) {
-    btnPickFolder.addEventListener('click', function () {
-      sendApp({ type: 't1f:pick' });
-    });
-  }
-  window.addEventListener('message', function (ev) {
-    var d = ev.data;
-    if (!d || typeof d !== 'object') return;
-    if (d.type === 't1f:agent' && d.connected) {
-      if (liveStatusPill) {
-        var n = d.total_files ? Number(d.total_files).toLocaleString() : 'live';
-        liveStatusPill.textContent = '● Live PC Connected (' + n + ' files)';
-        liveStatusPill.classList.add('on');
-      }
-      if (frameHint) frameHint.textContent = '- connected to your local ThatOneFile service';
-    }
-  });
-  document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && isFull) setFull(false);
-  });
-
-  // Click-to-copy syntax chips
-  document.querySelectorAll('.qrow').forEach(function (row) {
-    var span = row.querySelector('span');
-    var orig = span.textContent;
-    row.addEventListener('click', function () {
-      var val = row.getAttribute('data-copy');
-      if (navigator.clipboard) navigator.clipboard.writeText(val).catch(function () {});
-      row.classList.add('copied'); span.textContent = 'Copied!';
-      setTimeout(function () { row.classList.remove('copied'); span.textContent = orig; }, 1100);
-    });
-  });
-})();
-</script>
+<script>(()=>{var n=(l)=>document.getElementById(l);function h(l){let c=document.getElementById(l);if(!c)throw Error(`Missing required element #${l}`);return c}(()=>{let E=n("themeBtn"),s=n("themeIco"),M=h("liveApp"),v=n("appFrame"),a=n("btnFrameFull"),L=n("btnPickFolder"),d=n("liveStatusPill"),m=n("frameHint");function i(e){try{M?.contentWindow?.postMessage(e,"*")}catch{}}function f(){return document.documentElement.getAttribute("data-theme")==="light"?"light":"dark"}function T(e,t){document.documentElement.setAttribute("data-theme",e);try{localStorage.setItem("t1f-theme",e)}catch{}if(s)s.innerHTML=e==="light"?'<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>':'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>';if(t)i({type:"t1f:theme",theme:e})}if(s)s.innerHTML=f()==="light"?'<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>':'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>';E?.addEventListener("click",()=>{T(f()==="light"?"dark":"light",!0)});let u=(navigator.userAgent||"").toLowerCase(),y=u.includes("mac")?"mac":u.includes("linux")&&!u.includes("android")?"linux":"win";document.querySelector(`.os-pill[data-os="${y}"]`)?.classList.add("on");let g=document.querySelectorAll(".tab");g.forEach((e)=>{e.addEventListener("click",()=>{g.forEach((r)=>r.classList.toggle("active",r===e));let t=e.dataset.mode;if(!t)return;if(t==="dark"||t==="light"||t==="oled")i({type:"t1f:theme",theme:t}),i({type:"t1f:view",view:"list"});else i({type:"t1f:view",view:t})})});let o=!1;function p(e){if(o=e,v?.classList.toggle("fullscreen",o),document.body.style.overflow=o?"hidden":"",a)a.textContent=o?"⤡ Minimize":"⤢ Fullscreen";if(o)i({type:"t1f:focus"})}a?.addEventListener("click",()=>p(!o)),L?.addEventListener("click",()=>i({type:"t1f:pick"})),window.addEventListener("message",(e)=>{let t=e.data;if(!t||typeof t!=="object")return;if(t.type==="t1f:agent"&&t.connected){if(d){let r=t.total_files?Number(t.total_files).toLocaleString():"live";d.textContent=`● Live PC Connected (${r} files)`,d.classList.add("on")}if(m)m.textContent="- connected to your local ThatOneFile service"}}),document.addEventListener("keydown",(e)=>{if(e.key==="Escape"&&o)p(!1)}),document.querySelectorAll(".qrow").forEach((e)=>{let t=e.querySelector("span"),r=t?.textContent??"";e.addEventListener("click",()=>{let x=e.dataset.copy??"";if(navigator.clipboard?.writeText(x).catch(()=>{}),e.classList.add("copied"),t)t.textContent="Copied!";setTimeout(()=>{if(e.classList.remove("copied"),t)t.textContent=r},1100)})})})();})();</script>
 </body>
 </html>

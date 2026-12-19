@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
-<title>ThatOneFile: Search</title>
+<title>ThatOneFile — Search</title>
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 <script>
   try {
@@ -345,10 +345,15 @@
   .du-btn:hover { background: var(--bg-hover); }
   .du-btn.on { background: var(--accent-bg); border-color: rgba(74,144,245,.45); color: var(--accent); }
   .tm-tip { position: fixed; z-index: 980; pointer-events: none; display: none; padding: 6px 9px; border-radius: 6px; background: rgba(18,18,22,.92); border: 1px solid var(--border); color: #fff; font-size: 11px; box-shadow: 0 6px 20px rgba(0,0,0,.45); }
+  button:focus-visible, input:focus-visible, select:focus-visible, [tabindex]:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
   @media (max-width: 820px) {
-    .preview, .splitter-v, .sidebar { display: none !important; }
+    .splitter-v { display: none; }
+    .sidebar, .preview { position: fixed; top: 82px; bottom: 26px; z-index: 40; box-shadow: 0 12px 32px rgba(0,0,0,.45); }
+    .sidebar { left: 0; width: min(260px, 82vw); }
+    .preview { right: 0; width: min(300px, 86vw); }
+    .sidebar.hide, .preview.hide { display: none; }
     .tbl-hdr, .row { grid-template-columns: minmax(140px, 1fr) 72px 58px; }
-    .col-path, .col-mod { display: none !important; }
+    .col-path, .col-mod { display: none; }
   }
 </style>
 </head>
@@ -405,10 +410,10 @@
       <button class="vbtn" data-view="grid" title="Thumbnail Grid">
         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3.5" y="3.5" width="7" height="7" rx="1.2"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.2"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.2"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.2"/></svg>
       </button>
-      <button class="vbtn" data-view="split" title="Disk Usage: Split View">
+      <button class="vbtn" data-view="split" title="Disk Usage — Split View">
         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M9 12h12"/></svg>
       </button>
-      <button class="vbtn" data-view="wiztree" title="Disk Usage: WizTree Treemap">
+      <button class="vbtn" data-view="wiztree" title="Disk Usage — WizTree Treemap">
         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="4" width="10" height="9" rx="1"/><rect x="15" y="4" width="6" height="5" rx="1"/><rect x="15" y="11" width="6" height="9" rx="1"/><rect x="3" y="15" width="10" height="5" rx="1"/></svg>
       </button>
     </div>
@@ -501,390 +506,66 @@
   </div>
 </div>
 
-<script>
-(() => {
-  const $ = id => document.getElementById(id);
-  const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-  const params = new URLSearchParams(location.search);
-  const isEmbed = params.get("embed") === "1";
-
-  const IMGS = new Set(["png","jpg","jpeg","gif","webp","bmp","svg","ico","tif","tiff","avif"]);
-  const VIDS = new Set(["mp4","mkv","avi","mov","webm","wmv","m4v"]);
-  const AUDS = new Set(["mp3","wav","flac","ogg","m4a","aac"]);
-  const CODE = new Set(["rs","js","mjs","ts","tsx","jsx","py","go","c","h","cpp","cs","java","html","css","json","toml","yaml","yml","sql","sh","ps1"]);
-  const DOCS = new Set(["pdf","doc","docx","xls","xlsx","ppt","pptx","txt","md","csv"]);
-  const ZIPS = new Set(["zip","7z","rar","tar","gz","iso"]);
-
-  const CHIPS = [
-    ["All", ""],
-    ["Folders", "folder:"],
-    ["Code", "ext:rs;js;ts;tsx;py;html;css;json;toml"],
-    ["Images", "ext:png;jpg;jpeg;webp;svg;gif"],
-    ["Video", "ext:mp4;mkv;mov;webm"],
-    ["Audio", "ext:mp3;wav;flac;m4a"],
-    ["Docs", "ext:pdf;md;txt;docx;xlsx"],
-    ["Today", "dm:today"],
-    ["> 100 MB", "size:>100mb"],
-  ];
-
-  // Crisp inline SVG art data URLs so demo image thumbnails & zoomable preview feel real offline
-  function makeArt(bg1, bg2, accent, label, shape) {
-    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="540" viewBox="0 0 800 540">
-      <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${bg1}"/><stop offset="100%" stop-color="${bg2}"/></linearGradient></defs>
+<script>(()=>{var a=(k)=>document.getElementById(k);function ze(k){let P=document.getElementById(k);if(!P)throw Error(`Missing required element #${k}`);return P}var U=(k)=>document.getElementById(k);var He=(k)=>document.getElementById(k);var v=(k)=>String(k??"").replace(/[&<>"']/g,(P)=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[P]||P);(()=>{let k=new URLSearchParams(location.search),P=k.get("embed")==="1",A=new Set(["png","jpg","jpeg","gif","webp","bmp","svg","ico","tif","tiff","avif"]),V=new Set(["mp4","mkv","avi","mov","webm","wmv","m4v"]),he=new Set(["mp3","wav","flac","ogg","m4a","aac"]),fe=new Set(["rs","js","mjs","ts","tsx","jsx","py","go","c","h","cpp","cs","java","html","css","json","toml","yaml","yml","sql","sh","ps1"]),We=new Set(["pdf","doc","docx","xls","xlsx","ppt","pptx","txt","md","csv"]),ge=new Set(["zip","7z","rar","tar","gz","iso"]),ve=[["All",""],["Folders","folder:"],["Code","ext:rs;js;ts;tsx;py;html;css;json;toml"],["Images","ext:png;jpg;jpeg;webp;svg;gif"],["Video","ext:mp4;mkv;mov;webm"],["Audio","ext:mp3;wav;flac;m4a"],["Docs","ext:pdf;md;txt;docx;xlsx"],["Today","dm:today"],["> 100 MB","size:>100mb"]];function B(e,t,o,l,i){let r=`<svg xmlns="http://www.w3.org/2000/svg" width="800" height="540" viewBox="0 0 800 540">
+      <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${e}"/><stop offset="100%" stop-color="${t}"/></linearGradient></defs>
       <rect width="800" height="540" fill="url(#g)"/>
-      ${shape(accent)}
-      <text x="42" y="492" font-family="Segoe UI,sans-serif" font-size="22" font-weight="600" fill="rgba(255,255,255,0.88)">${label}</text>
-    </svg>`;
-    return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
-  }
-  const DEMO_ART = {
-    arch: makeArt("#132238","#1f3b5c","#4a90f5","System Architecture", a => `<rect x="80" y="90" width="200" height="120" rx="14" fill="rgba(255,255,255,0.08)" stroke="${a}" stroke-width="2"/><rect x="330" y="90" width="180" height="120" rx="14" fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.22)" stroke-width="2"/><rect x="560" y="90" width="160" height="120" rx="14" fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.22)" stroke-width="2"/><rect x="160" y="270" width="480" height="120" rx="14" fill="rgba(74,144,245,0.16)" stroke="${a}" stroke-width="2"/><path d="M180 210v60M420 210v60M640 210v60" stroke="${a}" stroke-width="3" stroke-dasharray="6 6"/>`),
-    coast: makeArt("#0f2027","#2c5364","#60a5fa","Pacific Coast RAW", () => `<circle cx="620" cy="140" r="64" fill="#e0f2fe" opacity="0.88"/><path d="M0 340 Q200 260 400 320 T800 300 L800 540 L0 540 Z" fill="#1e3a5f"/><path d="M0 400 Q240 350 480 410 T800 380 L800 540 L0 540 Z" fill="#0f172a"/>`),
-    ui: makeArt("#18181b","#272730","#4a90f5","ThatOneFile UI Concept", a => `<rect x="70" y="68" width="660" height="370" rx="16" fill="#111115" stroke="#3f3f46" stroke-width="2"/><rect x="96" y="96" width="608" height="44" rx="9" fill="#1e1e26" stroke="${a}" stroke-width="2"/><rect x="96" y="162" width="140" height="248" rx="8" fill="#191920"/><rect x="252" y="162" width="452" height="24" rx="4" fill="#23232e"/><rect x="252" y="198" width="452" height="24" rx="4" fill="rgba(74,144,245,0.22)"/><rect x="252" y="234" width="452" height="24" rx="4" fill="#1a1a22"/><rect x="252" y="270" width="452" height="24" rx="4" fill="#1a1a22"/><rect x="252" y="306" width="452" height="24" rx="4" fill="#1a1a22"/>`),
-    studio: makeArt("#1e1b2e","#2e1f47","#60a5fa","Product Hero Shot", a => `<circle cx="400" cy="240" r="135" fill="none" stroke="${a}" stroke-width="18" opacity="0.85"/><line x1="496" y1="336" x2="600" y2="440" stroke="${a}" stroke-width="20" stroke-linecap="round"/><circle cx="355" cy="195" r="34" fill="rgba(255,255,255,0.14)"/>`),
-    mesh: makeArt("#0b192c","#16324f","#38bdf8","Shader Render 04", a => `<polygon points="400,65 650,210 560,420 240,420 150,210" fill="rgba(56,189,248,0.14)" stroke="${a}" stroke-width="2.5"/><polygon points="400,120 570,225 510,375 290,375 230,225" fill="rgba(74,144,245,0.22)" stroke="#93c5fd" stroke-width="1.5"/>`),
-    desk: makeArt("#1c1f24","#2c323b","#60a5fa","Workspace Photo", () => `<rect x="110" y="120" width="380" height="230" rx="10" fill="#111317" stroke="#4b5563" stroke-width="3"/><rect x="270" y="350" width="60" height="32" fill="#374151"/><rect x="210" y="382" width="180" height="14" rx="6" fill="#4b5563"/><rect x="530" y="180" width="160" height="216" rx="12" fill="#181b20" stroke="#4a90f5" stroke-width="2"/>`),
-  };
+      ${i(o)}
+      <text x="42" y="492" font-family="Segoe UI,sans-serif" font-size="22" font-weight="600" fill="rgba(255,255,255,0.88)">${l}</text>
+    </svg>`;return"data:image/svg+xml;charset=utf-8,"+encodeURIComponent(r)}let q={arch:B("#132238","#1f3b5c","#4a90f5","System Architecture",(e)=>`<rect x="80" y="90" width="200" height="120" rx="14" fill="rgba(255,255,255,0.08)" stroke="${e}" stroke-width="2"/><rect x="330" y="90" width="180" height="120" rx="14" fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.22)" stroke-width="2"/><rect x="560" y="90" width="160" height="120" rx="14" fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.22)" stroke-width="2"/><rect x="160" y="270" width="480" height="120" rx="14" fill="rgba(74,144,245,0.16)" stroke="${e}" stroke-width="2"/><path d="M180 210v60M420 210v60M640 210v60" stroke="${e}" stroke-width="3" stroke-dasharray="6 6"/>`),coast:B("#0f2027","#2c5364","#60a5fa","Pacific Coast RAW",()=>'<circle cx="620" cy="140" r="64" fill="#e0f2fe" opacity="0.88"/><path d="M0 340 Q200 260 400 320 T800 300 L800 540 L0 540 Z" fill="#1e3a5f"/><path d="M0 400 Q240 350 480 410 T800 380 L800 540 L0 540 Z" fill="#0f172a"/>'),ui:B("#18181b","#272730","#4a90f5","ThatOneFile UI Concept",(e)=>`<rect x="70" y="68" width="660" height="370" rx="16" fill="#111115" stroke="#3f3f46" stroke-width="2"/><rect x="96" y="96" width="608" height="44" rx="9" fill="#1e1e26" stroke="${e}" stroke-width="2"/><rect x="96" y="162" width="140" height="248" rx="8" fill="#191920"/><rect x="252" y="162" width="452" height="24" rx="4" fill="#23232e"/><rect x="252" y="198" width="452" height="24" rx="4" fill="rgba(74,144,245,0.22)"/><rect x="252" y="234" width="452" height="24" rx="4" fill="#1a1a22"/><rect x="252" y="270" width="452" height="24" rx="4" fill="#1a1a22"/><rect x="252" y="306" width="452" height="24" rx="4" fill="#1a1a22"/>`),studio:B("#1e1b2e","#2e1f47","#60a5fa","Product Hero Shot",(e)=>`<circle cx="400" cy="240" r="135" fill="none" stroke="${e}" stroke-width="18" opacity="0.85"/><line x1="496" y1="336" x2="600" y2="440" stroke="${e}" stroke-width="20" stroke-linecap="round"/><circle cx="355" cy="195" r="34" fill="rgba(255,255,255,0.14)"/>`),mesh:B("#0b192c","#16324f","#38bdf8","Shader Render 04",(e)=>`<polygon points="400,65 650,210 560,420 240,420 150,210" fill="rgba(56,189,248,0.14)" stroke="${e}" stroke-width="2.5"/><polygon points="400,120 570,225 510,375 290,375 230,225" fill="rgba(74,144,245,0.22)" stroke="#93c5fd" stroke-width="1.5"/>`),desk:B("#1c1f24","#2c323b","#60a5fa","Workspace Photo",()=>'<rect x="110" y="120" width="380" height="230" rx="10" fill="#111317" stroke="#4b5563" stroke-width="3"/><rect x="270" y="350" width="60" height="32" fill="#374151"/><rect x="210" y="382" width="180" height="14" rx="6" fill="#4b5563"/><rect x="530" y="180" width="160" height="216" rx="12" fill="#181b20" stroke="#4a90f5" stroke-width="2"/>')};function z(e){if(!e||e<=0)return"";if(e>=1099511627776)return(e/1099511627776).toFixed(2)+" TB";if(e>=1073741824)return(e/1073741824).toFixed(2)+" GB";if(e>=1048576)return(e/1048576).toFixed(1)+" MB";if(e>=1024)return(e/1024).toFixed(1)+" KB";return e+" B"}function O(e){if(!e)return"—";let t=new Date(e);if(isNaN(t.getTime()))return"—";let o=(l)=>String(l).padStart(2,"0");return`${t.getFullYear()}-${o(t.getMonth()+1)}-${o(t.getDate())} ${o(t.getHours())}:${o(t.getMinutes())}`}function be(e){let t=String(e||"").replace(/[\\/]+$/,""),o=Math.max(t.lastIndexOf("\\"),t.lastIndexOf("/"));return o<0?"":o<=2&&t[1]===":"?t.slice(0,o+1):t.slice(0,o)}function Ie(e,t){if(t)return"File Folder";return{jpg:"JPEG Image",jpeg:"JPEG Image",png:"PNG Image",svg:"SVG Vector",webp:"WebP Image",gif:"GIF Image",mp4:"MP4 Video",mkv:"MKV Video",mov:"QuickTime Video",wav:"WAV Audio",flac:"FLAC Audio",mp3:"MP3 Audio",rs:"Rust Source",ts:"TypeScript Source",js:"JavaScript Source",py:"Python Script",html:"HTML Document",toml:"TOML File",md:"Markdown Doc",pdf:"PDF Document",xlsx:"Excel Spreadsheet",csv:"CSV Spreadsheet",zip:"ZIP Archive",gz:"GZip Archive",iso:"Disc Image",exe:"Application"}[e]||(e?e.toUpperCase()+" File":"File")}let u=Date.now(),D=36e5,w=864e5,m=(e,t,o,l,i={})=>{let r=!!i.is_dir,h=r?"":e.includes(".")?(e.split(".").pop()||"").toLowerCase():"";return{name:e,path:t,full_path:t?t.endsWith("\\")?t+e:t+"\\"+e:e,size:r?0:o,is_dir:r,ext:h,mtime_ms:l,created_ms:l-14*w,modified:O(l),demoThumb:i.thumb||null,demoText:i.text||null,w:i.w||null,h:i.h||null,clutter:!!i.clutter,hot:!!i.hot}};function te(){return[m("ThatOneFile_T1F","D:\\Projects",0,u-2*D,{is_dir:!0,hot:!0}),m("fast_walk.rs","D:\\Projects\\ThatOneFile_T1F\\app\\crates\\t1f-index\\src",28410,u-1*D,{hot:!0,text:`// Parallel 3-tier NTFS / Unix directory walker
+pub fn walk_volume_tiered(root: &Path, opts: &WalkOptions) -> Vec<Entry> {
+    // Tier 1: user folders first
+    // Tier 2: system folders deferred
+    // Tier 3: massive caches last
+    rayon::scope(|s| scan_children(root, opts, s))
+}`}),m("webview_ui.rs","D:\\Projects\\ThatOneFile_T1F\\app\\apps\\t1f\\src",26840,u-12e5,{hot:!0,text:`// Unified cross-platform WebView host (wry + tao)
+// Warm persistent STA shell worker keeps Open / Open Folder instant.
+#[cfg(windows)]
+crate::shell::warm_shell_worker();`}),m("shell.rs","D:\\Projects\\ThatOneFile_T1F\\app\\apps\\t1f\\src",44210,u-72e4,{text:`// Two-PIDL SHOpenFolderAndSelectItems + ShellExecuteExW direct open
+pub fn dispatch_reveal(path: String) {
+    let _ = shell_sender().send(ShellWork::Reveal(path));
+}`}),m("app.html","D:\\Projects\\ThatOneFile_T1F\\app\\assets\\ui",118420,u-9e5,{text:`<!-- Unified ThatOneFile UI: List, Grid, TreeSize Split, WizTree Map -->
+<div id="app" data-theme="dark">…</div>`}),m("smart_rank.rs","D:\\Projects\\ThatOneFile_T1F\\app\\crates\\t1f-index\\src",14920,u-3*w,{text:`// Lightweight heuristic scoring for Smart Top Picks
+pub fn score_candidate(entry: &Entry, query: &str) -> i32 { /* ... */ 0 }`}),m("Cargo.toml","D:\\Projects\\ThatOneFile_T1F\\app",3120,u-5*D,{text:`[workspace]
+members = ["crates/t1f-query", "crates/t1f-ntfs", "crates/t1f-index", "crates/t1f-store", "apps/t1f"]
 
-  const now = Date.now(), H = 3600e3, D = 86400e3;
-  const demoEntry = (name, dir, size, mtime_ms, opts = {}) => {
-    const is_dir = !!opts.is_dir;
-    const ext = is_dir ? "" : (name.includes(".") ? name.split(".").pop().toLowerCase() : "");
-    return {
-      name, path: dir, full_path: dir ? (dir.endsWith("\\") ? dir + name : dir + "\\" + name) : name,
-      size: is_dir ? 0 : size, is_dir, ext, mtime_ms, created_ms: mtime_ms - 14 * D,
-      modified: fmtDate(mtime_ms), demoThumb: opts.thumb || null, demoText: opts.text || null,
-      w: opts.w || null, h: opts.h || null, clutter: !!opts.clutter, hot: !!opts.hot,
-    };
-  };
-
-  function buildDemoFiles() {
-    return [
-      demoEntry("ThatOneFile_T1F", "D:\\Projects", 0, now - 2*H, { is_dir: true, hot: true }),
-      demoEntry("fast_walk.rs", "D:\\Projects\\ThatOneFile_T1F\\app\\crates\\t1f-index\\src", 28410, now - 1*H, { hot: true, text: `// Parallel 3-tier NTFS / Unix directory walker\npub fn walk_volume_tiered(root: &Path, opts: &WalkOptions) -> Vec<Entry> {\n    // Tier 1: user folders first\n    // Tier 2: system folders deferred\n    // Tier 3: massive caches last\n    rayon::scope(|s| scan_children(root, opts, s))\n}` }),
-      demoEntry("webview_ui.rs", "D:\\Projects\\ThatOneFile_T1F\\app\\apps\\t1f\\src", 26840, now - 20*60e3, { hot: true, text: `// Unified cross-platform WebView host (wry + tao)\n// Warm persistent STA shell worker keeps Open / Open Folder instant.\n#[cfg(windows)]\ncrate::shell::warm_shell_worker();` }),
-      demoEntry("shell.rs", "D:\\Projects\\ThatOneFile_T1F\\app\\apps\\t1f\\src", 44210, now - 12*60e3, { text: `// Two-PIDL SHOpenFolderAndSelectItems + ShellExecuteExW direct open\npub fn dispatch_reveal(path: String) {\n    let _ = shell_sender().send(ShellWork::Reveal(path));\n}` }),
-      demoEntry("app.html", "D:\\Projects\\ThatOneFile_T1F\\app\\assets\\ui", 118420, now - 15*60e3, { text: `<!-- Unified ThatOneFile UI: List, Grid, TreeSize Split, WizTree Map -->\n<div id="app" data-theme="dark">…</div>` }),
-      demoEntry("smart_rank.rs", "D:\\Projects\\ThatOneFile_T1F\\app\\crates\\t1f-index\\src", 14920, now - 3*D, { text: `// Lightweight heuristic scoring for Smart Top Picks\npub fn score_candidate(entry: &Entry, query: &str) -> i32 { /* ... */ 0 }` }),
-      demoEntry("Cargo.toml", "D:\\Projects\\ThatOneFile_T1F\\app", 3120, now - 5*H, { text: `[workspace]\nmembers = ["crates/t1f-query", "crates/t1f-ntfs", "crates/t1f-index", "crates/t1f-store", "apps/t1f"]\n\n[profile.release]\nlto = "fat"\ncodegen-units = 1` }),
-      demoEntry("ui-concept-dark.png", "D:\\Projects\\ThatOneFile_T1F\\design", 642880, now - 2*H, { thumb: DEMO_ART.ui, w: 1600, h: 1080, hot: true }),
-      demoEntry("hero-logo-render.png", "D:\\Projects\\ThatOneFile_T1F\\design", 482120, now - 4*H, { thumb: DEMO_ART.studio, w: 1600, h: 1080 }),
-      demoEntry("architecture-map.png", "D:\\Projects\\ThatOneFile_T1F\\docs", 519240, now - 1*D, { thumb: DEMO_ART.arch, w: 1600, h: 1080 }),
-      demoEntry("pacific-coast-raw.jpg", "E:\\Photos\\2026\\Trip", 8421300, now - 6*D, { thumb: DEMO_ART.coast, w: 4032, h: 2720 }),
-      demoEntry("shader-render-04.png", "D:\\Assets\\3D", 3120400, now - 2*D, { thumb: DEMO_ART.mesh, w: 2560, h: 1728 }),
-      demoEntry("workspace-setup.jpg", "E:\\Photos\\2026\\Studio", 4281900, now - 5*D, { thumb: DEMO_ART.desk, w: 3840, h: 2592 }),
-      demoEntry("launch-trailer-4k.mp4", "E:\\Videos\\Exports", 2_480_000_000, now - 1*D),
-      demoEntry("product-demo-cut3.mp4", "E:\\Videos\\Exports", 1_120_000_000, now - 3*D),
-      demoEntry("podcast-ep42-master.mkv", "E:\\Videos\\Raw", 4_350_000_000, now - 8*D),
-      demoEntry("drone-footage-bay.mov", "E:\\Videos\\Raw", 3_190_000_000, now - 14*D),
-      demoEntry("ambient-loop-v2.wav", "E:\\Audio\\Stems", 148_200_000, now - 4*D),
-      demoEntry("intro-synth-mix.flac", "E:\\Audio\\Stems", 62_400_000, now - 7*D),
-      demoEntry("voiceover-clean.mp3", "E:\\Audio\\Final", 18_600_000, now - 2*H),
-      demoEntry("Release-Checklist.md", "D:\\Projects\\ThatOneFile_T1F\\docs", 5420, now - 3*H, { text: `# ThatOneFile v0.5.0 Release Checklist\n- [x] Warm STA shell worker\n- [x] Ed25519 signed updates\n- [x] Live browser search\n- [x] WizTree treemap + TreeSize split` }),
-      demoEntry("Q4-Revenue-Summary.xlsx", "C:\\Users\\Demo\\Documents", 482100, now - 2*D),
-      demoEntry("Hardware-Benchmarks.csv", "D:\\Projects\\ThatOneFile_T1F\\docs", 18420, now - 1*H, { text: `app,query_ms,install_mb,burst_stall\nThatOneFile,9.4,2.6,none\nEverything 1.5,8.9,3.2,medium\nPowerToys Run,185,290,high\nWindows Search,420,system,high` }),
-      demoEntry("Installer-Spec.pdf", "C:\\Users\\Demo\\Documents", 1_240_000, now - 10*D),
-      demoEntry("backup-2026-12.zip", "E:\\Archives", 6_420_000_000, now - 9*D),
-      demoEntry("old-datasets.tar.gz", "E:\\Archives", 5_180_000_000, now - 20*D),
-      demoEntry("ThatOneFile.exe", "D:\\Projects\\ThatOneFile_T1F", 2_606_592, now - 30*60e3, { hot: true }),
-      demoEntry("Windows-11-ISO.iso", "C:\\Users\\Demo\\Downloads", 5_840_000_000, now - 30*D),
-      demoEntry("SteamLibrary", "D:\\Games", 0, now - 5*D, { is_dir: true }),
-      demoEntry("elden-ring-pack.pak", "D:\\Games\\SteamLibrary\\steamapps", 14_200_000_000, now - 12*D),
-      demoEntry("pagefile.sys", "C:\\", 8_589_934_592, now - 1*H, { clutter: true }),
-      demoEntry("Photos", "E:\\", 0, now - 5*D, { is_dir: true }),
-      demoEntry("Videos", "E:\\", 0, now - 1*D, { is_dir: true }),
-      demoEntry("Documents", "C:\\Users\\Demo", 0, now - 2*D, { is_dir: true }),
-      demoEntry("index.js", "D:\\Projects\\ThatOneFile_T1F\\node_modules\\some-cache", 9840, now - 15*D, { clutter: true, text: "// Clutter item hidden by default when Hide Clutter is ON" }),
-      demoEntry("build-artifact.o", "D:\\Projects\\ThatOneFile_T1F\\target\\debug\\deps", 42_100_000, now - 3*H, { clutter: true }),
-      demoEntry("tmp-extract-9182.tmp", "C:\\Users\\Demo\\AppData\\Local\\Temp", 184_000_000, now - 4*H, { clutter: true }),
-      demoEntry("ntfs-journal.log", "C:\\Windows\\System32\\winevt", 28_400_000, now - 1*H, { clutter: true }),
-      demoEntry("main.py", "D:\\Projects\\Tools\\bench", 6820, now - 2*D, { text: `import time, subprocess\n# Run 100k file burst test against search indexers\n` }),
-      demoEntry("query-parser.ts", "D:\\Projects\\WebApp\\src", 11240, now - 1*D, { text: `export function parseQuery(raw: string) {\n  return raw.trim().split(/\\s+/);\n}` }),
-    ];
-  }
-
-  function fmtSize(b) {
-    if (!b || b <= 0) return "";
-    if (b >= 1099511627776) return (b / 1099511627776).toFixed(2) + " TB";
-    if (b >= 1073741824) return (b / 1073741824).toFixed(2) + " GB";
-    if (b >= 1048576) return (b / 1048576).toFixed(1) + " MB";
-    if (b >= 1024) return (b / 1024).toFixed(1) + " KB";
-    return b + " B";
-  }
-  function fmtDate(ms) {
-    if (!ms) return "-";
-    const d = new Date(ms); if (isNaN(d.getTime())) return "-";
-    const p = n => String(n).padStart(2, "0");
-    return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`;
-  }
-  function fmtFiletime(ft) { return ft ? fmtDate((ft - 116444736000000000) / 10000) : "-"; }
-  function parentDirOf(p) {
-    const s = String(p || "").replace(/[\\/]+$/, "");
-    const i = Math.max(s.lastIndexOf("\\"), s.lastIndexOf("/"));
-    return i < 0 ? "" : (i <= 2 && s[1] === ":" ? s.slice(0, i + 1) : s.slice(0, i));
-  }
-  function friendlyType(ext, isDir) {
-    if (isDir) return "File Folder";
-    const m = { jpg:"JPEG Image", jpeg:"JPEG Image", png:"PNG Image", svg:"SVG Vector", webp:"WebP Image", gif:"GIF Image", mp4:"MP4 Video", mkv:"MKV Video", mov:"QuickTime Video", wav:"WAV Audio", flac:"FLAC Audio", mp3:"MP3 Audio", rs:"Rust Source", ts:"TypeScript Source", js:"JavaScript Source", py:"Python Script", html:"HTML Document", toml:"TOML File", md:"Markdown Doc", pdf:"PDF Document", xlsx:"Excel Spreadsheet", csv:"CSV Spreadsheet", zip:"ZIP Archive", gz:"GZip Archive", iso:"Disc Image", exe:"Application" };
-    return m[ext] || (ext ? ext.toUpperCase() + " File" : "File");
-  }
-
-  const st = {
-    mode: "demo", // demo | browser | agent
-    agentBase: "http://127.0.0.1:17420",
-    files: buildDemoFiles(),
-    hits: [],
-    sel: 0,
-    scope: "",
-    chip: 0,
-    view: params.get("view") || "list",
-    duTab: "pie",
-    duPath: "",
-    sortCol: 0,
-    sortAsc: true,
-    smart: true,
-    clean: true,
-    gridOverlay: false,
-    gridCompact: false,
-    theme: document.documentElement.getAttribute("data-theme") || "dark",
-    agentDrives: [],
-    duData: null,
-  };
-
-  function setTheme(t) {
-    if (!["dark","light","oled"].includes(t)) return;
-    st.theme = t;
-    document.documentElement.setAttribute("data-theme", t);
-    try { localStorage.setItem("t1f-theme", t); } catch {}
-    if (st.view === "split" || st.view === "wiztree") renderDU();
-  }
-
-  function renderChips() {
-    const bar = $("chips");
-    const pill = $("chipPill");
-    bar.innerHTML = "";
-    bar.appendChild(pill);
-    CHIPS.forEach(([label], idx) => {
-      const b = document.createElement("button");
-      b.className = "chip" + (idx === st.chip ? " on" : "");
-      b.textContent = label;
-      b.onclick = () => { st.chip = idx; renderChips(); runSearch(); };
-      bar.appendChild(b);
-    });
-    requestAnimationFrame(() => {
-      const active = bar.querySelector(".chip.on");
-      if (active) { pill.style.width = active.offsetWidth + "px"; pill.style.transform = `translateX(${active.offsetLeft}px)`; }
-    });
-  }
-
-  function renderSidebar() {
-    const el = $("sbDrives");
-    if (st.mode === "agent" && st.agentDrives.length) {
-      el.innerHTML = `<div class="sb-item${st.scope===""?" on":""}" data-p=""><span>All Drives</span></div>` +
-        st.agentDrives.map(d => `<div class="sb-item${st.scope===d.prefix?" on":""}" data-p="${esc(d.prefix)}"><span>${esc(d.prefix)}</span><span class="sb-cnt">${Number(d.indexed_count||0).toLocaleString()}</span></div>`).join("");
-    } else {
-      const counts = new Map();
-      for (const f of st.files) {
-        if (st.clean && f.clutter) continue;
-        const m = String(f.full_path).match(/^([A-Za-z]:\\)/);
-        const root = m ? m[1].toUpperCase() : "Folder";
-        counts.set(root, (counts.get(root) || 0) + 1);
-      }
-      const total = [...counts.values()].reduce((a, b) => a + b, 0);
-      el.innerHTML = `<div class="sb-item${st.scope===""?" on":""}" data-p=""><span>All Drives</span><span class="sb-cnt">${total}</span></div>` +
-        [...counts.entries()].sort().map(([k, v]) => `<div class="sb-item${st.scope===k?" on":""}" data-p="${esc(k)}"><span>${esc(k)}</span><span class="sb-cnt">${v}</span></div>`).join("");
-    }
-    el.onclick = e => {
-      const it = e.target.closest(".sb-item"); if (!it) return;
-      st.scope = it.dataset.p;
-      renderSidebar();
-      runSearch();
-    };
-  }
-
-  function parseSize(raw) {
-    const m = raw.toLowerCase().match(/^([\d.]+)\s*(b|kb|k|mb|m|gb|g|tb|t)?$/);
-    if (!m) return null;
-    const mult = { "":1, b:1, k:1024, kb:1024, m:1048576, mb:1048576, g:1073741824, gb:1073741824, t:1099511627776, tb:1099511627776 }[m[2] || ""] || 1;
-    return parseFloat(m[1]) * mult;
-  }
-
-  function matchesLocal(f, fullQ) {
-    if (st.clean && f.clutter) return false;
-    if (st.scope && !f.full_path.toLowerCase().startsWith(st.scope.toLowerCase())) return false;
-    if (!fullQ) return true;
-    const toks = fullQ.trim().split(/\s+/).filter(Boolean);
-    return toks.every(tok => {
-      const tl = tok.toLowerCase();
-      if (tl === "folder:" || tl === "dir:") return !!f.is_dir;
-      if (tl === "file:") return !f.is_dir;
-      if (tl.startsWith("ext:")) return !f.is_dir && tl.slice(4).split(";").includes((f.ext || "").toLowerCase());
-      if (tl.startsWith("size:>")) { const v = parseSize(tl.slice(6)); return v != null && f.size > v; }
-      if (tl.startsWith("size:<")) { const v = parseSize(tl.slice(6)); return v != null && f.size < v; }
-      if (tl === "dm:today") { const s = new Date(); s.setHours(0,0,0,0); return (f.mtime_ms || 0) >= s.getTime(); }
-      if (tl.startsWith("path:")) return f.full_path.toLowerCase().includes(tl.slice(5));
-      return f.name.toLowerCase().includes(tl) || f.full_path.toLowerCase().includes(tl);
-    });
-  }
-
-  function highlight(text, q) {
-    const safe = esc(text);
-    const terms = q.trim().split(/\s+/).filter(t => t && !t.includes(":") && t.length > 1);
-    if (!terms.length) return safe;
-    const rx = new RegExp("(" + terms.map(t => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|") + ")", "ig");
-    return safe.replace(rx, "<mark>$1</mark>");
-  }
-
-  async function runSearch() {
-    const rawQ = $("q").value;
-    $("clrBtn").classList.toggle("show", rawQ.trim().length > 0);
-    const preset = CHIPS[st.chip][1];
-    const fullQ = [preset, rawQ.trim()].filter(Boolean).join(" ");
-    const t0 = performance.now();
-
-    if (st.mode === "agent") {
-      try {
-        const qs = new URLSearchParams({ q: fullQ, limit: "200", sort: String(st.sortCol), asc: st.sortAsc ? "1" : "0", smart: st.smart ? "1" : "0", omit: st.clean ? "1" : "0" });
-        if (st.scope) qs.set("scope", st.scope);
-        const r = await fetch(`${st.agentBase}/search?${qs}`);
-        const d = await r.json();
-        st.hits = (d.items || []).map(x => ({
-          ...x, mtime_ms: x.modified_ms || 0, created_ms: 0,
-        }));
-        st.sel = st.hits.length ? 0 : -1;
-        const ms = d.elapsed_ms != null ? d.elapsed_ms.toFixed(1) : (performance.now() - t0).toFixed(1);
-        $("cntPill").textContent = Number(d.total || st.hits.length).toLocaleString();
-        $("cntPill").classList.toggle("show", !!(rawQ.trim() || preset || st.scope));
-        $("sText").textContent = `Live PC · ${Number(d.total || st.hits.length).toLocaleString()} matches (${ms} ms)`;
-      } catch {
-        st.mode = "demo";
-        st.files = buildDemoFiles();
-      }
-    }
-    if (st.mode !== "agent") {
-      let arr = st.files.filter(f => matchesLocal(f, fullQ));
-      arr.sort((a, b) => {
-        if (st.smart && rawQ.trim()) {
-          const ah = a.hot ? 1 : 0, bh = b.hot ? 1 : 0;
-          if (ah !== bh) return bh - ah;
-        }
-        if (st.sortCol === 0 && a.is_dir !== b.is_dir) return a.is_dir ? -1 : 1;
-        let d = 0;
-        if (st.sortCol === 0) d = a.name.localeCompare(b.name);
-        else if (st.sortCol === 1) d = a.path.localeCompare(b.path);
-        else if (st.sortCol === 2) d = (a.size || 0) - (b.size || 0);
-        else if (st.sortCol === 3) d = (a.mtime_ms || 0) - (b.mtime_ms || 0);
-        else d = (a.ext || "").localeCompare(b.ext || "");
-        return st.sortAsc ? d : -d;
-      });
-      st.hits = arr;
-      st.sel = arr.length ? Math.min(Math.max(st.sel, 0), arr.length - 1) : -1;
-      const ms = (performance.now() - t0).toFixed(1);
-      $("cntPill").textContent = arr.length.toLocaleString();
-      $("cntPill").classList.toggle("show", !!(rawQ.trim() || preset || st.scope));
-      const lbl = st.mode === "browser" ? "Browser Index" : "Interactive Demo";
-      $("sText").textContent = `${lbl} · ${arr.length.toLocaleString()} items (${ms} ms)`;
-      $("sDot").className = st.mode === "browser" ? "dot" : "dot demo";
-    }
-    renderHits();
-    if (st.view === "split" || st.view === "wiztree") renderDU();
-  }
-
-  function fileIconClass(f) {
-    if (f.is_dir) return ["DIR", "ico-dir"];
-    const e = (f.ext || "").toLowerCase();
-    if (IMGS.has(e)) return ["IMG", "ico-img"];
-    if (CODE.has(e)) return ["&lt;/&gt;", "ico-code"];
-    if (VIDS.has(e)) return ["VID", "ico-vid"];
-    if (AUDS.has(e)) return ["AUD", "ico-aud"];
-    if (ZIPS.has(e)) return ["ZIP", "ico-zip"];
-    return ["DOC", "ico-doc"];
-  }
-
-  function thumbUrlFor(f) {
-    if (st.mode === "agent") return `${st.agentBase}/file/thumb?path=${encodeURIComponent(f.full_path)}&size=320`;
-    if (f.demoThumb) return f.demoThumb;
-    if (f.blobUrl && IMGS.has(f.ext)) return f.blobUrl;
-    return null;
-  }
-
-  function rawUrlFor(f) {
-    if (st.mode === "agent") return `${st.agentBase}/file/raw?path=${encodeURIComponent(f.full_path)}`;
-    if (f.demoThumb) return f.demoThumb;
-    if (f.blobUrl) return f.blobUrl;
-    return null;
-  }
-
-  function renderHits() {
-    const q = $("q").value;
-    const rowsEl = $("rows");
-    if (!st.hits.length) {
-      rowsEl.innerHTML = `<div class="empty-msg">No matching files. Clear your filter or click "Index My Folder".</div>`;
-    } else {
-      rowsEl.innerHTML = st.hits.map((f, i) => {
-        const [tag, cls] = fileIconClass(f);
-        const sel = i === st.sel ? " sel" : "";
-        const star = st.smart && f.hot && q.trim() ? `<span class="star-dot" title="Smart Top Pick">✦</span>` : "";
-        return `<div class="row${sel}" data-i="${i}">
-          <div class="cell">${star}<span class="ico-f ${cls}">${tag}</span><span style="overflow:hidden;text-overflow:ellipsis">${highlight(f.name, q)}</span></div>
-          <div class="cell mut col-path" title="${esc(f.path)}">${esc(f.path)}</div>
-          <div class="cell r">${f.is_dir ? "" : fmtSize(f.size)}</div>
-          <div class="cell mut col-mod">${esc(f.modified || fmtDate(f.mtime_ms))}</div>
-          <div class="cell mut">${esc(f.ext)}</div>
-        </div>`;
-      }).join("");
-    }
-    const gEl = $("viewGridInner");
-    $("gridCount").textContent = `${st.hits.length} items`;
-    gEl.innerHTML = st.hits.map((f, i) => {
-      const tu = thumbUrlFor(f);
-      const sel = i === st.sel ? " sel" : "";
-      const body = tu ? `<img loading="lazy" src="${tu}" alt="${esc(f.name)}">` : `<span class="gext">${esc(f.is_dir ? "FOLDER" : (f.ext || "FILE").toUpperCase())}</span>`;
-      return `<div class="gcard${sel}" data-i="${i}"><div class="gthumb">${body}</div><div class="gname" title="${esc(f.name)}">${esc(f.name)}</div></div>`;
-    }).join("");
-    renderPreview();
-  }
-
-  let pvSeq = 0;
-  async function renderPreview() {
-    const pv = $("preview");
-    if (pv.classList.contains("hide")) return;
-    const f = st.hits[st.sel];
-    if (!f) { pv.innerHTML = `<div class="empty-msg">Select a file to preview.</div>`; return; }
-    const seq = ++pvSeq;
-    const ext = (f.ext || "").toLowerCase();
-    const isImg = !f.is_dir && IMGS.has(ext);
-    const isVid = !f.is_dir && VIDS.has(ext);
-    const parent = parentDirOf(f.full_path);
-    const raw = rawUrlFor(f);
-
-    let stageHtml = "";
-    if (isImg && raw) {
-      stageHtml = `<div class="pv-stage" id="pvStage" title="Scroll to zoom · Drag to pan · Double-click to reset">
-        <img id="pvImg" src="${raw}" alt="${esc(f.name)}">
+[profile.release]
+lto = "fat"
+codegen-units = 1`}),m("ui-concept-dark.png","D:\\Projects\\ThatOneFile_T1F\\design",642880,u-2*D,{thumb:q.ui,w:1600,h:1080,hot:!0}),m("hero-logo-render.png","D:\\Projects\\ThatOneFile_T1F\\design",482120,u-4*D,{thumb:q.studio,w:1600,h:1080}),m("architecture-map.png","D:\\Projects\\ThatOneFile_T1F\\docs",519240,u-1*w,{thumb:q.arch,w:1600,h:1080}),m("pacific-coast-raw.jpg","E:\\Photos\\2026\\Trip",8421300,u-6*w,{thumb:q.coast,w:4032,h:2720}),m("shader-render-04.png","D:\\Assets\\3D",3120400,u-2*w,{thumb:q.mesh,w:2560,h:1728}),m("workspace-setup.jpg","E:\\Photos\\2026\\Studio",4281900,u-5*w,{thumb:q.desk,w:3840,h:2592}),m("launch-trailer-4k.mp4","E:\\Videos\\Exports",248e7,u-1*w),m("product-demo-cut3.mp4","E:\\Videos\\Exports",112e7,u-3*w),m("podcast-ep42-master.mkv","E:\\Videos\\Raw",435e7,u-8*w),m("drone-footage-bay.mov","E:\\Videos\\Raw",319e7,u-14*w),m("ambient-loop-v2.wav","E:\\Audio\\Stems",1482e5,u-4*w),m("intro-synth-mix.flac","E:\\Audio\\Stems",624e5,u-7*w),m("voiceover-clean.mp3","E:\\Audio\\Final",186e5,u-2*D),m("Release-Checklist.md","D:\\Projects\\ThatOneFile_T1F\\docs",5420,u-3*D,{text:`# ThatOneFile v0.5.0 Release Checklist
+- [x] Warm STA shell worker
+- [x] Ed25519 signed updates
+- [x] Live browser search
+- [x] WizTree treemap + TreeSize split`}),m("Q4-Revenue-Summary.xlsx","C:\\Users\\Demo\\Documents",482100,u-2*w),m("Hardware-Benchmarks.csv","D:\\Projects\\ThatOneFile_T1F\\docs",18420,u-1*D,{text:`app,query_ms,install_mb,burst_stall
+ThatOneFile,9.4,2.6,none
+Everything 1.5,8.9,3.2,medium
+PowerToys Run,185,290,high
+Windows Search,420,system,high`}),m("Installer-Spec.pdf","C:\\Users\\Demo\\Documents",124e4,u-10*w),m("backup-2026-12.zip","E:\\Archives",642e7,u-9*w),m("old-datasets.tar.gz","E:\\Archives",518e7,u-20*w),m("ThatOneFile.exe","D:\\Projects\\ThatOneFile_T1F",2606592,u-18e5,{hot:!0}),m("Windows-11-ISO.iso","C:\\Users\\Demo\\Downloads",584e7,u-30*w),m("SteamLibrary","D:\\Games",0,u-5*w,{is_dir:!0}),m("elden-ring-pack.pak","D:\\Games\\SteamLibrary\\steamapps",142e8,u-12*w),m("pagefile.sys","C:\\",8589934592,u-1*D,{clutter:!0}),m("Photos","E:\\",0,u-5*w,{is_dir:!0}),m("Videos","E:\\",0,u-1*w,{is_dir:!0}),m("Documents","C:\\Users\\Demo",0,u-2*w,{is_dir:!0}),m("index.js","D:\\Projects\\ThatOneFile_T1F\\node_modules\\some-cache",9840,u-15*w,{clutter:!0,text:"// Clutter item hidden by default when Hide Clutter is ON"}),m("build-artifact.o","D:\\Projects\\ThatOneFile_T1F\\target\\debug\\deps",421e5,u-3*D,{clutter:!0}),m("tmp-extract-9182.tmp","C:\\Users\\Demo\\AppData\\Local\\Temp",184e6,u-4*D,{clutter:!0}),m("ntfs-journal.log","C:\\Windows\\System32\\winevt",284e5,u-1*D,{clutter:!0}),m("main.py","D:\\Projects\\Tools\\bench",6820,u-2*w,{text:`import time, subprocess
+# Run 100k file burst test against search indexers
+`}),m("query-parser.ts","D:\\Projects\\WebApp\\src",11240,u-1*w,{text:`export function parseQuery(raw: string) {
+  return raw.trim().split(/\\s+/);
+}`})]}let Z=k.get("view"),s={mode:"demo",agentBase:"http://127.0.0.1:17420",files:te(),hits:[],sel:0,scope:"",chip:0,view:Z==="grid"||Z==="split"||Z==="wiztree"?Z:"list",duTab:"pie",duPath:"",sortCol:0,sortAsc:!0,smart:!0,clean:!0,gridOverlay:!1,gridCompact:!1,theme:document.documentElement.getAttribute("data-theme")||"dark",agentDrives:[],duData:null};function we(e){if(e!=="dark"&&e!=="light"&&e!=="oled")return;s.theme=e,document.documentElement.setAttribute("data-theme",e);try{localStorage.setItem("t1f-theme",e)}catch{}if(s.view==="split"||s.view==="wiztree")H()}function se(){let e=a("chips"),t=a("chipPill");if(!e||!t)return;e.innerHTML="",e.appendChild(t),ve.forEach(([o],l)=>{let i=document.createElement("button");i.className="chip"+(l===s.chip?" on":""),i.textContent=o,i.onclick=()=>{s.chip=l,se(),S()},e.appendChild(i)}),requestAnimationFrame(()=>{let o=e.querySelector(".chip.on");if(o)t.style.width=o.offsetWidth+"px",t.style.transform=`translateX(${o.offsetLeft}px)`})}function j(){let e=a("sbDrives");if(!e)return;if(s.mode==="agent"&&s.agentDrives.length)e.innerHTML=`<div class="sb-item${s.scope===""?" on":""}" data-p=""><span>All Drives</span></div>`+s.agentDrives.map((t)=>`<div class="sb-item${s.scope===t.prefix?" on":""}" data-p="${v(t.prefix)}"><span>${v(t.prefix)}</span><span class="sb-cnt">${Number(t.indexed_count||0).toLocaleString()}</span></div>`).join("");else{let t=new Map;for(let l of s.files){if(s.clean&&l.clutter)continue;let i=String(l.full_path).match(/^([A-Za-z]:\\)/),r=i?i[1].toUpperCase():"Folder";t.set(r,(t.get(r)||0)+1)}let o=[...t.values()].reduce((l,i)=>l+i,0);e.innerHTML=`<div class="sb-item${s.scope===""?" on":""}" data-p=""><span>All Drives</span><span class="sb-cnt">${o}</span></div>`+[...t.entries()].sort().map(([l,i])=>`<div class="sb-item${s.scope===l?" on":""}" data-p="${v(l)}"><span>${v(l)}</span><span class="sb-cnt">${i}</span></div>`).join("")}e.onclick=(t)=>{let o=t.target?.closest(".sb-item");if(!o)return;s.scope=o.dataset.p||"",j(),S()}}function xe(e){let t=e.toLowerCase().match(/^([\d.]+)\s*(b|kb|k|mb|m|gb|g|tb|t)?$/);if(!t)return null;let o={"":1,b:1,k:1024,kb:1024,m:1048576,mb:1048576,g:1073741824,gb:1073741824,t:1099511627776,tb:1099511627776};return parseFloat(t[1])*(o[t[2]||""]||1)}function Ae(e,t){if(s.clean&&e.clutter)return!1;if(s.scope&&!e.full_path.toLowerCase().startsWith(s.scope.toLowerCase()))return!1;if(!t)return!0;return t.trim().split(/\s+/).filter(Boolean).every((l)=>{let i=l.toLowerCase();if(i==="folder:"||i==="dir:")return!!e.is_dir;if(i==="file:")return!e.is_dir;if(i.startsWith("ext:"))return!e.is_dir&&i.slice(4).split(";").includes((e.ext||"").toLowerCase());if(i.startsWith("size:>")){let r=xe(i.slice(6));return r!=null&&e.size>r}if(i.startsWith("size:<")){let r=xe(i.slice(6));return r!=null&&e.size<r}if(i==="dm:today"){let r=new Date;return r.setHours(0,0,0,0),(e.mtime_ms||0)>=r.getTime()}if(i.startsWith("path:"))return e.full_path.toLowerCase().includes(i.slice(5));return e.name.toLowerCase().includes(i)||e.full_path.toLowerCase().includes(i)})}function Oe(e,t){let o=v(e),l=t.trim().split(/\s+/).filter((r)=>r&&!r.includes(":")&&r.length>1);if(!l.length)return o;let i=new RegExp("("+l.map((r)=>r.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")).join("|")+")","ig");return o.replace(i,"<mark>$1</mark>")}async function S(){let e=U("q")?.value??"";a("clrBtn")?.classList.toggle("show",e.trim().length>0);let t=ve[s.chip]?.[1]??"",o=[t,e.trim()].filter(Boolean).join(" "),l=performance.now(),i=a("cntPill"),r=a("sText"),h=a("sDot");if(s.mode==="agent")try{let n=new URLSearchParams({q:o,limit:"200",sort:String(s.sortCol),asc:s.sortAsc?"1":"0",smart:s.smart?"1":"0",omit:s.clean?"1":"0"});if(s.scope)n.set("scope",s.scope);let p=await(await fetch(`${s.agentBase}/search?${n}`)).json();s.hits=(p.items||[]).map((c)=>({name:c.name,path:String(c.path??c.parent??""),full_path:c.full_path,size:c.size??0,is_dir:!!c.is_dir,ext:c.ext||"",mtime_ms:Number(c.modified_ms??0),created_ms:0,modified:c.modified!=null?String(c.modified):void 0})),s.sel=s.hits.length?0:-1;let f=p.elapsed_ms!=null?p.elapsed_ms.toFixed(1):(performance.now()-l).toFixed(1);if(i)i.textContent=Number(p.total||s.hits.length).toLocaleString(),i.classList.toggle("show",!!(e.trim()||t||s.scope));if(r)r.textContent=`Live PC · ${Number(p.total||s.hits.length).toLocaleString()} matches (${f} ms)`}catch{s.mode="demo",s.files=te()}if(s.mode!=="agent"){let n=s.files.filter((f)=>Ae(f,o));n.sort((f,c)=>{if(s.smart&&e.trim()){let b=f.hot?1:0,y=c.hot?1:0;if(b!==y)return y-b}if(s.sortCol===0&&f.is_dir!==c.is_dir)return f.is_dir?-1:1;let d=0;if(s.sortCol===0)d=f.name.localeCompare(c.name);else if(s.sortCol===1)d=f.path.localeCompare(c.path);else if(s.sortCol===2)d=(f.size||0)-(c.size||0);else if(s.sortCol===3)d=(f.mtime_ms||0)-(c.mtime_ms||0);else d=(f.ext||"").localeCompare(c.ext||"");return s.sortAsc?d:-d}),s.hits=n,s.sel=n.length?Math.min(Math.max(s.sel,0),n.length-1):-1;let g=(performance.now()-l).toFixed(1);if(i)i.textContent=n.length.toLocaleString(),i.classList.toggle("show",!!(e.trim()||t||s.scope));let p=s.mode==="browser"?"Browser Index":"Interactive Demo";if(r)r.textContent=`${p} · ${n.length.toLocaleString()} items (${g} ms)`;if(h)h.className=s.mode==="browser"?"dot":"dot demo"}if(N(),s.view==="split"||s.view==="wiztree")H()}function je(e){if(e.is_dir)return["DIR","ico-dir"];let t=(e.ext||"").toLowerCase();if(A.has(t))return["IMG","ico-img"];if(fe.has(t))return["&lt;/&gt;","ico-code"];if(V.has(t))return["VID","ico-vid"];if(he.has(t))return["AUD","ico-aud"];if(ge.has(t))return["ZIP","ico-zip"];return["DOC","ico-doc"]}function Re(e){if(s.mode==="agent")return`${s.agentBase}/file/thumb?path=${encodeURIComponent(e.full_path)}&size=320`;if(e.demoThumb)return e.demoThumb;if(e.blobUrl&&A.has(e.ext))return e.blobUrl;return null}function ye(e){if(s.mode==="agent")return`${s.agentBase}/file/raw?path=${encodeURIComponent(e.full_path)}`;if(e.demoThumb)return e.demoThumb;if(e.blobUrl)return e.blobUrl;return null}function N(){let e=U("q")?.value??"",t=a("rows");if(t)if(!s.hits.length)t.innerHTML='<div class="empty-msg">No matching files. Clear your filter or click "Index My Folder".</div>';else t.innerHTML=s.hits.map((i,r)=>{let[h,n]=je(i),g=r===s.sel?" sel":"",p=s.smart&&i.hot&&e.trim()?'<span class="star-dot" title="Smart Top Pick">✦</span>':"";return`<div class="row${g}" data-i="${r}">
+            <div class="cell">${p}<span class="ico-f ${n}">${h}</span><span style="overflow:hidden;text-overflow:ellipsis">${Oe(i.name,e)}</span></div>
+            <div class="cell mut col-path" title="${v(i.path)}">${v(i.path)}</div>
+            <div class="cell r">${i.is_dir?"":z(i.size)}</div>
+            <div class="cell mut col-mod">${v(i.modified||O(i.mtime_ms))}</div>
+            <div class="cell mut">${v(i.ext)}</div>
+          </div>`}).join("");let o=a("viewGridInner"),l=a("gridCount");if(l)l.textContent=`${s.hits.length} items`;if(o)o.innerHTML=s.hits.map((i,r)=>{let h=Re(i),n=r===s.sel?" sel":"",g=h?`<img loading="lazy" src="${h}" alt="${v(i.name)}">`:`<span class="gext">${v(i.is_dir?"FOLDER":(i.ext||"FILE").toUpperCase())}</span>`;return`<div class="gcard${n}" data-i="${r}"><div class="gthumb">${g}</div><div class="gname" title="${v(i.name)}">${v(i.name)}</div></div>`}).join("");Le()}let ie=0;async function Le(){let e=a("preview");if(!e||e.classList.contains("hide"))return;let t=s.hits[s.sel];if(!t){e.innerHTML='<div class="empty-msg">Select a file to preview.</div>';return}let o=++ie,l=(t.ext||"").toLowerCase(),i=!t.is_dir&&A.has(l),r=!t.is_dir&&V.has(l),h=be(t.full_path),n=ye(t),g="";if(i&&n)g=`<div class="pv-stage" id="pvStage" title="Scroll to zoom · Drag to pan · Double-click to reset">
+        <img id="pvImg" src="${n}" alt="${v(t.name)}">
         <div class="pv-zoom-bar" id="pvZoomBar">
           <button type="button" id="pvZOut">−</button>
           <span class="pv-zoom-pct" id="pvZPct">100%</span>
           <button type="button" id="pvZIn">+</button>
           <button type="button" id="pvZFit">Fit</button>
         </div>
-      </div>`;
-    } else if (isVid && raw) {
-      stageHtml = `<div class="pv-stage"><video controls src="${raw}"></video></div>`;
-    } else {
-      const txt = f.demoText || (f.is_dir ? `Folder containing indexed entries.\nPath: ${f.full_path}` : `Select "Open in QuickLook" or connect the desktop app for full preview.`);
-      stageHtml = `<div class="pv-pre-wrap"><pre class="pv-pre" id="pvPre">${esc(txt)}</pre></div>`;
-    }
-
-    pv.innerHTML = `
+      </div>`;else if(r&&n)g=`<div class="pv-stage"><video controls src="${n}"></video></div>`;else{let d=t.demoText||(t.is_dir?`Folder containing indexed entries.
+Path: ${t.full_path}`:'Select "Open in QuickLook" or connect the desktop app for full preview.');g=`<div class="pv-pre-wrap"><pre class="pv-pre" id="pvPre">${v(d)}</pre></div>`}e.innerHTML=`
       <div class="pv-hdr">
-        <span class="pv-badge">${esc(f.is_dir ? "DIR" : (ext || "FILE").slice(0, 4))}</span>
-        <div class="pv-title" title="${esc(f.name)}">${esc(f.name)}</div>
+        <span class="pv-badge">${v(t.is_dir?"DIR":(l||"FILE").slice(0,4))}</span>
+        <div class="pv-title" title="${v(t.name)}">${v(t.name)}</div>
         <button class="pv-hbtn" id="pvQL" title="QuickLook (Space)">⤢</button>
         <button class="pv-hbtn" id="pvClose" title="Close Preview">×</button>
       </div>
       <div class="pv-scroll">
-        ${stageHtml}
+        ${g}
         <div class="pv-acts">
           <button class="pv-btn primary" id="pvOpen">Open</button>
           <button class="pv-btn" id="pvRev">Open Folder</button>
@@ -893,441 +574,26 @@
         <div class="pv-details">
           <div class="pv-sec-lbl">Details</div>
           <div class="pv-kv">
-            <div class="pv-k">Type</div><div class="pv-v">${esc(friendlyType(ext, f.is_dir))}</div>
-            <div class="pv-k">Size</div><div class="pv-v">${f.is_dir ? "-" : `${fmtSize(f.size)} <span style="color:var(--text-mut)">(${Number(f.size||0).toLocaleString()} bytes)</span>`}</div>
-            ${isImg && f.w ? `<div class="pv-k">Dimensions</div><div class="pv-v" id="pvDim">${f.w} × ${f.h} px</div>` : `<div class="pv-k hide" id="pvDimK">Dimensions</div><div class="pv-v hide" id="pvDim"></div>`}
-            <div class="pv-k">Modified</div><div class="pv-v">${esc(f.modified || fmtDate(f.mtime_ms))}</div>
-            <div class="pv-k">Created</div><div class="pv-v">${esc(fmtDate(f.created_ms || f.mtime_ms))}</div>
+            <div class="pv-k">Type</div><div class="pv-v">${v(Ie(l,t.is_dir))}</div>
+            <div class="pv-k">Size</div><div class="pv-v">${t.is_dir?"—":`${z(t.size)} <span style="color:var(--text-mut)">(${Number(t.size||0).toLocaleString()} bytes)</span>`}</div>
+            ${i&&t.w?`<div class="pv-k">Dimensions</div><div class="pv-v" id="pvDim">${t.w} × ${t.h} px</div>`:'<div class="pv-k hide" id="pvDimK">Dimensions</div><div class="pv-v hide" id="pvDim"></div>'}
+            <div class="pv-k">Modified</div><div class="pv-v">${v(t.modified||O(t.mtime_ms))}</div>
+            <div class="pv-k">Created</div><div class="pv-v">${v(O(t.created_ms||t.mtime_ms))}</div>
             <div class="pv-k">Location</div>
-            <div class="pv-v"><div class="pv-loc"><span class="pv-loc-txt" title="${esc(parent || f.full_path)}">${esc(parent || f.full_path)}</span><button class="pv-loc-copy" id="pvLocCopy" title="Copy folder">⧉</button></div></div>
+            <div class="pv-v"><div class="pv-loc"><span class="pv-loc-txt" title="${v(h||t.full_path)}">${v(h||t.full_path)}</span><button class="pv-loc-copy" id="pvLocCopy" title="Copy folder">⧉</button></div></div>
           </div>
         </div>
-      </div>`;
-
-    $("pvQL")?.addEventListener("click", () => openQuickLook(f));
-    $("pvClose")?.addEventListener("click", togglePreview);
-    $("pvOpen")?.addEventListener("click", () => {
-      if (st.mode === "agent") fetch(st.agentBase + "/file/open", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ path: f.full_path }) });
-      else openQuickLook(f);
-    });
-    $("pvRev")?.addEventListener("click", () => {
-      if (st.mode === "agent") fetch(st.agentBase + "/file/reveal", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ path: f.full_path }) });
-      else copyFlash($("pvRev"), parent || f.full_path, "Open Folder", "Copied Dir");
-    });
-    $("pvCopy")?.addEventListener("click", () => copyFlash($("pvCopy"), f.full_path, "Copy Path", "✓ Copied"));
-    $("pvLocCopy")?.addEventListener("click", () => copyFlash($("pvLocCopy"), parent || f.full_path, "⧉", "✓"));
-
-    if (isImg && $("pvStage")) {
-      const stage = $("pvStage"), img = $("pvImg"), pct = $("pvZPct");
-      let sc = 1, tx = 0, ty = 0, drag = false, sx = 0, sy = 0;
-      const apply = () => {
-        if (sc <= 1.001) { sc = 1; tx = 0; ty = 0; }
-        img.style.transform = `translate(${tx}px,${ty}px) scale(${sc})`;
-        pct.textContent = Math.round(sc * 100) + "%";
-        stage.classList.toggle("zoomed", sc > 1.001);
-      };
-      const zoom = n => { sc = Math.max(1, Math.min(6, n)); apply(); };
-      stage.addEventListener("wheel", e => { e.preventDefault(); zoom(sc * (e.deltaY < 0 ? 1.18 : 1/1.18)); }, { passive: false });
-      stage.addEventListener("mousedown", e => { if (e.target.closest("#pvZoomBar") || sc <= 1.001) return; drag = true; sx = e.clientX - tx; sy = e.clientY - ty; stage.classList.add("dragging"); e.preventDefault(); });
-      stage.addEventListener("mousemove", e => { if (!drag) return; tx = e.clientX - sx; ty = e.clientY - sy; apply(); });
-      const stop = () => { drag = false; stage.classList.remove("dragging"); };
-      stage.addEventListener("mouseup", stop); stage.addEventListener("mouseleave", stop);
-      stage.addEventListener("dblclick", e => { if (!e.target.closest("#pvZoomBar")) zoom(sc > 1.05 ? 1 : 2); });
-      $("pvZIn")?.addEventListener("click", () => zoom(sc * 1.25));
-      $("pvZOut")?.addEventListener("click", () => zoom(sc / 1.25));
-      $("pvZFit")?.addEventListener("click", () => zoom(1));
-      img.addEventListener("load", () => {
-        if (seq !== pvSeq || !img.naturalWidth) return;
-        $("pvDimK")?.classList.remove("hide");
-        const dEl = $("pvDim"); if (dEl) { dEl.classList.remove("hide"); dEl.textContent = `${img.naturalWidth} × ${img.naturalHeight} px`; }
-      });
-    }
-    if (st.mode === "browser" && f.fileHandle && !isImg && !isVid && f.size < 200_000) {
-      try {
-        const file = await f.fileHandle.getFile();
-        if (seq === pvSeq && $("pvPre")) $("pvPre").textContent = (await file.text()).slice(0, 4000);
-      } catch {}
-    }
-  }
-
-  function copyFlash(btn, text, orig, ok) {
-    navigator.clipboard?.writeText(text).catch(() => {});
-    btn.classList.add("ok"); btn.textContent = ok;
-    setTimeout(() => { btn.classList.remove("ok"); btn.textContent = orig; }, 1200);
-  }
-
-  function openQuickLook(f) {
-    if (!f) return;
-    $("mTitle").textContent = f.name;
-    const raw = rawUrlFor(f);
-    if (IMGS.has(f.ext) && raw) $("mBody").innerHTML = `<img src="${raw}" alt="${esc(f.name)}">`;
-    else $("mBody").innerHTML = `<pre>${esc(f.demoText || `${f.full_path}\nSize: ${fmtSize(f.size)}\nModified: ${f.modified || fmtDate(f.mtime_ms)}`)}</pre>`;
-    $("mFtr").innerHTML = `<button class="du-btn" id="qlCopy">Copy Path</button><button class="du-btn" id="qlDone">Close</button>`;
-    $("overlay").classList.remove("hide");
-    $("qlCopy").onclick = () => copyFlash($("qlCopy"), f.full_path, "Copy Path", "✓ Copied");
-    $("qlDone").onclick = closeModal;
-  }
-  function closeModal() { $("overlay").classList.add("hide"); }
-  $("mClose").onclick = closeModal;
-  $("overlay").onclick = e => { if (e.target.id === "overlay") closeModal(); };
-
-  // Disk Usage / Treemap computed cleanly from active dataset
-  function extColor(ext) {
-    if (VIDS.has(ext)) return "#d65c4a";
-    if (IMGS.has(ext)) return "#40a9d6";
-    if (AUDS.has(ext)) return "#a472e0";
-    if (CODE.has(ext)) return "#48b880";
-    if (ZIPS.has(ext)) return "#daae3e";
-    if (DOCS.has(ext)) return "#3eb6b0";
-    return "#5e8ae0";
-  }
-  function buildDUData() {
-    const src = st.files.filter(f => !f.is_dir && f.size > 0 && (!st.duPath || f.full_path.toLowerCase().startsWith(st.duPath.toLowerCase())));
-    const groups = new Map(), exts = new Map();
-    let total = 0;
-    for (const f of src) {
-      total += f.size;
-      const rel = st.duPath ? f.full_path.slice(st.duPath.length).replace(/^[\\/]+/, "") : f.full_path;
-      const key = rel.split(/[\\/]/)[0] || f.name;
-      const g = groups.get(key) || { name: key, path: st.duPath ? (st.duPath.replace(/[\\/]+$/, "") + "\\" + key) : (key.endsWith(":") ? key + "\\" : key), size: 0, files: 0, color: extColor(f.ext) };
-      g.size += f.size; g.files++;
-      groups.set(key, g);
-      const ek = f.ext || "(none)";
-      const ev = exts.get(ek) || { ext: ek, size: 0, count: 0, color: extColor(f.ext) };
-      ev.size += f.size; ev.count++; exts.set(ek, ev);
-    }
-    const children = [...groups.values()].sort((a, b) => b.size - a.size);
-    const extList = [...exts.values()].sort((a, b) => b.size - a.size);
-    const topFiles = [...src].sort((a, b) => b.size - a.size).slice(0, 20);
-    return { total: Math.max(total, 1), children, extList, topFiles };
-  }
-
-  function renderDU() {
-    const data = buildDUData();
-    st.duData = data;
-    const maxS = data.children[0]?.size || 1;
-    $("duTree").innerHTML = data.children.map(c => {
-      const pct = Math.max(2, (c.size / maxS) * 100);
-      return `<div class="du-row" data-p="${esc(c.path)}"><div class="du-bar" style="width:${pct}%"></div><span class="du-sz">${fmtSize(c.size)}</span><span class="du-nm">${esc(c.name)}</span></div>`;
-    }).join("") || `<div class="empty-msg">Empty folder</div>`;
-    $("duTree").onclick = e => { const r = e.target.closest(".du-row"); if (r && r.dataset.p) { st.duPath = r.dataset.p; renderDU(); } };
-
-    const sub = $("duSub");
-    const tab = st.view === "wiztree" ? "treemap" : st.duTab;
-    document.querySelectorAll(".du-tab").forEach(b => b.classList.toggle("on", b.dataset.dutab === tab));
-    $("duLeft").classList.toggle("hide", st.view === "wiztree");
-
-    if (tab === "ext") {
-      sub.innerHTML = `<table class="du-tbl"><thead><tr><th>Extension</th><th>Files</th><th style="text-align:right">Size</th><th style="text-align:right">%</th></tr></thead><tbody>` +
-        data.extList.map(e => `<tr><td><i class="lg-dot" style="background:${e.color}"></i>.${esc(e.ext)}</td><td>${e.count}</td><td style="text-align:right">${fmtSize(e.size)}</td><td style="text-align:right">${((e.size/data.total)*100).toFixed(1)}%</td></tr>`).join("") + `</tbody></table>`;
-      return;
-    }
-    if (tab === "top") {
-      sub.innerHTML = `<table class="du-tbl"><thead><tr><th>File</th><th>Folder</th><th style="text-align:right">Size</th></tr></thead><tbody>` +
-        data.topFiles.map(f => `<tr><td>${esc(f.name)}</td><td style="color:var(--text-sec)">${esc(f.path)}</td><td style="text-align:right">${fmtSize(f.size)}</td></tr>`).join("") + `</tbody></table>`;
-      return;
-    }
-    sub.innerHTML = `<canvas id="duCanvas" class="du-canvas"></canvas>`;
-    requestAnimationFrame(() => drawDUCanvas(tab, data));
-  }
-
-  function drawDUCanvas(tab, data) {
-    const cv = $("duCanvas"); if (!cv || !cv.parentElement) return;
-    const rect = cv.parentElement.getBoundingClientRect();
-    const w = Math.max(280, Math.floor(rect.width)), h = Math.max(200, Math.floor(rect.height));
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    cv.width = w * dpr; cv.height = h * dpr;
-    const ctx = cv.getContext("2d"); ctx.scale(dpr, dpr);
-    const isLight = st.theme === "light";
-    ctx.fillStyle = isLight ? "#ffffff" : (st.theme === "oled" ? "#000000" : "#181818");
-    ctx.fillRect(0, 0, w, h);
-
-    if (tab === "pie") {
-      const palette = ["#4a90f5","#38b2ac","#d69e2e","#9f7aea","#e56b55","#48bb78","#ed64a6","#63b3ed"];
-      const cx = w / 2, cy = h / 2, r = Math.max(40, Math.min(w, h) * 0.34);
-      let ang = -Math.PI / 2;
-      const top = data.children.slice(0, 7);
-      const rest = data.children.slice(7).reduce((a, c) => a + c.size, 0);
-      const slices = rest > 0 ? [...top, { name: "Other", size: rest }] : top;
-      slices.forEach((s, i) => {
-        const da = (s.size / data.total) * Math.PI * 2;
-        ctx.beginPath(); ctx.moveTo(cx, cy); ctx.arc(cx, cy, r, ang, ang + da); ctx.closePath();
-        ctx.fillStyle = palette[i % palette.length]; ctx.fill();
-        ctx.strokeStyle = isLight ? "#fff" : "#181818"; ctx.lineWidth = 2; ctx.stroke();
-        const mid = ang + da / 2;
-        if (da > 0.22) {
-          const lx = cx + Math.cos(mid) * (r + 22), ly = cy + Math.sin(mid) * (r + 18);
-          ctx.fillStyle = isLight ? "#18181b" : "#e8e8ec";
-          ctx.font = "11px Segoe UI, sans-serif";
-          ctx.textAlign = Math.cos(mid) >= 0 ? "left" : "right";
-          ctx.fillText(`${s.name} (${((s.size/data.total)*100).toFixed(0)}%)`, lx, ly + 3);
-        }
-        ang += da;
-      });
-      ctx.beginPath(); ctx.arc(cx, cy, r * 0.44, 0, Math.PI * 2);
-      ctx.fillStyle = isLight ? "#fff" : (st.theme === "oled" ? "#000" : "#181818"); ctx.fill();
-      ctx.fillStyle = isLight ? "#18181b" : "#eaeaea";
-      ctx.font = "600 14px Segoe UI, sans-serif"; ctx.textAlign = "center";
-      ctx.fillText(fmtSize(data.total), cx, cy + 5);
-    } else if (tab === "bar") {
-      const items = data.children.slice(0, 10), pad = 16, rowH = Math.min(34, (h - 24) / Math.max(items.length, 1));
-      const maxS = items[0]?.size || 1;
-      items.forEach((it, i) => {
-        const y = 14 + i * rowH;
-        const bw = Math.max(6, ((w - 200) * it.size) / maxS);
-        ctx.fillStyle = isLight ? "#4e535c" : "#a6aab2";
-        ctx.font = "11.5px Segoe UI, sans-serif"; ctx.textAlign = "left";
-        ctx.fillText(it.name.slice(0, 20), pad, y + rowH * 0.56);
-        ctx.fillStyle = "#4a90f5";
-        ctx.fillRect(140, y + 5, bw, Math.max(10, rowH - 11));
-        ctx.fillStyle = isLight ? "#18181b" : "#e8e8e8";
-        ctx.font = "11px Segoe UI, sans-serif";
-        ctx.fillText(fmtSize(it.size), 148 + bw, y + rowH * 0.56);
-      });
-    } else {
-      // Cushion-shaded WizTree treemap
-      const rects = [];
-      const layout = (items, x, y, rw, rh) => {
-        const sum = items.reduce((a, b) => a + b.size, 0) || 1;
-        let cx = x, cy = y, remW = rw, remH = rh, remS = sum;
-        items.forEach(it => {
-          const frac = it.size / Math.max(remS, 1);
-          if (remW >= remH) {
-            const cw = Math.max(2, remW * frac);
-            rects.push({ x: cx, y: cy, w: cw, h: remH, it });
-            cx += cw; remW -= cw;
-          } else {
-            const ch = Math.max(2, remH * frac);
-            rects.push({ x: cx, y: cy, w: remW, h: ch, it });
-            cy += ch; remH -= ch;
-          }
-          remS -= it.size;
-        });
-      };
-      layout(data.children, 2, 2, w - 4, h - 4);
-      rects.forEach(r => {
-        const g = ctx.createLinearGradient(r.x, r.y, r.x + r.w, r.y + r.h);
-        g.addColorStop(0, r.it.color || "#4a90f5");
-        g.addColorStop(1, "#1e222a");
-        ctx.fillStyle = g;
-        ctx.fillRect(r.x + 1, r.y + 1, Math.max(1, r.w - 2), Math.max(1, r.h - 2));
-        ctx.strokeStyle = isLight ? "rgba(255,255,255,.55)" : "rgba(0,0,0,.6)";
-        ctx.strokeRect(r.x + 1, r.y + 1, Math.max(1, r.w - 2), Math.max(1, r.h - 2));
-        if (r.w > 64 && r.h > 28) {
-          ctx.fillStyle = "#fff"; ctx.font = "600 11px Segoe UI, sans-serif"; ctx.textAlign = "left";
-          ctx.fillText(r.it.name.slice(0, Math.floor(r.w / 7)), r.x + 7, r.y + 17);
-          ctx.fillStyle = "rgba(255,255,255,.82)"; ctx.font = "10px Segoe UI, sans-serif";
-          ctx.fillText(fmtSize(r.it.size), r.x + 7, r.y + 31);
-        }
-      });
-      cv.onclick = e => {
-        const br = cv.getBoundingClientRect();
-        const mx = e.clientX - br.left, my = e.clientY - br.top;
-        const hit = rects.find(r => mx >= r.x && mx <= r.x + r.w && my >= r.y && my <= r.y + r.h);
-        if (hit && hit.it.path) { st.duPath = hit.it.path; renderDU(); }
-      };
-    }
-  }
-
-  function setView(v) {
-    st.view = v;
-    document.querySelectorAll(".vbtn").forEach(b => b.classList.toggle("on", b.dataset.view === v));
-    $("viewList").classList.toggle("hide", v !== "list");
-    $("viewGridWrap").classList.toggle("hide", v !== "grid");
-    $("viewDU").classList.toggle("hide", v !== "split" && v !== "wiztree");
-    if (v === "split" || v === "wiztree") renderDU();
-  }
-  function toggleSidebar() {
-    const show = $("sidebar").classList.contains("hide");
-    $("sidebar").classList.toggle("hide", !show);
-    $("btnSidebar").classList.toggle("on", show);
-  }
-  function togglePreview() {
-    const show = $("preview").classList.contains("hide");
-    $("preview").classList.toggle("hide", !show);
-    $("pvSplit").classList.toggle("hide", !show);
-    $("btnPreview").classList.toggle("on", show);
-    if (show) renderPreview();
-  }
-
-  async function pickFolderInBrowser() {
-    if ("showDirectoryPicker" in window) {
-      try {
-        const dirHandle = await window.showDirectoryPicker({ mode: "read" });
-        const out = [];
-        $("sText").textContent = "Indexing folder in browser…";
-        const walk = async (handle, prefix, depth) => {
-          if (depth > 8 || out.length > 25000) return;
-          for await (const [name, entry] of handle.entries()) {
-            const fp = prefix ? `${prefix}\\${name}` : name;
-            if (entry.kind === "directory") {
-              out.push({ name, path: prefix, full_path: fp, size: 0, is_dir: true, ext: "", mtime_ms: Date.now(), modified: "-", clutter: /node_modules|target|\.git/i.test(fp) });
-              await walk(entry, fp, depth + 1);
-            } else {
-              let sz = 0, mt = Date.now(), url = null;
-              try {
-                const file = await entry.getFile();
-                sz = file.size; mt = file.lastModified;
-                const ext = name.includes(".") ? name.split(".").pop().toLowerCase() : "";
-                if ((IMGS.has(ext) || VIDS.has(ext)) && out.filter(x => x.blobUrl).length < 180) url = URL.createObjectURL(file);
-              } catch {}
-              const ext = name.includes(".") ? name.split(".").pop().toLowerCase() : "";
-              out.push({ name, path: prefix, full_path: fp, size: sz, is_dir: false, ext, mtime_ms: mt, modified: fmtDate(mt), blobUrl: url, fileHandle: entry, clutter: /node_modules|target|\.git|AppData\\Local\\Temp/i.test(fp) });
-            }
-          }
-        };
-        await walk(dirHandle, dirHandle.name, 0);
-        st.mode = "browser"; st.files = out; st.scope = ""; st.duPath = "";
-        renderSidebar(); runSearch();
-      } catch {}
-    } else {
-      $("dirFallback").click();
-    }
-  }
-  $("dirFallback").onchange = e => {
-    const files = [...(e.target.files || [])];
-    if (!files.length) return;
-    st.mode = "browser";
-    st.files = files.map(f => {
-      const rp = f.webkitRelativePath || f.name;
-      const parts = rp.replace(/\//g, "\\").split("\\");
-      const name = parts.pop();
-      const ext = name.includes(".") ? name.split(".").pop().toLowerCase() : "";
-      return { name, path: parts.join("\\"), full_path: rp.replace(/\//g, "\\"), size: f.size, is_dir: false, ext, mtime_ms: f.lastModified, modified: fmtDate(f.lastModified), blobUrl: IMGS.has(ext) ? URL.createObjectURL(f) : null };
-    });
-    renderSidebar(); runSearch();
-  };
-
-  async function tryConnectAgent() {
-    try {
-      const ac = new AbortController();
-      setTimeout(() => ac.abort(), 750);
-      const r = await fetch(`${st.agentBase}/health`, { signal: ac.signal });
-      if (!r.ok) return;
-      const d = await r.json();
-      if (d && (d.ok || d.total_files >= 0)) {
-        st.mode = "agent";
-        try {
-          const dr = await fetch(`${st.agentBase}/drives`).then(x => x.json());
-          st.agentDrives = dr.drives || dr || [];
-        } catch {}
-        try {
-          if (window.parent && window.parent !== window) {
-            window.parent.postMessage({ type: "t1f:agent", connected: true, total_files: d.total_files || 0 }, "*");
-          }
-        } catch {}
-        renderSidebar();
-        runSearch();
-      }
-    } catch {}
-  }
-
-  // Events
-  let sTimer = null;
-  $("q").oninput = () => { clearTimeout(sTimer); sTimer = setTimeout(runSearch, 45); };
-  $("clrBtn").onclick = () => { $("q").value = ""; runSearch(); $("q").focus(); };
-  $("btnSmart").onclick = () => { st.smart = !st.smart; $("btnSmart").classList.toggle("on", st.smart); runSearch(); };
-  $("btnClean").onclick = () => { st.clean = !st.clean; $("btnClean").classList.toggle("on", st.clean); $("sMode").textContent = st.clean ? "CLEAN" : "ALL"; renderSidebar(); runSearch(); };
-  $("btnSidebar").onclick = toggleSidebar;
-  $("btnPreview").onclick = togglePreview;
-  $("btnPickTop")?.addEventListener("click", pickFolderInBrowser);
-  $("btnPickStatus").onclick = pickFolderInBrowser;
-  $("duUp").onclick = () => { st.duPath = parentDirOf(st.duPath); renderDU(); };
-  document.querySelectorAll(".vbtn").forEach(b => b.onclick = () => setView(b.dataset.view));
-  document.querySelectorAll(".du-tab").forEach(b => b.onclick = () => { st.duTab = b.dataset.dutab; if (st.view === "wiztree") setView("split"); else renderDU(); });
-  document.querySelectorAll(".th").forEach(th => th.onclick = () => {
-    const c = +th.dataset.col;
-    if (st.sortCol === c) st.sortAsc = !st.sortAsc; else { st.sortCol = c; st.sortAsc = true; }
-    document.querySelectorAll(".th").forEach((el, i) => { el.classList.toggle("sort", i === st.sortCol); const a = $("arr" + i); if (a) a.textContent = i === st.sortCol ? (st.sortAsc ? "▲" : "▼") : ""; });
-    runSearch();
-  });
-  $("rows").onclick = e => { const r = e.target.closest(".row"); if (!r) return; st.sel = +r.dataset.i; renderHits(); };
-  $("rows").ondblclick = e => { const r = e.target.closest(".row"); if (r && st.hits[+r.dataset.i]) openQuickLook(st.hits[+r.dataset.i]); };
-  $("viewGridInner").onclick = e => { const c = e.target.closest(".gcard"); if (!c) return; st.sel = +c.dataset.i; renderHits(); };
-  $("viewGridInner").ondblclick = e => { const c = e.target.closest(".gcard"); if (c && st.hits[+c.dataset.i]) openQuickLook(st.hits[+c.dataset.i]); };
-  $("tileZoom").oninput = e => $("viewGrid").style.setProperty("--tile", e.target.value + "px");
-  $("btnGridOverlay").onclick = () => { st.gridOverlay = !st.gridOverlay; $("btnGridOverlay").classList.toggle("on", st.gridOverlay); $("viewGrid").classList.toggle("ov-names", st.gridOverlay); };
-  $("btnGridCompact").onclick = () => { st.gridCompact = !st.gridCompact; $("btnGridCompact").classList.toggle("on", st.gridCompact); $("viewGrid").classList.toggle("gcompact", st.gridCompact); };
-
-  $("btnMenu").onclick = e => {
-    e.stopPropagation();
-    const m = $("appMenu");
-    m.innerHTML = `
-      <div class="mi" data-a="pick"><span>Index Local Folder…</span></div>
-      <div class="mi" data-a="agent"><span>Connect Desktop Service</span></div>
-      <div class="mi" data-a="demo"><span>Reset Demo Dataset</span></div>
-      <div class="msep"></div>
-      <div class="mi" data-a="dark"><span>Dark Theme</span><span>${st.theme==="dark"?"✓":""}</span></div>
-      <div class="mi" data-a="oled"><span>OLED Black Theme</span><span>${st.theme==="oled"?"✓":""}</span></div>
-      <div class="mi" data-a="light"><span>Light Theme</span><span>${st.theme==="light"?"✓":""}</span></div>
-      <div class="msep"></div>
-      <a class="mi" href="/#download" target="_top" style="text-decoration:none;color:inherit"><span>Download Desktop App</span></a>`;
-    const r = $("btnMenu").getBoundingClientRect();
-    m.style.right = Math.max(8, window.innerWidth - r.right) + "px";
-    m.style.top = (r.bottom + 4) + "px";
-    m.classList.add("show");
-  };
-  $("appMenu").onclick = e => {
-    const a = e.target.closest(".mi")?.dataset.a;
-    $("appMenu").classList.remove("show");
-    if (a === "pick") pickFolderInBrowser();
-    if (a === "agent") { st.mode = "demo"; tryConnectAgent(); }
-    if (a === "demo") { st.mode = "demo"; st.files = buildDemoFiles(); st.scope = ""; renderSidebar(); runSearch(); }
-    if (a === "dark" || a === "oled" || a === "light") setTheme(a);
-  };
-  document.onclick = () => $("appMenu").classList.remove("show");
-
-  // Resizable Preview splitter
-  $("pvSplit").onmousedown = e => {
-    e.preventDefault(); $("pvSplit").classList.add("drag");
-    const sx = e.clientX, sw = $("preview").offsetWidth;
-    const mv = ev => { $("preview").style.width = Math.max(230, Math.min(560, sw - (ev.clientX - sx))) + "px"; };
-    const up = () => { $("pvSplit").classList.remove("drag"); window.removeEventListener("mousemove", mv); window.removeEventListener("mouseup", up); };
-    window.addEventListener("mousemove", mv); window.addEventListener("mouseup", up);
-  };
-
-  window.addEventListener("keydown", e => {
-    const inInput = ["INPUT","TEXTAREA","SELECT"].includes(document.activeElement?.tagName);
-    if (e.key === "Escape") {
-      if (!$("overlay").classList.contains("hide")) { closeModal(); return; }
-      if ($("q").value) { $("q").value = ""; runSearch(); }
-      return;
-    }
-    if (!inInput && $("overlay").classList.contains("hide") && (st.view === "list" || st.view === "grid")) {
-      if (e.key === "ArrowDown" && st.sel < st.hits.length - 1) { e.preventDefault(); st.sel++; renderHits(); }
-      if (e.key === "ArrowUp" && st.sel > 0) { e.preventDefault(); st.sel--; renderHits(); }
-      if (e.key === " " && st.hits[st.sel]) { e.preventDefault(); openQuickLook(st.hits[st.sel]); }
-    }
-  });
-
-  // Parent site postMessage bridge for instant theme, view, folder picker & mode switching
-  window.addEventListener("message", ev => {
-    const d = ev.data; if (!d || typeof d !== "object") return;
-    if (d.type === "t1f:theme" && d.theme) setTheme(d.theme);
-    if (d.type === "t1f:view" && d.view) setView(d.view);
-    if (d.type === "t1f:focus") $("q").focus();
-    if (d.type === "t1f:pick") pickFolderInBrowser();
-    if (d.type === "t1f:mode" && d.mode === "agent") tryConnectAgent();
-    if (d.type === "t1f:mode" && d.mode === "demo") { st.mode = "demo"; st.files = buildDemoFiles(); st.scope = ""; renderSidebar(); runSearch(); }
-  });
-  window.addEventListener("resize", () => {
-    renderChips();
-    if (st.view === "split" || st.view === "wiztree") renderDU();
-  });
-
-  // Boot
-  if (params.get("q")) $("q").value = params.get("q");
-  if (params.get("preview") === "0") { $("preview").classList.add("hide"); $("pvSplit").classList.add("hide"); $("btnPreview").classList.remove("on"); }
-  if (isEmbed) { $("sidebar").classList.add("hide"); $("btnSidebar").classList.remove("on"); }
-  renderChips();
-  renderSidebar();
-  setView(st.view);
-  runSearch();
-  tryConnectAgent();
-  if (!isEmbed) {
-    setTimeout(() => { $("q").focus(); }, 60);
-  }
-})();
-</script>
+      </div>`,a("pvQL")?.addEventListener("click",()=>G(t)),a("pvClose")?.addEventListener("click",_e),a("pvOpen")?.addEventListener("click",()=>{if(s.mode==="agent")fetch(s.agentBase+"/file/open",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({path:t.full_path})});else G(t)}),a("pvRev")?.addEventListener("click",()=>{if(s.mode==="agent")fetch(s.agentBase+"/file/reveal",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({path:t.full_path})});else{let d=a("pvRev");if(d)Q(d,h||t.full_path,"Open Folder","Copied Dir")}}),a("pvCopy")?.addEventListener("click",()=>{let d=a("pvCopy");if(d)Q(d,t.full_path,"Copy Path","✓ Copied")}),a("pvLocCopy")?.addEventListener("click",()=>{let d=a("pvLocCopy");if(d)Q(d,h||t.full_path,"⧉","✓")});let p=a("pvStage"),f=ze("pvImg"),c=a("pvZPct");if(i&&p&&f&&c){let d=1,b=0,y=0,L=!1,T=0,_=0,F=()=>{if(d<=1.001)d=1,b=0,y=0;f.style.transform=`translate(${b}px,${y}px) scale(${d})`,c.textContent=Math.round(d*100)+"%",p.classList.toggle("zoomed",d>1.001)},E=(x)=>{d=Math.max(1,Math.min(6,x)),F()};p.addEventListener("wheel",(x)=>{x.preventDefault(),E(d*(x.deltaY<0?1.18:.8474576271186441))},{passive:!1}),p.addEventListener("mousedown",(x)=>{if(x.target?.closest("#pvZoomBar")||d<=1.001)return;L=!0,T=x.clientX-b,_=x.clientY-y,p.classList.add("dragging"),x.preventDefault()}),p.addEventListener("mousemove",(x)=>{if(!L)return;b=x.clientX-T,y=x.clientY-_,F()});let C=()=>{L=!1,p.classList.remove("dragging")};p.addEventListener("mouseup",C),p.addEventListener("mouseleave",C),p.addEventListener("dblclick",(x)=>{if(!x.target?.closest("#pvZoomBar"))E(d>1.05?1:2)}),a("pvZIn")?.addEventListener("click",()=>E(d*1.25)),a("pvZOut")?.addEventListener("click",()=>E(d/1.25)),a("pvZFit")?.addEventListener("click",()=>E(1)),f.addEventListener("load",()=>{if(o!==ie||!f.naturalWidth)return;a("pvDimK")?.classList.remove("hide");let x=a("pvDim");if(x)x.classList.remove("hide"),x.textContent=`${f.naturalWidth} × ${f.naturalHeight} px`})}if(s.mode==="browser"&&t.fileHandle&&!i&&!r&&t.size<2e5)try{let d=await t.fileHandle.getFile(),b=a("pvPre");if(o===ie&&b)b.textContent=(await d.text()).slice(0,4e3)}catch{}}function Q(e,t,o,l){navigator.clipboard?.writeText(t).catch(()=>{}),e.classList.add("ok"),e.textContent=l,setTimeout(()=>{e.classList.remove("ok"),e.textContent=o},1200)}function G(e){if(!e)return;let t=a("mTitle"),o=a("mBody"),l=a("mFtr"),i=a("overlay");if(!t||!o||!l||!i)return;t.textContent=e.name;let r=ye(e);if(A.has(e.ext)&&r)o.innerHTML=`<img src="${r}" alt="${v(e.name)}">`;else o.innerHTML=`<pre>${v(e.demoText||`${e.full_path}
+Size: ${z(e.size)}
+Modified: ${e.modified||O(e.mtime_ms)}`)}</pre>`;l.innerHTML='<button class="du-btn" id="qlCopy">Copy Path</button><button class="du-btn" id="qlDone">Close</button>',i.classList.remove("hide");let h=a("qlCopy");if(h)h.onclick=()=>Q(h,e.full_path,"Copy Path","✓ Copied");let n=a("qlDone");if(n)n.onclick=X}function X(){a("overlay")?.classList.add("hide")}let Te=a("mClose");if(Te)Te.onclick=X;let ke=a("overlay");if(ke)ke.onclick=(e)=>{if(e.target?.id==="overlay")X()};function Ee(e){if(V.has(e))return"#d65c4a";if(A.has(e))return"#40a9d6";if(he.has(e))return"#a472e0";if(fe.has(e))return"#48b880";if(ge.has(e))return"#daae3e";if(We.has(e))return"#3eb6b0";return"#5e8ae0"}function Ue(){let e=s.files.filter((n)=>!n.is_dir&&n.size>0&&(!s.duPath||n.full_path.toLowerCase().startsWith(s.duPath.toLowerCase()))),t=new Map,o=new Map,l=0;for(let n of e){l+=n.size;let p=(s.duPath?n.full_path.slice(s.duPath.length).replace(/^[\\/]+/,""):n.full_path).split(/[\\/]/)[0]||n.name,f=t.get(p)||{name:p,path:s.duPath?s.duPath.replace(/[\\/]+$/,"")+"\\"+p:p.endsWith(":")?p+"\\":p,size:0,files:0,color:Ee(n.ext)};f.size+=n.size,f.files++,t.set(p,f);let c=n.ext||"(none)",d=o.get(c)||{ext:c,size:0,count:0,color:Ee(n.ext)};d.size+=n.size,d.count++,o.set(c,d)}let i=[...t.values()].sort((n,g)=>g.size-n.size),r=[...o.values()].sort((n,g)=>g.size-n.size),h=[...e].sort((n,g)=>g.size-n.size).slice(0,20);return{total:Math.max(l,1),children:i,extList:r,topFiles:h}}function H(){let e=Ue();s.duData=e;let t=e.children[0]?.size||1,o=a("duTree");if(o)o.innerHTML=e.children.map((r)=>{let h=Math.max(2,r.size/t*100);return`<div class="du-row" data-p="${v(r.path)}"><div class="du-bar" style="width:${h}%"></div><span class="du-sz">${z(r.size)}</span><span class="du-nm">${v(r.name)}</span></div>`}).join("")||'<div class="empty-msg">Empty folder</div>',o.onclick=(r)=>{let h=r.target?.closest(".du-row");if(h?.dataset.p)s.duPath=h.dataset.p,H()};let l=a("duSub");if(!l)return;let i=s.view==="wiztree"?"treemap":s.duTab;if(document.querySelectorAll(".du-tab").forEach((r)=>r.classList.toggle("on",r.dataset.dutab===i)),a("duLeft")?.classList.toggle("hide",s.view==="wiztree"),i==="ext"){l.innerHTML='<table class="du-tbl"><thead><tr><th>Extension</th><th>Files</th><th style="text-align:right">Size</th><th style="text-align:right">%</th></tr></thead><tbody>'+e.extList.map((r)=>`<tr><td><i class="lg-dot" style="background:${r.color}"></i>.${v(r.ext)}</td><td>${r.count}</td><td style="text-align:right">${z(r.size)}</td><td style="text-align:right">${(r.size/e.total*100).toFixed(1)}%</td></tr>`).join("")+"</tbody></table>";return}if(i==="top"){l.innerHTML='<table class="du-tbl"><thead><tr><th>File</th><th>Folder</th><th style="text-align:right">Size</th></tr></thead><tbody>'+e.topFiles.map((r)=>`<tr><td>${v(r.name)}</td><td style="color:var(--text-sec)">${v(r.path)}</td><td style="text-align:right">${z(r.size)}</td></tr>`).join("")+"</tbody></table>";return}l.innerHTML='<canvas id="duCanvas" class="du-canvas"></canvas>',requestAnimationFrame(()=>Be(i,e))}function Be(e,t){let o=He("duCanvas");if(!o||!o.parentElement)return;let l=o.parentElement.getBoundingClientRect(),i=Math.max(280,Math.floor(l.width)),r=Math.max(200,Math.floor(l.height)),h=Math.min(window.devicePixelRatio||1,2);o.width=i*h,o.height=r*h;let n=o.getContext("2d");if(!n)return;n.scale(h,h);let g=s.theme==="light";if(n.fillStyle=g?"#ffffff":s.theme==="oled"?"#000000":"#181818",n.fillRect(0,0,i,r),e==="pie"){let p=["#4a90f5","#38b2ac","#d69e2e","#9f7aea","#e56b55","#48bb78","#ed64a6","#63b3ed"],f=i/2,c=r/2,d=Math.max(40,Math.min(i,r)*.34),b=-Math.PI/2,y=t.children.slice(0,7),L=t.children.slice(7).reduce((_,F)=>_+F.size,0);(L>0?[...y,{name:"Other",size:L}]:y).forEach((_,F)=>{let E=_.size/t.total*Math.PI*2;n.beginPath(),n.moveTo(f,c),n.arc(f,c,d,b,b+E),n.closePath(),n.fillStyle=p[F%p.length],n.fill(),n.strokeStyle=g?"#fff":"#181818",n.lineWidth=2,n.stroke();let C=b+E/2;if(E>.22){let x=f+Math.cos(C)*(d+22),I=c+Math.sin(C)*(d+18);n.fillStyle=g?"#18181b":"#e8e8ec",n.font="11px Segoe UI, sans-serif",n.textAlign=Math.cos(C)>=0?"left":"right",n.fillText(`${_.name} (${(_.size/t.total*100).toFixed(0)}%)`,x,I+3)}b+=E}),n.beginPath(),n.arc(f,c,d*.44,0,Math.PI*2),n.fillStyle=g?"#fff":s.theme==="oled"?"#000":"#181818",n.fill(),n.fillStyle=g?"#18181b":"#eaeaea",n.font="600 14px Segoe UI, sans-serif",n.textAlign="center",n.fillText(z(t.total),f,c+5)}else if(e==="bar"){let p=t.children.slice(0,10),c=Math.min(34,(r-24)/Math.max(p.length,1)),d=p[0]?.size||1;p.forEach((b,y)=>{let L=14+y*c,T=Math.max(6,(i-200)*b.size/d);n.fillStyle=g?"#4e535c":"#a6aab2",n.font="11.5px Segoe UI, sans-serif",n.textAlign="left",n.fillText(b.name.slice(0,20),16,L+c*.56),n.fillStyle="#4a90f5",n.fillRect(140,L+5,T,Math.max(10,c-11)),n.fillStyle=g?"#18181b":"#e8e8e8",n.font="11px Segoe UI, sans-serif",n.fillText(z(b.size),148+T,L+c*.56)})}else{let p=[];((c,d,b,y,L)=>{let T=c.reduce((I,ee)=>I+ee.size,0)||1,_=d,F=b,E=y,C=L,x=T;c.forEach((I)=>{let ee=I.size/Math.max(x,1);if(E>=C){let R=Math.max(2,E*ee);p.push({x:_,y:F,w:R,h:C,it:I}),_+=R,E-=R}else{let R=Math.max(2,C*ee);p.push({x:_,y:F,w:E,h:R,it:I}),F+=R,C-=R}x-=I.size})})(t.children,2,2,i-4,r-4),p.forEach((c)=>{let d=n.createLinearGradient(c.x,c.y,c.x+c.w,c.y+c.h);if(d.addColorStop(0,c.it.color||"#4a90f5"),d.addColorStop(1,"#1e222a"),n.fillStyle=d,n.fillRect(c.x+1,c.y+1,Math.max(1,c.w-2),Math.max(1,c.h-2)),n.strokeStyle=g?"rgba(255,255,255,.55)":"rgba(0,0,0,.6)",n.strokeRect(c.x+1,c.y+1,Math.max(1,c.w-2),Math.max(1,c.h-2)),c.w>64&&c.h>28)n.fillStyle="#fff",n.font="600 11px Segoe UI, sans-serif",n.textAlign="left",n.fillText(c.it.name.slice(0,Math.floor(c.w/7)),c.x+7,c.y+17),n.fillStyle="rgba(255,255,255,.82)",n.font="10px Segoe UI, sans-serif",n.fillText(z(c.it.size),c.x+7,c.y+31)}),o.onclick=(c)=>{let d=o.getBoundingClientRect(),b=c.clientX-d.left,y=c.clientY-d.top,L=p.find((T)=>b>=T.x&&b<=T.x+T.w&&y>=T.y&&y<=T.y+T.h);if(L?.it.path)s.duPath=L.it.path,H()}}}function K(e){if(s.view=e,document.querySelectorAll(".vbtn").forEach((t)=>t.classList.toggle("on",t.dataset.view===e)),a("viewList")?.classList.toggle("hide",e!=="list"),a("viewGridWrap")?.classList.toggle("hide",e!=="grid"),a("viewDU")?.classList.toggle("hide",e!=="split"&&e!=="wiztree"),e==="split"||e==="wiztree")H()}function qe(){let e=a("sidebar");if(!e)return;let t=e.classList.contains("hide");e.classList.toggle("hide",!t),a("btnSidebar")?.classList.toggle("on",t)}function _e(){let e=a("preview");if(!e)return;let t=e.classList.contains("hide");if(e.classList.toggle("hide",!t),a("pvSplit")?.classList.toggle("hide",!t),a("btnPreview")?.classList.toggle("on",t),t)Le()}async function J(){if(typeof window.showDirectoryPicker==="function")try{let e=await window.showDirectoryPicker({mode:"read"}),t=[],o=a("sText");if(o)o.textContent="Indexing folder in browser…";let l=async(i,r,h)=>{if(h>8||t.length>25e3)return;for await(let[n,g]of i.entries()){let p=r?`${r}\\${n}`:n;if(g.kind==="directory")t.push({name:n,path:r,full_path:p,size:0,is_dir:!0,ext:"",mtime_ms:Date.now(),modified:"—",clutter:/node_modules|target|\.git/i.test(p)}),await l(g,p,h+1);else{let f=g,c=0,d=Date.now(),b=null;try{let L=await f.getFile();c=L.size,d=L.lastModified;let T=n.includes(".")?(n.split(".").pop()||"").toLowerCase():"";if((A.has(T)||V.has(T))&&t.filter((_)=>_.blobUrl).length<180)b=URL.createObjectURL(L)}catch{}let y=n.includes(".")?(n.split(".").pop()||"").toLowerCase():"";t.push({name:n,path:r,full_path:p,size:c,is_dir:!1,ext:y,mtime_ms:d,modified:O(d),blobUrl:b,fileHandle:f,clutter:/node_modules|target|\.git|AppData\\Local\\Temp/i.test(p)})}}};await l(e,e.name,0),s.mode="browser",s.files=t,s.scope="",s.duPath="",j(),S()}catch{}else U("dirFallback")?.click()}let ne=U("dirFallback");if(ne)ne.onchange=()=>{let e=[...ne.files||[]];if(!e.length)return;s.mode="browser",s.files=e.map((t)=>{let o=t.webkitRelativePath||t.name,l=o.replace(/\//g,"\\").split("\\"),i=l.pop()||t.name,r=i.includes(".")?(i.split(".").pop()||"").toLowerCase():"";return{name:i,path:l.join("\\"),full_path:o.replace(/\//g,"\\"),size:t.size,is_dir:!1,ext:r,mtime_ms:t.lastModified,modified:O(t.lastModified),blobUrl:A.has(r)?URL.createObjectURL(t):null}}),j(),S()};async function Se(){if(P)return;try{let e=new AbortController;setTimeout(()=>e.abort(),650);let t=await fetch(`${s.agentBase}/health`,{signal:e.signal});if(!t.ok)return;let o=await t.json();if(o&&(o.ok||(o.total_files??-1)>=0)){s.mode="agent";try{let l=await fetch(`${s.agentBase}/drives`).then((i)=>i.json());s.agentDrives=Array.isArray(l)?l:l.drives||[]}catch{}j(),S()}}catch{}}let oe,M=U("q");if(M)M.oninput=()=>{if(oe!==void 0)clearTimeout(oe);oe=setTimeout(S,45)};let Me=a("clrBtn");if(Me)Me.onclick=()=>{if(M)M.value="";S(),M?.focus()};let re=a("btnSmart");if(re)re.onclick=()=>{s.smart=!s.smart,re.classList.toggle("on",s.smart),S()};let ae=a("btnClean");if(ae)ae.onclick=()=>{s.clean=!s.clean,ae.classList.toggle("on",s.clean);let e=a("sMode");if(e)e.textContent=s.clean?"CLEAN":"ALL";j(),S()};let De=a("btnSidebar");if(De)De.onclick=qe;let Ce=a("btnPreview");if(Ce)Ce.onclick=_e;a("btnPickTop")?.addEventListener("click",J);let $e=a("btnPickStatus");if($e)$e.onclick=J;let Fe=a("duUp");if(Fe)Fe.onclick=()=>{s.duPath=be(s.duPath),H()};document.querySelectorAll(".vbtn").forEach((e)=>{e.onclick=()=>{let t=e.dataset.view;if(t)K(t)}}),document.querySelectorAll(".du-tab").forEach((e)=>{e.onclick=()=>{let t=e.dataset.dutab;if(!t)return;if(s.duTab=t,s.view==="wiztree")K("split");else H()}}),document.querySelectorAll(".th").forEach((e)=>{e.onclick=()=>{let t=+(e.dataset.col||"0");if(s.sortCol===t)s.sortAsc=!s.sortAsc;else s.sortCol=t,s.sortAsc=!0;document.querySelectorAll(".th").forEach((o,l)=>{o.classList.toggle("sort",l===s.sortCol);let i=a("arr"+l);if(i)i.textContent=l===s.sortCol?s.sortAsc?"▲":"▼":""}),S()}});let le=a("rows");if(le)le.onclick=(e)=>{let t=e.target?.closest(".row");if(!t||t.dataset.i==null)return;s.sel=+t.dataset.i,N()},le.ondblclick=(e)=>{let t=e.target?.closest(".row");if(t&&t.dataset.i!=null&&s.hits[+t.dataset.i])G(s.hits[+t.dataset.i])};let ce=a("viewGridInner");if(ce)ce.onclick=(e)=>{let t=e.target?.closest(".gcard");if(!t||t.dataset.i==null)return;s.sel=+t.dataset.i,N()},ce.ondblclick=(e)=>{let t=e.target?.closest(".gcard");if(t&&t.dataset.i!=null&&s.hits[+t.dataset.i])G(s.hits[+t.dataset.i])};let de=U("tileZoom");if(de)de.oninput=()=>a("viewGrid")?.style.setProperty("--tile",de.value+"px");let pe=a("btnGridOverlay");if(pe)pe.onclick=()=>{s.gridOverlay=!s.gridOverlay,pe.classList.toggle("on",s.gridOverlay),a("viewGrid")?.classList.toggle("ov-names",s.gridOverlay)};let ue=a("btnGridCompact");if(ue)ue.onclick=()=>{s.gridCompact=!s.gridCompact,ue.classList.toggle("on",s.gridCompact),a("viewGrid")?.classList.toggle("gcompact",s.gridCompact)};let me=a("btnMenu"),W=a("appMenu");if(me&&W)me.onclick=(e)=>{e.stopPropagation(),W.innerHTML=`
+        <div class="mi" data-a="pick"><span>Index Local Folder…</span></div>
+        <div class="mi" data-a="agent"><span>Connect Desktop Service</span></div>
+        <div class="mi" data-a="demo"><span>Reset Demo Dataset</span></div>
+        <div class="msep"></div>
+        <div class="mi" data-a="dark"><span>Dark Theme</span><span>${s.theme==="dark"?"✓":""}</span></div>
+        <div class="mi" data-a="oled"><span>OLED Black Theme</span><span>${s.theme==="oled"?"✓":""}</span></div>
+        <div class="mi" data-a="light"><span>Light Theme</span><span>${s.theme==="light"?"✓":""}</span></div>
+        <div class="msep"></div>
+        <a class="mi" href="/#download" target="_top" style="text-decoration:none;color:inherit"><span>Download Desktop App</span></a>`;let t=me.getBoundingClientRect();W.style.right=Math.max(8,window.innerWidth-t.right)+"px",W.style.top=t.bottom+4+"px",W.classList.add("show")},W.onclick=(e)=>{let t=e.target?.closest(".mi")?.dataset.a;if(W.classList.remove("show"),t==="pick")J();if(t==="agent")s.mode="demo",Se();if(t==="demo")s.mode="demo",s.files=te(),s.scope="",j(),S();if(t==="dark"||t==="oled"||t==="light")we(t)};document.onclick=()=>W?.classList.remove("show");let Y=a("pvSplit");if(Y)Y.onmousedown=(e)=>{let t=a("preview");if(!t)return;e.preventDefault(),Y.classList.add("drag");let o=e.clientX,l=t.offsetWidth,i=(h)=>{t.style.width=Math.max(230,Math.min(560,l-(h.clientX-o)))+"px"},r=()=>{Y.classList.remove("drag"),window.removeEventListener("mousemove",i),window.removeEventListener("mouseup",r)};window.addEventListener("mousemove",i),window.addEventListener("mouseup",r)};window.addEventListener("keydown",(e)=>{let t=document.activeElement?.tagName??"",o=["INPUT","TEXTAREA","SELECT"].includes(t),l=a("overlay");if(e.key==="Escape"){if(l&&!l.classList.contains("hide")){X();return}if(M&&M.value)M.value="",S();return}let i=document.activeElement===M;if((!o||i)&&l?.classList.contains("hide")&&(s.view==="list"||s.view==="grid")){if(e.key==="ArrowDown"&&s.sel<s.hits.length-1)e.preventDefault(),s.sel++,N();if(e.key==="ArrowUp"&&s.sel>0)e.preventDefault(),s.sel--,N();if(!o&&e.key===" "&&s.hits[s.sel])e.preventDefault(),G(s.hits[s.sel]);if(e.key==="Enter"&&s.hits[s.sel])e.preventDefault(),G(s.hits[s.sel])}}),window.addEventListener("message",(e)=>{let t=e.data;if(!t||typeof t!=="object")return;if(t.type==="t1f:theme"&&t.theme)we(t.theme);if(t.type==="t1f:view"&&t.view)K(t.view);if(t.type==="t1f:focus")M?.focus();if(t.type==="t1f:pick")J()}),window.addEventListener("resize",()=>{if(se(),s.view==="split"||s.view==="wiztree")H()});let Pe=k.get("q");if(Pe&&M)M.value=Pe;if(k.get("preview")==="0")a("preview")?.classList.add("hide"),a("pvSplit")?.classList.add("hide"),a("btnPreview")?.classList.remove("on");if(P)a("sidebar")?.classList.add("hide"),a("btnSidebar")?.classList.remove("on");if(se(),j(),K(s.view),S(),!P)Se(),setTimeout(()=>{M?.focus()},60)})();})();</script>
 </body>
 </html>
