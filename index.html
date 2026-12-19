@@ -16,7 +16,7 @@
 <meta property="og:title" content="ThatOneFile: Instant File Search in Pure Rust">
 <meta property="og:description" content="Find any file in milliseconds. 2.6 MB native Rust binary with NTFS MFT indexing, storm control, Spotlight launcher, disk analyzer, and QuickLook.">
 <meta property="og:url" content="https://thatonefile.com/">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://lunarwerx.com/#organization","name":"LunarWerx Studios","url":"https://lunarwerx.com/","sameAs":["https://lunarwerx.com/","https://github.com/LunarWerxs"]},{"@type":"WebSite","@id":"https://thatonefile.com/#website","name":"ThatOneFile","url":"https://thatonefile.com/","dateModified":"2026-12-19","publisher":{"@id":"https://lunarwerx.com/#organization"}},{"@type":"SoftwareApplication","@id":"https://thatonefile.com/#software","name":"ThatOneFile","url":"https://thatonefile.com/","description":"Native Rust file search with NTFS MFT indexing, Spotlight launcher, built-in disk analyzer, Spacebar QuickLook, CLI, HTTP API, and 29-tool MCP server.","applicationCategory":"UtilitiesApplication","operatingSystem":"Windows, macOS, Linux","softwareVersion":"0.5.0","dateModified":"2026-12-19","author":{"@id":"https://lunarwerx.com/#organization"},"publisher":{"@id":"https://lunarwerx.com/#organization"},"sameAs":["https://lunarwerx.com/","https://github.com/LunarWerxs","https://github.com/LunarWerxs/ThatOneFile"],"offers":{"@type":"Offer","price":"0","priceCurrency":"USD","availability":"https://schema.org/InStock"}},{"@type":"FAQPage","@id":"https://thatonefile.com/#faq","mainEntity":[{"@type":"Question","name":"How does ThatOneFile index files so quickly?","acceptedAnswer":{"@type":"Answer","text":"On Windows it reads the NTFS Master File Table directly and batches live USN journal changes. On macOS and Linux it uses parallel walkers paired with FSEvents and inotify."}},{"@type":"Question","name":"Does ThatOneFile include an MCP server and CLI?","acceptedAnswer":{"@type":"Answer","text":"Yes. It ships a compact CLI (t1f), an OpenAPI 3.1 HTTP API on 127.0.0.1:17420, and a 29-tool MCP server supporting stdio (--mcp) and Streamable HTTP."}},{"@type":"Question","name":"Is ThatOneFile free?","acceptedAnswer":{"@type":"Answer","text":"ThatOneFile is free for personal use, with optional commercial seat licenses for teams and enterprise deployments."}}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://lunarwerx.com/#organization","name":"LunarWerx Studios","url":"https://lunarwerx.com/","sameAs":["https://lunarwerx.com/","https://github.com/LunarWerxs"]},{"@type":"WebSite","@id":"https://thatonefile.com/#website","name":"ThatOneFile","url":"https://thatonefile.com/","dateModified":"2026-12-19","publisher":{"@id":"https://lunarwerx.com/#organization"}},{"@type":"SoftwareApplication","@id":"https://thatonefile.com/#software","name":"ThatOneFile","url":"https://thatonefile.com/","description":"Native Rust file search with NTFS MFT indexing, Spotlight launcher, built-in disk analyzer, Spacebar QuickLook, CLI, HTTP API, and 29-tool MCP server.","applicationCategory":"UtilitiesApplication","operatingSystem":"Windows, macOS, Linux","softwareVersion":"1.0.0","dateModified":"2026-12-19","author":{"@id":"https://lunarwerx.com/#organization"},"publisher":{"@id":"https://lunarwerx.com/#organization"},"sameAs":["https://lunarwerx.com/","https://github.com/LunarWerxs","https://github.com/LunarWerxs/ThatOneFile"],"offers":{"@type":"Offer","price":"0","priceCurrency":"USD","availability":"https://schema.org/InStock"}},{"@type":"FAQPage","@id":"https://thatonefile.com/#faq","mainEntity":[{"@type":"Question","name":"How does ThatOneFile index files so quickly?","acceptedAnswer":{"@type":"Answer","text":"On Windows it reads the NTFS Master File Table directly and batches live USN journal changes. On macOS and Linux it uses parallel walkers paired with FSEvents and inotify."}},{"@type":"Question","name":"Does ThatOneFile include an MCP server and CLI?","acceptedAnswer":{"@type":"Answer","text":"Yes. It ships a compact CLI (t1f), an OpenAPI 3.1 HTTP API on 127.0.0.1:17420, and a 29-tool MCP server supporting stdio (--mcp) and Streamable HTTP."}},{"@type":"Question","name":"Is ThatOneFile free?","acceptedAnswer":{"@type":"Answer","text":"ThatOneFile is free for personal use, with optional commercial seat licenses for teams and enterprise deployments."}}]}]}</script>
 <script>
   try {
     var t = localStorage.getItem('t1f-theme');
@@ -351,13 +351,13 @@
 <main>
   <section class="hero" style="border-top:0">
     <div class="wrap">
-      <div class="kicker"><span class="kicker-dot"></span>v0.5.0 &middot; Windows, macOS, Linux &amp; ARM64 &middot; Free for personal use</div>
+      <div class="kicker"><span class="kicker-dot"></span>v1.0.0 &middot; Windows, macOS, Linux &amp; ARM64 &middot; Free for personal use</div>
       <h1>Find any file. Instantly.</h1>
       <p class="sub">Native Rust file search, built-in Spotlight launcher, disk analyzer, and Spacebar QuickLook in 2.91 MB. Fast to index, quiet during heavy builds.</p>
       <div class="cta-row">
-        <a class="btn btn-primary btn-lg" id="heroDl" href="https://github.com/LunarWerxs/ThatOneFile/releases/download/v0.5.0/ThatOneFile-Setup-0.5.0.exe">
+        <a class="btn btn-primary btn-lg" id="heroDl" href="https://github.com/LunarWerxs/ThatOneFile/releases/download/v1.0.0/ThatOneFile-Setup-1.0.0.exe">
           <svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.5l7.5-1.1v7.2H3V5.5zm8.7-1.3L21 2.8v8.8h-9.3V4.2zM3 12.8h7.5v7.1L3 18.8v-6zm8.7 0H21v8.4l-9.3-1.3v-7.1z"/></svg>
-          Download for Windows (v0.5.0)
+          Download for Windows (v1.0.0)
         </a>
       </div>
       <div class="os-row">
@@ -576,7 +576,7 @@
   <section id="download">
     <div class="wrap">
       <div class="eyebrow">Downloads</div>
-      <h2>Get ThatOneFile v0.5.0</h2>
+      <h2>Get ThatOneFile v1.0.0</h2>
       <p class="sec-sub">Free for personal use. Optional commercial seat licenses for teams and enterprise rollouts.</p>
       <div class="dl-grid">
         <div class="dl-card featured" id="download-win">
@@ -588,13 +588,13 @@
           </div>
           <p>Full desktop UI, Spotlight launcher, NTFS MFT engine, USN storm control, QuickLook, Service, CLI, and MCP.</p>
           <div class="dl-btns">
-            <a class="btn btn-primary" href="https://github.com/LunarWerxs/ThatOneFile/releases/download/v0.5.0/ThatOneFile-Setup-0.5.0.exe">
+            <a class="btn btn-primary" href="https://github.com/LunarWerxs/ThatOneFile/releases/download/v1.0.0/ThatOneFile-Setup-1.0.0.exe">
               <svg class="ico-sm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.5l7.5-1.1v7.2H3V5.5zm8.7-1.3L21 2.8v8.8h-9.3V4.2zM3 12.8h7.5v7.1L3 18.8v-6zm8.7 0H21v8.4l-9.3-1.3v-7.1z"/></svg>
               Installer x64 (.exe)
             </a>
             <div class="dl-row">
-              <a class="btn btn-sm" href="https://github.com/LunarWerxs/ThatOneFile/releases/download/v0.5.0/ThatOneFile-Portable-0.5.0.zip">Portable x64</a>
-              <a class="btn btn-sm" href="https://github.com/LunarWerxs/ThatOneFile/releases/download/v0.5.0/ThatOneFile-win-arm64-0.5.0.exe">ARM64</a>
+              <a class="btn btn-sm" href="https://github.com/LunarWerxs/ThatOneFile/releases/download/v1.0.0/ThatOneFile-Portable-1.0.0.zip">Portable x64</a>
+              <a class="btn btn-sm" href="https://github.com/LunarWerxs/ThatOneFile/releases/download/v1.0.0/ThatOneFile-win-arm64-1.0.0.exe">ARM64</a>
             </div>
           </div>
         </div>
@@ -607,11 +607,11 @@
           </div>
           <p>Parallel walker, FSEvents live watcher, <code>launchd</code> service, CLI, MCP, and browser UI.</p>
           <div class="dl-btns">
-            <a class="btn" href="https://github.com/LunarWerxs/ThatOneFile/releases/download/v0.5.0/ThatOneFile-macos-arm64-0.5.0.tar.gz">
+            <a class="btn" href="https://github.com/LunarWerxs/ThatOneFile/releases/download/v1.0.0/ThatOneFile-macos-arm64-1.0.0.tar.gz">
               <svg class="ico-sm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83zM15.97 6.33c.64-.78 1.08-1.86.96-2.94-.93.04-2.06.62-2.72 1.4-.59.68-1.11 1.79-.97 2.84 1.04.08 2.09-.52 2.73-1.3z"/></svg>
               Apple Silicon (arm64)
             </a>
-            <a class="btn btn-sm" href="https://github.com/LunarWerxs/ThatOneFile/releases/download/v0.5.0/ThatOneFile-macos-x64-0.5.0.tar.gz">Intel (x86_64)</a>
+            <a class="btn btn-sm" href="https://github.com/LunarWerxs/ThatOneFile/releases/download/v1.0.0/ThatOneFile-macos-x64-1.0.0.tar.gz">Intel (x86_64)</a>
           </div>
         </div>
         <div class="dl-card" id="download-linux">
@@ -624,12 +624,12 @@
           <p>Parallel walker, smart <code>inotify</code> watcher, <code>systemd</code> unit, CLI, MCP, and browser UI.</p>
           <div class="dl-btns">
             <div class="dl-row">
-              <a class="btn btn-sm" href="https://github.com/LunarWerxs/ThatOneFile/releases/download/v0.5.0/thatonefile_0.5.0_amd64.deb">.deb x64</a>
-              <a class="btn btn-sm" href="https://github.com/LunarWerxs/ThatOneFile/releases/download/v0.5.0/thatonefile_0.5.0_arm64.deb">.deb arm64</a>
+              <a class="btn btn-sm" href="https://github.com/LunarWerxs/ThatOneFile/releases/download/v1.0.0/thatonefile_1.0.0_amd64.deb">.deb x64</a>
+              <a class="btn btn-sm" href="https://github.com/LunarWerxs/ThatOneFile/releases/download/v1.0.0/thatonefile_1.0.0_arm64.deb">.deb arm64</a>
             </div>
             <div class="dl-row">
-              <a class="btn btn-sm" href="https://github.com/LunarWerxs/ThatOneFile/releases/download/v0.5.0/ThatOneFile-linux-x64-0.5.0.tar.gz">.tar.gz x64</a>
-              <a class="btn btn-sm" href="https://github.com/LunarWerxs/ThatOneFile/releases/download/v0.5.0/ThatOneFile-linux-arm64-0.5.0.tar.gz">.tar.gz arm64</a>
+              <a class="btn btn-sm" href="https://github.com/LunarWerxs/ThatOneFile/releases/download/v1.0.0/ThatOneFile-linux-x64-1.0.0.tar.gz">.tar.gz x64</a>
+              <a class="btn btn-sm" href="https://github.com/LunarWerxs/ThatOneFile/releases/download/v1.0.0/ThatOneFile-linux-arm64-1.0.0.tar.gz">.tar.gz arm64</a>
             </div>
           </div>
         </div>
