@@ -1,0 +1,16 @@
+# ThatOneFile (T1F)
+
+> Blazing-fast, bloat-free instant file search for Windows, macOS, and Linux. Written in pure Rust.
+
+- Website: https://thatonefile.com/
+- Browser Search App: https://thatonefile.com/search/
+- Releases & Downloads: https://github.com/LunarWerxs/ThatOneFile/releases/latest
+- Issue Tracker: https://github.com/LunarWerxs/ThatOneFile/issues
+
+## Highlights
+- Direct NTFS MFT scanning with storm-proof USN journal batching (Windows) and native OS watchers (macOS FSEvents / Linux inotify).
+- 3-tier smart scanning with zero-stall warm boot.
+- Native Win32 Dark & Light UI with scan progress bar, Spacebar QuickLook, tabs, and Simple/Advanced Settings.
+- Optional Windows Service (`ThatOneFileService`) with automatic GUI handoff and optional zero-tray shortcut mode.
+- Zero-install Browser Search App (`/search/`), tiny ~250 KB CLI (`t1f.exe`), localhost HTTP API (`127.0.0.1:17420`), and stdio MCP server (`--mcp`).
+- Hardened auto-updater using a two-key Ed25519 signature ring, SHA-256 verification, strict HTTPS origin lock, and PE version binding.

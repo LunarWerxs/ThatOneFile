@@ -1,0 +1,1157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>ThatOneFile — Instant Search</title>
+<style>
+  :root {
+    --bg: #0a0a0a;
+    --alt: #131417;
+    --chrome: #181818;
+    --input: #121212;
+    --header: #181818;
+    --header-hot: #26282c;
+    --sort-col: #12161d;
+    --sort-col-alt: #191d25;
+    --hover: #242830;
+    --sel: #264f78;
+    --border: #323438;
+    --text: #ebedf0;
+    --muted: #9aa0a6;
+    --accent: #58a6ff;
+    --ok: #3fb950;
+    --warn: #d29922;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+    --ui: "Segoe UI", system-ui, -apple-system, sans-serif;
+  }
+  [data-theme="light"] {
+    --bg: #ffffff;
+    --alt: #f7f8fa;
+    --chrome: #f3f3f3;
+    --input: #ffffff;
+    --header: #f3f3f3;
+    --header-hot: #e5eaf0;
+    --sort-col: #f1f5fb;
+    --sort-col-alt: #e9eff8;
+    --hover: #eef2f7;
+    --sel: #cce8ff;
+    --border: #d0d7de;
+    --text: #14161a;
+    --muted: #5f6368;
+    --accent: #0067c0;
+    --ok: #1a7f37;
+    --warn: #9a6700;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; font: 13px/1.35 var(--ui); background: var(--chrome); color: var(--text); overflow: hidden; }
+  .app { display: flex; flex-direction: column; height: 100%; }
+
+  .topbar {
+    display: flex; align-items: center; gap: 8px;
+    padding: 6px 10px; background: var(--chrome); border-bottom: 1px solid var(--border);
+  }
+  .brand { display: flex; align-items: center; gap: 7px; font-weight: 600; font-size: 13px; white-space: nowrap; }
+  .brand svg { width: 18px; height: 18px; }
+  .tabs { display: flex; align-items: center; gap: 3px; flex: 1; overflow-x: auto; }
+  .tab {
+    display: flex; align-items: center; gap: 6px; padding: 4px 10px;
+    background: transparent; color: var(--muted); border: 1px solid transparent;
+    border-radius: 5px; cursor: pointer; font-size: 12px; white-space: nowrap; max-width: 180px;
+  }
+  .tab.active { background: var(--header-hot); color: var(--text); border-color: var(--border); }
+  .tab:hover:not(.active) { background: var(--hover); color: var(--text); }
+  .tab .x { opacity: .6; padding: 0 2px; border-radius: 3px; }
+  .tab .x:hover { opacity: 1; background: var(--border); }
+  .icon-btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+    height: 26px; min-width: 26px; padding: 0 8px;
+    background: transparent; color: var(--muted); border: 1px solid transparent;
+    border-radius: 5px; cursor: pointer; font: 12px var(--ui); white-space: nowrap;
+  }
+  .icon-btn:hover { background: var(--hover); color: var(--text); border-color: var(--border); }
+  .icon-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .btn {
+    padding: 4px 10px; border-radius: 5px; font: 12px var(--ui); cursor: pointer;
+    background: var(--header-hot); color: var(--text); border: 1px solid var(--border); white-space: nowrap;
+  }
+  .btn:hover { border-color: var(--accent); }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--muted); display: inline-block; }
+  .dot.ok { background: var(--ok); }
+  .dot.warn { background: var(--warn); }
+
+  .search-row { padding: 6px 10px 4px; background: var(--chrome); }
+  .search-box {
+    display: flex; align-items: center; gap: 6px;
+    height: 32px; padding: 0 6px 0 10px;
+    background: var(--input); border: 1px solid var(--border); border-radius: 6px;
+  }
+  .search-box:focus-within { border-color: var(--accent); }
+  .search-box input {
+    flex: 1; background: transparent; border: 0; outline: none;
+    color: var(--text); font: 14px var(--ui);
+  }
+  .chips {
+    display: flex; align-items: center; gap: 4px; flex-wrap: nowrap; overflow-x: auto;
+    padding: 4px 10px 6px; background: var(--chrome); border-bottom: 1px solid var(--border);
+  }
+  .chip {
+    padding: 2px 9px; border-radius: 99px; font-size: 11px; cursor: pointer; white-space: nowrap;
+    background: transparent; color: var(--muted); border: 1px solid var(--border);
+  }
+  .chip:hover { color: var(--text); background: var(--hover); }
+  .chip.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+  .banner {
+    display: none; align-items: center; gap: 10px; flex-wrap: wrap;
+    padding: 8px 12px; background: #171d28; border-bottom: 1px solid var(--border); font-size: 12.5px;
+  }
+  [data-theme="light"] .banner { background: #e8f1fb; }
+  .banner.show { display: flex; }
+
+  .table-wrap { flex: 1; overflow: auto; background: var(--bg); position: relative; }
+  .empty-state {
+    display: none; flex-direction: column; align-items: center; justify-content: center;
+    gap: 12px; padding: 48px 24px; text-align: center; height: 100%; min-height: 280px;
+  }
+  .empty-state.show { display: flex; }
+  .empty-state h2 { font-size: 18px; font-weight: 600; color: var(--text); }
+  .empty-state p { max-width: 520px; font-size: 13px; color: var(--muted); line-height: 1.5; }
+  .empty-state .actions { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-top: 4px; }
+  table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+  thead th {
+    position: sticky; top: 0; z-index: 2;
+    padding: 6px 10px; text-align: left; font-weight: 500; font-size: 12px;
+    background: var(--header); color: var(--muted);
+    border-bottom: 1px solid var(--border); border-right: 1px solid var(--border);
+    cursor: pointer; user-select: none; white-space: nowrap;
+  }
+  thead th.sorted { background: var(--header-hot); color: var(--accent); font-weight: 600; border-bottom: 2px solid var(--accent); }
+  thead th.num { text-align: right; }
+  tbody tr { height: 24px; cursor: default; }
+  tbody tr:nth-child(even) { background: var(--alt); }
+  tbody tr:hover { background: var(--hover); }
+  tbody tr.selected { background: var(--sel) !important; color: #fff; }
+  [data-theme="light"] tbody tr.selected { color: #000; }
+  tbody td {
+    padding: 0 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    font-size: 12.5px;
+  }
+  tbody td.sort-col { background: var(--sort-col); }
+  tbody tr:nth-child(even) td.sort-col { background: var(--sort-col-alt); }
+  tbody tr.selected td.sort-col { background: transparent; }
+  tbody td.num { text-align: right; color: var(--muted); font-variant-numeric: tabular-nums; }
+  tbody td.muted { color: var(--muted); }
+  tbody td.name-cell { display: flex; align-items: center; gap: 6px; height: 24px; }
+  .pin { cursor: pointer; opacity: .35; font-size: 12px; }
+  .pin:hover, .pin.on { opacity: 1; color: #f5b942; }
+  .act { opacity: 0; margin-left: auto; display: inline-flex; gap: 4px; }
+  tr:hover .act, tr.selected .act { opacity: 1; }
+  .act button {
+    padding: 1px 5px; font-size: 11px; border-radius: 3px; cursor: pointer;
+    background: var(--header-hot); color: var(--text); border: 1px solid var(--border);
+  }
+
+  .status {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    height: 24px; padding: 0 10px; font-size: 11.5px; color: var(--muted);
+    background: var(--chrome); border-top: 1px solid var(--border);
+  }
+  .badge {
+    padding: 1px 6px; border-radius: 4px; font-size: 10.5px; font-weight: 600;
+    background: var(--accent); color: #fff; margin-left: 6px;
+  }
+
+  .backdrop {
+    display: none; position: fixed; inset: 0; z-index: 50;
+    background: rgba(0,0,0,.62); align-items: center; justify-content: center; padding: 24px;
+  }
+  .backdrop.show { display: flex; }
+  .modal {
+    width: min(880px, 92vw); max-height: 86vh; display: flex; flex-direction: column;
+    background: var(--chrome); border: 1px solid var(--border); border-radius: 10px; overflow: hidden;
+    box-shadow: 0 24px 60px rgba(0,0,0,.55);
+  }
+  .modal-hdr {
+    display: flex; align-items: center; gap: 10px; padding: 10px 14px;
+    border-bottom: 1px solid var(--border); background: var(--chrome);
+  }
+  .modal-hdr .meta { flex: 1; min-width: 0; }
+  .modal-hdr .title { font-weight: 600; font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .modal-hdr .sub { font-size: 11.5px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .modal-body { flex: 1; overflow: auto; background: var(--input); padding: 14px; min-height: 220px; }
+  .modal-body pre { font: 12px/1.45 var(--mono); white-space: pre-wrap; word-break: break-word; color: var(--text); }
+  .modal-body img, .modal-body video, .modal-body audio { display: block; max-width: 100%; max-height: 68vh; margin: 0 auto; border-radius: 4px; }
+  .modal-body embed { width: 100%; height: 68vh; border: 0; }
+  .folder-item { display: flex; gap: 10px; padding: 3px 6px; font: 12px var(--mono); border-radius: 3px; }
+  .folder-item:hover { background: var(--hover); }
+  .folder-item .sz { width: 82px; text-align: right; color: var(--muted); flex-shrink: 0; }
+  textarea.rules {
+    width: 100%; height: 220px; resize: vertical; background: var(--input); color: var(--text);
+    border: 1px solid var(--border); border-radius: 6px; padding: 8px; font: 12px/1.4 var(--mono);
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="topbar">
+    <div class="brand">
+      <svg viewBox="0 0 24 24" fill="none">
+        <rect width="24" height="24" rx="6" fill="#1877f2"/>
+        <circle cx="11" cy="11" r="4.5" stroke="#fff" stroke-width="2.1"/>
+        <path d="M14.5 14.5L18.5 18.5" stroke="#fff" stroke-width="2.1" stroke-linecap="round"/>
+      </svg>
+      <span>ThatOneFile</span>
+    </div>
+    <div class="tabs" id="tabs"></div>
+    <button class="icon-btn" id="btnAddTab" title="New Tab (Ctrl+T)">+</button>
+    <button class="btn primary" id="btnAddFolder" title="Add a local folder to index right in your browser (zero install)" style="display:none">+ Add Folder</button>
+    <button class="icon-btn" id="btnRefresh" title="Refresh indexed folders" style="display:none">↻</button>
+    <button class="icon-btn" id="btnAgent" title="Connection settings"><span class="dot" id="connDot"></span><span id="connLabel">Starting…</span></button>
+    <button class="icon-btn" id="btnTheme" title="Toggle Dark/Light">◐</button>
+  </div>
+
+  <div class="banner" id="banner">
+    <span id="bannerText">Zero-install Browser Mode — pick any folder to index &amp; search instantly (saved locally in IndexedDB).</span>
+    <button class="btn primary" id="btnPickFolder">+ Add Folder</button>
+    <button class="btn" id="btnSetUrl">Connect Desktop Agent</button>
+  </div>
+
+  <div class="search-row">
+    <div class="search-box">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--muted)"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+      <input id="q" type="text" placeholder="Search files, folders, ext:rs;toml, size:>10mb, dm:today, dm:>now-5, !exclude, a|b … (Space = QuickLook)" autocomplete="off" spellcheck="false" />
+      <button class="icon-btn" id="btnClear" title="Clear search" style="display:none">×</button>
+      <button class="icon-btn" id="btnClutter" title="Hide Clutter Folders (left-click toggle, right-click edit)">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 5h18l-7 8v6l-4-2v-4L3 5z"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="chips" id="chips"></div>
+
+  <input id="dirFallback" type="file" webkitdirectory multiple style="display:none" />
+  <div class="table-wrap" id="tableWrap">
+    <table id="resTable">
+      <colgroup>
+        <col style="width:28%" />
+        <col style="width:42%" />
+        <col style="width:9%" />
+        <col style="width:13%" />
+        <col style="width:8%" />
+      </colgroup>
+      <thead>
+        <tr>
+          <th data-col="name">Name</th>
+          <th data-col="path">Path</th>
+          <th data-col="size" class="num">Size</th>
+          <th data-col="mtime">Date Modified</th>
+          <th data-col="ext">Ext</th>
+        </tr>
+      </thead>
+      <tbody id="tbody"></tbody>
+    </table>
+    <div class="empty-state" id="emptyState">
+      <h2>Search local files right in your browser — no install needed</h2>
+      <p>Browsers don't let websites silently read <code>C:\</code>, so pick any folder to index and search it right here. For full-PC 18M-file search, run <strong>ThatOneFile.exe</strong> and open <code>http://127.0.0.1:17420/</code>.</p>
+      <div class="actions">
+        <button class="btn primary" id="btnEmptyPick" style="padding:8px 16px;font-size:13px">+ Pick a Folder to Search</button>
+        <button class="btn" id="btnEmptyAgent" style="padding:8px 14px;font-size:13px">Connect to ThatOneFile.exe</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="status">
+    <div id="statusLeft">Ready</div>
+    <div id="statusRight"></div>
+  </div>
+</div>
+
+<!-- QuickLook Modal -->
+<div class="backdrop" id="qlModal">
+  <div class="modal">
+    <div class="modal-hdr">
+      <div class="meta">
+        <div class="title" id="qlTitle"></div>
+        <div class="sub" id="qlSub"></div>
+      </div>
+      <button class="btn" id="qlOpen">Open</button>
+      <button class="btn" id="qlReveal">Reveal</button>
+      <button class="btn" id="qlCopy">Copy Path</button>
+      <button class="icon-btn" id="qlClose">×</button>
+    </div>
+    <div class="modal-body" id="qlBody"></div>
+  </div>
+</div>
+
+<!-- Hidden Folders Modal -->
+<div class="backdrop" id="omitModal">
+  <div class="modal" style="width:min(560px,92vw)">
+    <div class="modal-hdr">
+      <div class="meta">
+        <div class="title">Hidden Folders ("Hide Clutter")</div>
+        <div class="sub">One folder name or substring per line — hides clutter without deleting it from the index.</div>
+      </div>
+      <button class="icon-btn" id="omitClose">×</button>
+    </div>
+    <div class="modal-body">
+      <textarea class="rules" id="omitText"></textarea>
+      <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:10px">
+        <button class="btn" id="omitCancel">Cancel</button>
+        <button class="btn primary" id="omitSave">Save</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(() => {
+  const FILTERS = [
+    ["Everything", ""],
+    ["Folders", "folder:"],
+    ["Code", "ext:rs;js;ts;tsx;py;go;c;cpp;h;cs;toml;json;yaml;md"],
+    ["Images", "ext:png;jpg;jpeg;webp;gif;bmp;svg;ico"],
+    ["Video", "ext:mp4;mkv;avi;mov;webm"],
+    ["Audio", "ext:mp3;flac;wav;ogg;m4a"],
+    ["Docs", "ext:pdf;doc;docx;txt;md;xlsx;csv"],
+    ["Archives", "ext:zip;7z;rar;tar;gz;zst"],
+    ["Today", "dm:today"],
+    [">100 MB", "size:>100mb"],
+  ];
+
+  const DEFAULT_CLUTTER = [
+    "node_modules", ".git", "__pycache__", ".venv", ".cache", "target",
+    "$recycle.bin", "system volume information", "winsxs", "appdata", "temp", "tmp"
+  ];
+  const SYS_DIRS = new Set(["windows","winsxs","programdata","appdata","$recycle.bin","system volume information","program files","program files (x86)","library","usr","var","proc","sys","dev","recovery","perflogs"]);
+  const MASSIVE_DIRS = new Set(["node_modules",".git","target","backups","backup","archive","archives","cache","caches","temp","tmp",".cargo",".npm",".venv","__pycache__","steamapps","epic games"]);
+
+  const state = {
+    mode: "connecting", // "agent" | "browser"
+    baseUrl: "",
+    tabs: [{ query: "", filter: "", sort: "name", asc: true }],
+    activeTab: 0,
+    hits: [],
+    selected: 0,
+    total: 0,
+    totalBytes: 0,
+    elapsedMs: 0,
+    omitEnabled: localStorage.getItem("t1f_omit_on") === "1",
+    omitPatterns: (() => {
+      try { const p = JSON.parse(localStorage.getItem("t1f_omit_pats") || "null"); if (Array.isArray(p)) return p; } catch {}
+      return DEFAULT_CLUTTER.slice();
+    })(),
+    pins: new Set((() => { try { return JSON.parse(localStorage.getItem("t1f_browser_pins") || "[]"); } catch { return []; } })()),
+    browserFiles: [],
+    handles: [],
+    scanningBrowser: false,
+    partialBrowser: false,
+    health: null,
+  };
+
+  const $ = (id) => document.getElementById(id);
+  const qInput = $("q");
+  const tbody = $("tbody");
+  const savedTheme = localStorage.getItem("t1f_theme") || "dark";
+  document.documentElement.dataset.theme = savedTheme;
+
+  // --- IndexedDB persistence for Zero-Install Browser Mode ---
+  const DB_NAME = "t1f_browser_v1";
+  function openIdb() {
+    return new Promise((res, rej) => {
+      const req = indexedDB.open(DB_NAME, 1);
+      req.onupgradeneeded = () => {
+        const db = req.result;
+        if (!db.objectStoreNames.contains("meta")) db.createObjectStore("meta");
+      };
+      req.onsuccess = () => res(req.result);
+      req.onerror = () => rej(req.error);
+    });
+  }
+  async function idbGet(key) {
+    try {
+      const db = await openIdb();
+      return await new Promise((res) => {
+        const tx = db.transaction("meta", "readonly");
+        const r = tx.objectStore("meta").get(key);
+        r.onsuccess = () => res(r.result);
+        r.onerror = () => res(null);
+      });
+    } catch { return null; }
+  }
+  async function idbSet(key, val) {
+    try {
+      const db = await openIdb();
+      await new Promise((res) => {
+        const tx = db.transaction("meta", "readwrite");
+        tx.objectStore("meta").put(val, key);
+        tx.oncomplete = () => res();
+        tx.onerror = () => res();
+      });
+    } catch {}
+  }
+
+  // --- Formatting helpers ---
+  function fmtSize(b) {
+    if (!b) return "";
+    if (b >= 1073741824) return (b / 1073741824).toFixed(2) + " GB";
+    if (b >= 1048576) return (b / 1048576).toFixed(1) + " MB";
+    if (b >= 1024) return (b / 1024).toFixed(1) + " KB";
+    return b + " B";
+  }
+  function fmtMs(ms) {
+    if (!ms) return "";
+    const d = new Date(ms);
+    if (isNaN(d.getTime())) return "";
+    const p = (n) => String(n).padStart(2, "0");
+    return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`;
+  }
+  function fmtFiletime(ft) {
+    if (!ft) return "";
+    return fmtMs((ft - 116444736000000000) / 10000);
+  }
+  function fmtHex(bytes) {
+    let out = "";
+    for (let r = 0; r < bytes.length; r += 16) {
+      out += r.toString(16).padStart(4, "0").toUpperCase() + ": ";
+      let asc = "";
+      for (let i = 0; i < 16; i++) {
+        if (r + i < bytes.length) {
+          const b = bytes[r + i];
+          out += b.toString(16).padStart(2, "0").toUpperCase() + " ";
+          asc += (b >= 32 && b <= 126) ? String.fromCharCode(b) : ".";
+        } else out += "   ";
+        if (i === 7) out += " ";
+      }
+      out += " " + asc + "\n";
+    }
+    return out;
+  }
+  function esc(s) { return String(s).replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c])); }
+  function curTab() { return state.tabs[state.activeTab]; }
+
+  // --- Client-side query parser for zero-install Browser Mode ---
+  function parseSizeBytes(s) {
+    const m = s.trim().toLowerCase().match(/^([\d.]+)\s*(b|kb|k|mb|m|gb|g|tb|t)?$/);
+    if (!m) return null;
+    const n = parseFloat(m[1]);
+    const mult = { "":1, b:1, k:1024, kb:1024, m:1048576, mb:1048576, g:1073741824, gb:1073741824, t:1099511627776, tb:1099511627776 }[m[2] || ""] || 1;
+    return n * mult;
+  }
+  function parseDateBound(raw) {
+    const s = raw.trim().toLowerCase();
+    const now = Date.now();
+    const day = 86400000;
+    const todayStart = new Date(); todayStart.setHours(0,0,0,0);
+    if (s === "today") return { min: todayStart.getTime(), max: todayStart.getTime() + day - 1 };
+    if (s === "yesterday") return { min: todayStart.getTime() - day, max: todayStart.getTime() - 1 };
+    let m = s.match(/^(?:last|past)(\d+)(s|m|h|d|w)?$/);
+    if (m) {
+      const mult = { s:1000, m:60000, h:3600000, d:day, w:7*day }[m[2] || "d"];
+      return { min: now - parseInt(m[1],10)*mult, max: now + 60000 };
+    }
+    m = s.match(/^>now-(\d+)(s|m|h|d|w)?$/);
+    if (m) {
+      const mult = { s:1000, m:60000, h:3600000, d:day, w:7*day }[m[2] || "m"];
+      return { min: now - parseInt(m[1],10)*mult, max: Infinity };
+    }
+    return null;
+  }
+  function matchBrowserQuery(item, q) {
+    if (state.omitEnabled) {
+      const lp = item.full_path.toLowerCase();
+      for (const pat of state.omitPatterns) {
+        const clean = pat.replace(/\*/g, "").toLowerCase();
+        if (clean && lp.includes(clean)) return false;
+      }
+    }
+    if (!q) return true;
+    const orGroups = q.split(/\s+(?:OR|\|)\s+/i);
+    return orGroups.some((grp) => {
+      const toks = grp.match(/(?:[^\s"]+|"[^"]*")+/g) || [];
+      return toks.every((raw) => {
+        let neg = false;
+        let tok = raw;
+        if (tok.startsWith("!") && tok.length > 1) { neg = true; tok = tok.slice(1); }
+        tok = tok.replace(/^"|"$/g, "");
+        const tl = tok.toLowerCase();
+        let ok = true;
+        if (tl === "folder:" || tl === "dir:") ok = !!item.is_dir;
+        else if (tl === "file:") ok = !item.is_dir;
+        else if (tl.startsWith("ext:")) {
+          const exts = tl.slice(4).split(";").filter(Boolean);
+          ok = !item.is_dir && exts.includes((item.ext || "").toLowerCase());
+        } else if (tl.startsWith("size:")) {
+          const arg = tl.slice(5);
+          if (arg.startsWith(">=")) ok = item.size >= (parseSizeBytes(arg.slice(2)) ?? 0);
+          else if (arg.startsWith("<=")) ok = item.size <= (parseSizeBytes(arg.slice(2)) ?? Infinity);
+          else if (arg.startsWith(">")) ok = item.size > (parseSizeBytes(arg.slice(1)) ?? 0);
+          else if (arg.startsWith("<")) ok = item.size < (parseSizeBytes(arg.slice(1)) ?? Infinity);
+          else ok = item.size === parseSizeBytes(arg);
+        } else if (tl.startsWith("dm:")) {
+          const b = parseDateBound(tl.slice(3));
+          ok = !b || (item.mtime_ms >= b.min && item.mtime_ms <= b.max);
+        } else if (tl.includes("*") || tl.includes("?")) {
+          const rx = new RegExp("^" + tl.replace(/[.+^${}()|[\]\\]/g, "\\$&").replace(/\*/g, ".*").replace(/\?/g, ".") + "$", "i");
+          ok = rx.test(item.name);
+        } else {
+          ok = item.name.toLowerCase().includes(tl) || item.path.toLowerCase().includes(tl);
+        }
+        return neg ? !ok : ok;
+      });
+    });
+  }
+
+  // --- UI rendering ---
+  function renderTabs() {
+    const el = $("tabs");
+    el.innerHTML = "";
+    state.tabs.forEach((t, i) => {
+      const btn = document.createElement("div");
+      btn.className = "tab" + (i === state.activeTab ? " active" : "");
+      const lbl = document.createElement("span");
+      lbl.textContent = t.query.trim() || "Everything";
+      lbl.style.overflow = "hidden";
+      lbl.style.textOverflow = "ellipsis";
+      btn.appendChild(lbl);
+      if (state.tabs.length > 1) {
+        const x = document.createElement("span");
+        x.className = "x"; x.textContent = "×";
+        x.onclick = (e) => { e.stopPropagation(); closeTab(i); };
+        btn.appendChild(x);
+      }
+      btn.onclick = () => switchTab(i);
+      el.appendChild(btn);
+    });
+  }
+  function renderChips() {
+    const el = $("chips");
+    el.innerHTML = "";
+    const active = curTab().filter;
+    FILTERS.forEach(([label, expr]) => {
+      const c = document.createElement("button");
+      c.className = "chip" + (active === expr ? " active" : "");
+      c.textContent = label;
+      c.onclick = () => { curTab().filter = expr; renderChips(); runSearch(); };
+      el.appendChild(c);
+    });
+  }
+  function renderHeaders() {
+    const t = curTab();
+    document.querySelectorAll("thead th").forEach((th) => {
+      const col = th.dataset.col;
+      const base = { name: "Name", path: "Path", size: "Size", mtime: "Date Modified", ext: "Ext" }[col];
+      if (col === t.sort) {
+        th.classList.add("sorted");
+        th.textContent = base + (t.asc ? " ▲" : " ▼");
+      } else {
+        th.classList.remove("sorted");
+        th.textContent = base;
+      }
+    });
+  }
+
+  function renderRows() {
+    const sortCol = curTab().sort;
+    const frag = document.createDocumentFragment();
+    state.hits.forEach((it, i) => {
+      const tr = document.createElement("tr");
+      if (i === state.selected) tr.classList.add("selected");
+      tr.onclick = () => { state.selected = i; highlightSelected(); };
+      tr.ondblclick = () => {
+        if (state.mode === "agent") fetch(state.baseUrl + "/file/open", { method: "POST", headers: {"Content-Type":"application/json"}, body: JSON.stringify({ path: it.full_path }) });
+        else openQuickLook(i);
+      };
+
+      const tdName = document.createElement("td");
+      tdName.className = "name-cell" + (sortCol === "name" ? " sort-col" : "");
+      const isPinned = state.mode === "agent" ? !!it.pinned : state.pins.has(it.full_path.toLowerCase());
+      const star = document.createElement("span");
+      star.className = "pin" + (isPinned ? " on" : "");
+      star.textContent = "★";
+      star.title = isPinned ? "Unpin" : "Pin to top";
+      star.onclick = async (e) => {
+        e.stopPropagation();
+        if (state.mode === "agent") {
+          await fetch(state.baseUrl + "/pins", { method: "POST", headers: {"Content-Type":"application/json"}, body: JSON.stringify({ path: it.full_path }) });
+        } else {
+          const k = it.full_path.toLowerCase();
+          if (state.pins.has(k)) state.pins.delete(k); else state.pins.add(k);
+          localStorage.setItem("t1f_browser_pins", JSON.stringify([...state.pins]));
+        }
+        runSearch();
+      };
+      tdName.appendChild(star);
+
+      const icon = document.createElement("span");
+      icon.textContent = it.is_dir ? "📁" : "📄";
+      icon.style.fontSize = "12px";
+      tdName.appendChild(icon);
+
+      const nm = document.createElement("span");
+      nm.textContent = it.name;
+      nm.style.overflow = "hidden";
+      nm.style.textOverflow = "ellipsis";
+      tdName.appendChild(nm);
+
+      const act = document.createElement("span");
+      act.className = "act";
+      const bQl = document.createElement("button"); bQl.textContent = "QuickLook";
+      bQl.onclick = (e) => { e.stopPropagation(); state.selected = i; openQuickLook(i); };
+      act.appendChild(bQl);
+      if (state.mode === "agent") {
+        const bRev = document.createElement("button"); bRev.textContent = "Reveal";
+        bRev.onclick = (e) => { e.stopPropagation(); fetch(state.baseUrl + "/file/reveal", { method: "POST", headers: {"Content-Type":"application/json"}, body: JSON.stringify({ path: it.full_path }) }); };
+        act.appendChild(bRev);
+      }
+      tdName.appendChild(act);
+
+      const tdPath = document.createElement("td");
+      tdPath.className = "muted" + (sortCol === "path" ? " sort-col" : "");
+      tdPath.textContent = it.path;
+      const tdSize = document.createElement("td");
+      tdSize.className = "num" + (sortCol === "size" ? " sort-col" : "");
+      tdSize.textContent = it.is_dir ? "" : fmtSize(it.size);
+      const tdDate = document.createElement("td");
+      tdDate.className = "muted" + (sortCol === "mtime" ? " sort-col" : "");
+      tdDate.textContent = it.mtime_ms ? fmtMs(it.mtime_ms) : fmtFiletime(it.mtime_ft);
+      const tdExt = document.createElement("td");
+      tdExt.className = "muted" + (sortCol === "ext" ? " sort-col" : "");
+      tdExt.textContent = it.ext || "";
+
+      tr.append(tdName, tdPath, tdSize, tdDate, tdExt);
+      frag.appendChild(tr);
+    });
+    tbody.innerHTML = "";
+    tbody.appendChild(frag);
+  }
+
+  function highlightSelected() {
+    Array.from(tbody.children).forEach((tr, i) => {
+      tr.classList.toggle("selected", i === state.selected);
+      if (i === state.selected) tr.scrollIntoView({ block: "nearest" });
+    });
+  }
+
+  function updateStatus() {
+    const modeLbl = state.mode === "agent"
+      ? `${(state.health?.total_files ?? state.health?.total_entries ?? 0).toLocaleString()} indexed`
+      : `Browser Mode (${state.browserFiles.length.toLocaleString()} indexed${state.partialBrowser ? " · partial" : ""}${state.scanningBrowser ? " · scanning…" : ""})`;
+    $("statusLeft").textContent = `${state.total.toLocaleString()} items (${state.elapsedMs.toFixed(1)} ms)  |  ${modeLbl}`;
+    let right = state.totalBytes > 0 ? fmtSize(state.totalBytes) : "";
+    $("statusRight").innerHTML = right + (state.omitEnabled ? `<span class="badge">CLEAN</span>` : "");
+    $("btnClutter").classList.toggle("active", state.omitEnabled);
+    $("btnClear").style.display = qInput.value ? "" : "none";
+    $("btnAddFolder").style.display = state.mode === "browser" ? "" : "none";
+    $("btnRefresh").style.display = (state.mode === "browser" && state.handles.length > 0) ? "" : "none";
+    const showEmpty = state.mode === "browser" && state.browserFiles.length === 0 && !state.scanningBrowser;
+    $("emptyState").classList.toggle("show", showEmpty);
+    $("resTable").style.display = showEmpty ? "none" : "";
+  }
+
+  let searchTimer = null;
+  function scheduleSearch() {
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(runSearch, 20);
+  }
+
+  async function runSearch() {
+    const t = curTab();
+    const combined = [t.filter, t.query.trim()].filter(Boolean).join(" ").trim();
+    renderTabs();
+    renderHeaders();
+
+    if (state.mode === "agent") {
+      try {
+        const qs = new URLSearchParams({
+          q: combined, limit: "300", sort: t.sort, asc: t.asc ? "1" : "0",
+          omit: state.omitEnabled ? "1" : "0",
+        });
+        const r = await fetch(`${state.baseUrl}/search?${qs}`);
+        const data = await r.json();
+        state.hits = data.items || [];
+        state.total = data.total || 0;
+        state.totalBytes = data.total_bytes || 0;
+        state.elapsedMs = data.elapsed_ms || 0;
+        state.selected = Math.min(state.selected, Math.max(0, state.hits.length - 1));
+        renderRows();
+        updateStatus();
+      } catch {
+        $("connDot").className = "dot warn";
+        $("connLabel").textContent = "Disconnected";
+      }
+      return;
+    }
+
+    const t0 = performance.now();
+    const matched = [];
+    let bytes = 0;
+    for (let i = 0; i < state.browserFiles.length; i++) {
+      const f = state.browserFiles[i];
+      if (matchBrowserQuery(f, combined)) {
+        matched.push(f);
+        if (!f.is_dir) bytes += (f.size || 0);
+      }
+    }
+    const dir = t.asc ? 1 : -1;
+    matched.sort((a, b) => {
+      const pa = state.pins.has(a.full_path.toLowerCase()) ? 1 : 0;
+      const pb = state.pins.has(b.full_path.toLowerCase()) ? 1 : 0;
+      if (pa !== pb) return pb - pa;
+      if (a.is_dir !== b.is_dir) return a.is_dir ? -1 : 1;
+      if (t.sort === "size") return (a.size - b.size) * dir;
+      if (t.sort === "mtime") return ((a.mtime_ms || 0) - (b.mtime_ms || 0)) * dir;
+      if (t.sort === "ext") return (a.ext || "").localeCompare(b.ext || "") * dir;
+      if (t.sort === "path") return a.path.localeCompare(b.path) * dir;
+      return a.name.localeCompare(b.name) * dir;
+    });
+    state.total = matched.length;
+    state.totalBytes = bytes;
+    state.hits = matched.slice(0, 300);
+    state.elapsedMs = performance.now() - t0;
+    state.selected = Math.min(state.selected, Math.max(0, state.hits.length - 1));
+    renderRows();
+    updateStatus();
+  }
+
+  function switchTab(i) {
+    state.activeTab = i;
+    qInput.value = curTab().query;
+    renderChips();
+    runSearch();
+  }
+  function closeTab(i) {
+    if (state.tabs.length <= 1) return;
+    state.tabs.splice(i, 1);
+    state.activeTab = Math.min(state.activeTab, state.tabs.length - 1);
+    switchTab(state.activeTab);
+  }
+  function addTab() {
+    state.tabs.push({ query: "", filter: "", sort: "name", asc: true });
+    switchTab(state.tabs.length - 1);
+    qInput.focus();
+  }
+
+  // --- QuickLook ---
+  async function openQuickLook(i) {
+    const it = state.hits[i];
+    if (!it) return;
+    state.selected = i;
+    highlightSelected();
+    $("qlTitle").textContent = it.name;
+    $("qlSub").textContent = (it.is_dir ? "Folder" : fmtSize(it.size)) + "  |  " + it.full_path;
+    const body = $("qlBody");
+    body.innerHTML = "<pre>Loading preview…</pre>";
+    $("qlModal").classList.add("show");
+
+    $("qlOpen").style.display = state.mode === "agent" ? "" : "none";
+    $("qlReveal").style.display = state.mode === "agent" ? "" : "none";
+    $("qlOpen").onclick = () => fetch(state.baseUrl + "/file/open", { method: "POST", headers: {"Content-Type":"application/json"}, body: JSON.stringify({ path: it.full_path }) });
+    $("qlReveal").onclick = () => fetch(state.baseUrl + "/file/reveal", { method: "POST", headers: {"Content-Type":"application/json"}, body: JSON.stringify({ path: it.full_path }) });
+    $("qlCopy").onclick = () => navigator.clipboard?.writeText(it.full_path);
+
+    if (state.mode === "agent") {
+      try {
+        const r = await fetch(`${state.baseUrl}/file/preview?path=${encodeURIComponent(it.full_path)}`);
+        const d = await r.json();
+        if (d.kind === "image") {
+          body.innerHTML = "";
+          const img = document.createElement("img");
+          img.src = state.baseUrl + d.media_url;
+          body.appendChild(img);
+        } else if (d.kind === "video") {
+          body.innerHTML = "";
+          const vid = document.createElement("video");
+          vid.src = state.baseUrl + d.media_url;
+          vid.controls = true;
+          body.appendChild(vid);
+        } else if (d.kind === "folder") {
+          body.innerHTML = (d.children || []).map((c) =>
+            `<div class="folder-item"><span class="sz">${c.is_dir ? "[DIR]" : fmtSize(c.size)}</span><span>${esc(c.name)}</span></div>`
+          ).join("") || "<pre>(Empty folder)</pre>";
+        } else if (d.kind === "text") {
+          body.innerHTML = `<pre>${esc(d.content || "")}</pre>`;
+        } else if (d.kind === "binary") {
+          body.innerHTML = `<pre>${esc(d.hex_preview || "Binary file")}</pre>`;
+        } else {
+          body.innerHTML = `<pre>${esc(d.message || "Preview unavailable.")}</pre>`;
+        }
+      } catch (e) {
+        body.innerHTML = `<pre>Preview failed: ${esc(String(e))}</pre>`;
+      }
+      return;
+    }
+
+    // Browser-mode client-side QuickLook
+    if (it.is_dir) {
+      const kids = state.browserFiles.filter((f) => f.path === it.full_path).slice(0, 60);
+      body.innerHTML = kids.map((c) =>
+        `<div class="folder-item"><span class="sz">${c.is_dir ? "[DIR]" : fmtSize(c.size)}</span><span>${esc(c.name)}</span></div>`
+      ).join("") || "<pre>(No indexed children)</pre>";
+      return;
+    }
+    try {
+      const f = it.fileObj
+        ? it.fileObj
+        : await (it.handle || await resolveBrowserHandle(it.full_path))?.getFile();
+      if (!f) { body.innerHTML = "<pre>Click ↻ Refresh (or re-pick the folder) to enable live file previews.</pre>"; return; }
+      const url = URL.createObjectURL(f);
+      if (f.type.startsWith("image/")) {
+        body.innerHTML = "";
+        const img = document.createElement("img"); img.src = url; body.appendChild(img);
+      } else if (f.type.startsWith("video/")) {
+        body.innerHTML = "";
+        const v = document.createElement("video"); v.src = url; v.controls = true; body.appendChild(v);
+      } else if (f.type.startsWith("audio/")) {
+        body.innerHTML = "";
+        const a = document.createElement("audio"); a.src = url; a.controls = true; body.appendChild(a);
+      } else if (f.type === "application/pdf") {
+        body.innerHTML = "";
+        const e = document.createElement("embed"); e.src = url; e.type = "application/pdf"; body.appendChild(e);
+      } else {
+        const buf = new Uint8Array(await f.slice(0, 65536).arrayBuffer());
+        const isBin = buf.slice(0, 4096).includes(0);
+        body.innerHTML = isBin
+          ? `<pre>Binary file (${fmtSize(f.size)})\n\n${esc(fmtHex(buf.slice(0, 512)))}</pre>`
+          : `<pre>${esc(new TextDecoder("utf-8", { fatal: false }).decode(buf))}</pre>`;
+      }
+    } catch (e) {
+      body.innerHTML = `<pre>${esc(String(e))}</pre>`;
+    }
+  }
+  async function resolveBrowserHandle(fullPath) {
+    const parts = fullPath.split("/");
+    const rootName = parts[0];
+    let cur = state.handles.find((h) => h.name === rootName);
+    if (!cur) return null;
+    for (let i = 1; i < parts.length - 1; i++) cur = await cur.getDirectoryHandle(parts[i]);
+    return await cur.getFileHandle(parts[parts.length - 1]);
+  }
+  function closeQuickLook() { $("qlModal").classList.remove("show"); }
+
+  // --- 3-Tier Priority Browser Scanner (Normal -> System -> Massive) + IndexedDB checkpoints ---
+  async function scanHandlesSmart(handles) {
+    state.scanningBrowser = true;
+    state.partialBrowser = true;
+    updateStatus();
+
+    const fresh = [];
+    const normalQ = [];
+    const sysQ = [];
+    const massiveQ = [];
+    for (const h of handles) {
+      if (h.queryPermission && (await h.queryPermission({ mode: "read" })) !== "granted") {
+        if ((await h.requestPermission({ mode: "read" })) !== "granted") continue;
+      }
+      normalQ.push({ dir: h, path: h.name });
+    }
+
+    let lastFlush = performance.now();
+    let lastSave = 0;
+
+    async function nextItem() {
+      if (normalQ.length) return normalQ.shift();
+      if (sysQ.length) return sysQ.shift();
+      if (massiveQ.length) return massiveQ.shift();
+      return null;
+    }
+
+    let cur;
+    while ((cur = await nextItem())) {
+      const subdirs = [];
+      let countHere = 0;
+      try {
+        for await (const [name, handle] of cur.dir.entries()) {
+          const full = `${cur.path}/${name}`;
+          countHere++;
+          if (handle.kind === "directory") {
+            fresh.push({ name, path: cur.path, full_path: full, is_dir: true, size: 0, mtime_ms: 0, ext: "" });
+            subdirs.push({ dir: handle, path: full, low: name.toLowerCase() });
+          } else {
+            let size = 0, mtime_ms = 0;
+            try { const f = await handle.getFile(); size = f.size; mtime_ms = f.lastModified; } catch {}
+            const dot = name.lastIndexOf(".");
+            fresh.push({
+              name, path: cur.path, full_path: full, is_dir: false, size, mtime_ms,
+              ext: dot > 0 ? name.slice(dot + 1).toLowerCase() : "",
+            });
+          }
+        }
+      } catch {}
+
+      const massiveHere = countHere > 1500;
+      for (const sd of subdirs) {
+        if (massiveHere || MASSIVE_DIRS.has(sd.low)) massiveQ.push(sd);
+        else if (SYS_DIRS.has(sd.low)) sysQ.push(sd);
+        else normalQ.push(sd);
+      }
+
+      if (fresh.length - lastSave >= 2000 || performance.now() - lastFlush > 600) {
+        state.browserFiles = fresh.slice();
+        runSearch();
+        lastFlush = performance.now();
+        if (fresh.length - lastSave >= 2000) {
+          lastSave = fresh.length;
+          idbSet("entries", fresh);
+          idbSet("partial", true);
+        }
+        await new Promise((r) => setTimeout(r, 0));
+      }
+    }
+
+    state.browserFiles = fresh;
+    state.scanningBrowser = false;
+    state.partialBrowser = false;
+    await idbSet("entries", fresh);
+    await idbSet("partial", false);
+    runSearch();
+  }
+
+  async function addBrowserFolder() {
+    if (window.isSecureContext && window.showDirectoryPicker) {
+      try {
+        const root = await window.showDirectoryPicker();
+        if (!state.handles.some((h) => h.name === root.name)) {
+          state.handles.push(root);
+          await idbSet("handles", state.handles);
+        }
+        state.mode = "browser";
+        $("connDot").className = "dot ok";
+        $("connLabel").textContent = "Browser Mode";
+        $("banner").classList.remove("show");
+        await scanHandlesSmart(state.handles);
+        return;
+      } catch (e) {
+        if (e && e.name === "AbortError") return;
+      }
+    }
+    // Fallback for file://, Firefox, and Safari: standard webkitdirectory input
+    $("dirFallback").click();
+  }
+
+  $("dirFallback").addEventListener("change", (e) => {
+    const files = Array.from(e.target.files || []);
+    if (!files.length) return;
+    const seenDirs = new Set();
+    const out = [];
+    for (const f of files) {
+      const rel = (f.webkitRelativePath || f.name).replace(/\\/g, "/");
+      const parts = rel.split("/");
+      const parent = parts.length > 1 ? parts.slice(0, -1).join("/") : "/";
+      for (let i = 1; i < parts.length; i++) {
+        const dp = parts.slice(0, i).join("/");
+        if (!seenDirs.has(dp)) {
+          seenDirs.add(dp);
+          const pp = i === 1 ? "/" : parts.slice(0, i - 1).join("/");
+          out.push({ name: parts[i - 1], path: pp, full_path: dp, is_dir: true, size: 0, mtime_ms: 0, ext: "" });
+        }
+      }
+      const dot = f.name.lastIndexOf(".");
+      out.push({
+        name: f.name,
+        path: parent,
+        full_path: rel,
+        is_dir: false,
+        size: f.size,
+        mtime_ms: f.lastModified,
+        ext: dot > 0 ? f.name.slice(dot + 1).toLowerCase() : "",
+        fileObj: f,
+      });
+    }
+    state.mode = "browser";
+    state.browserFiles = out;
+    state.partialBrowser = false;
+    state.scanningBrowser = false;
+    $("connDot").className = "dot ok";
+    $("connLabel").textContent = "Browser Mode";
+    $("banner").classList.remove("show");
+    e.target.value = "";
+    runSearch();
+  });
+
+  async function tryConnect(url) {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 600);
+    try {
+      const r = await fetch(`${url}/health`, { signal: ctrl.signal });
+      if (!r.ok) return null;
+      return await r.json();
+    } catch { return null; }
+    finally { clearTimeout(timer); }
+  }
+
+  async function init() {
+    const candidates = [];
+    if (location.hostname === "127.0.0.1" || location.hostname === "localhost") {
+      candidates.push(location.origin);
+    }
+    const savedUrl = localStorage.getItem("t1f_agent_url");
+    if (savedUrl) candidates.push(savedUrl);
+    candidates.push("http://127.0.0.1:17420");
+
+    for (const url of [...new Set(candidates)]) {
+      const h = await tryConnect(url);
+      if (h && (typeof h.total_files === "number" || typeof h.total_entries === "number" || h.ok === true)) {
+        state.mode = "agent";
+        state.baseUrl = url;
+        state.health = h;
+        $("connDot").className = "dot ok";
+        $("connLabel").textContent = "Local Agent";
+        $("banner").classList.remove("show");
+        try {
+          const om = await (await fetch(url + "/omissions")).json();
+          state.omitEnabled = !!om.enabled;
+        } catch {}
+        runSearch();
+        return;
+      }
+    }
+
+    // Zero-Install Standalone Browser Mode (no T1F agent required!)
+    state.mode = "browser";
+    $("connDot").className = "dot ok";
+    $("connLabel").textContent = "Browser Mode";
+    const savedHandles = await idbGet("handles");
+    const savedEntries = await idbGet("entries");
+    const savedPartial = await idbGet("partial");
+    if (Array.isArray(savedHandles)) state.handles = savedHandles;
+    if (Array.isArray(savedEntries) && savedEntries.length > 0) {
+      state.browserFiles = savedEntries;
+      state.partialBrowser = !!savedPartial;
+      $("banner").classList.remove("show");
+    } else {
+      $("banner").classList.add("show");
+    }
+    runSearch();
+  }
+
+  // Events
+  qInput.addEventListener("input", () => { curTab().query = qInput.value; scheduleSearch(); });
+  $("btnClear").onclick = () => { qInput.value = ""; curTab().query = ""; qInput.focus(); runSearch(); };
+  $("btnAddTab").onclick = addTab;
+  $("btnTheme").onclick = () => {
+    const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+    document.documentElement.dataset.theme = next;
+    localStorage.setItem("t1f_theme", next);
+  };
+  $("btnPickFolder").onclick = addBrowserFolder;
+  $("btnAddFolder").onclick = addBrowserFolder;
+  $("btnEmptyPick").onclick = addBrowserFolder;
+  $("btnRefresh").onclick = () => scanHandlesSmart(state.handles);
+  const setAgentUrl = () => {
+    const cur = localStorage.getItem("t1f_agent_url") || "http://127.0.0.1:17420";
+    const next = prompt("ThatOneFile Agent URL (leave blank for standalone Browser Mode):", cur);
+    if (next === null) return;
+    if (!next.trim()) { localStorage.removeItem("t1f_agent_url"); init(); return; }
+    localStorage.setItem("t1f_agent_url", next.trim().replace(/\/+$/, ""));
+    init();
+  };
+  $("btnSetUrl").onclick = setAgentUrl;
+  $("btnEmptyAgent").onclick = setAgentUrl;
+  $("btnAgent").onclick = setAgentUrl;
+
+  $("btnClutter").onclick = async () => {
+    state.omitEnabled = !state.omitEnabled;
+    localStorage.setItem("t1f_omit_on", state.omitEnabled ? "1" : "0");
+    if (state.mode === "agent") {
+      await fetch(state.baseUrl + "/omissions", {
+        method: "POST", headers: {"Content-Type":"application/json"},
+        body: JSON.stringify({ enabled: state.omitEnabled }),
+      });
+    }
+    runSearch();
+  };
+  $("btnClutter").oncontextmenu = async (e) => {
+    e.preventDefault();
+    if (state.mode === "agent") {
+      const d = await (await fetch(state.baseUrl + "/omissions")).json();
+      $("omitText").value = (d.patterns || []).join("\n");
+    } else {
+      $("omitText").value = state.omitPatterns.join("\n");
+    }
+    $("omitModal").classList.add("show");
+  };
+  $("omitClose").onclick = $("omitCancel").onclick = () => $("omitModal").classList.remove("show");
+  $("omitSave").onclick = async () => {
+    const patterns = $("omitText").value.split(/\r?\n/).map((s) => s.trim()).filter(Boolean);
+    if (state.mode === "agent") {
+      await fetch(state.baseUrl + "/omissions", {
+        method: "POST", headers: {"Content-Type":"application/json"},
+        body: JSON.stringify({ patterns }),
+      });
+    } else {
+      state.omitPatterns = patterns;
+      localStorage.setItem("t1f_omit_pats", JSON.stringify(patterns));
+    }
+    $("omitModal").classList.remove("show");
+    runSearch();
+  };
+
+  $("qlClose").onclick = closeQuickLook;
+  $("qlModal").onclick = (e) => { if (e.target === $("qlModal")) closeQuickLook(); };
+
+  document.querySelectorAll("thead th").forEach((th) => {
+    th.onclick = () => {
+      const col = th.dataset.col;
+      const t = curTab();
+      if (t.sort === col) t.asc = !t.asc;
+      else { t.sort = col; t.asc = (col === "name" || col === "path" || col === "ext"); }
+      runSearch();
+    };
+  });
+
+  window.addEventListener("keydown", (e) => {
+    const qlOpen = $("qlModal").classList.contains("show");
+    if (qlOpen) {
+      if (e.key === "Escape" || e.key === " ") { e.preventDefault(); closeQuickLook(); }
+      else if (e.key === "ArrowDown") { e.preventDefault(); openQuickLook(Math.min(state.hits.length - 1, state.selected + 1)); }
+      else if (e.key === "ArrowUp") { e.preventDefault(); openQuickLook(Math.max(0, state.selected - 1)); }
+      return;
+    }
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "t") { e.preventDefault(); addTab(); return; }
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "w") { e.preventDefault(); closeTab(state.activeTab); return; }
+    if ((e.ctrlKey || e.metaKey) && e.key === "Tab") {
+      e.preventDefault();
+      if (state.tabs.length > 1) {
+        const next = (state.activeTab + (e.shiftKey ? -1 : 1) + state.tabs.length) % state.tabs.length;
+        switchTab(next);
+      }
+      return;
+    }
+    if (e.key === " " && document.activeElement !== qInput && state.hits.length > 0) {
+      e.preventDefault();
+      openQuickLook(state.selected);
+      return;
+    }
+    if (e.key === "ArrowDown" && state.hits.length > 0) {
+      e.preventDefault();
+      qInput.blur();
+      state.selected = Math.min(state.hits.length - 1, state.selected + 1);
+      highlightSelected();
+    } else if (e.key === "ArrowUp" && document.activeElement !== qInput && state.hits.length > 0) {
+      e.preventDefault();
+      state.selected = Math.max(0, state.selected - 1);
+      highlightSelected();
+    } else if (e.key === "Tab" && document.activeElement === qInput && state.hits.length > 0) {
+      e.preventDefault();
+      qInput.blur();
+      highlightSelected();
+    } else if (e.key === "Enter" && document.activeElement !== qInput && state.hits[state.selected]) {
+      const it = state.hits[state.selected];
+      if (state.mode === "agent") fetch(state.baseUrl + "/file/open", { method: "POST", headers: {"Content-Type":"application/json"}, body: JSON.stringify({ path: it.full_path }) });
+      else openQuickLook(state.selected);
+    } else if (e.key === "Escape") {
+      if (qInput.value) { qInput.value = ""; curTab().query = ""; runSearch(); }
+      qInput.focus();
+    }
+  });
+
+  renderTabs();
+  renderChips();
+  renderHeaders();
+  init();
+})();
+</script>
+</body>
+</html>

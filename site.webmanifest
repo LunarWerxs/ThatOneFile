@@ -1,0 +1,11 @@
+{
+  "name": "ThatOneFile",
+  "short_name": "ThatOneFile",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0b0e13",
+  "theme_color": "#3b82f6",
+  "icons": [
+    { "src": "favicon.svg", "type": "image/svg+xml", "sizes": "any" }
+  ]
+}

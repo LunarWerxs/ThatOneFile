@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ThatOneFile: Instant file search in pure Rust</title>
+<meta name="description" content="Find any file on your PC in milliseconds. Bloat-free native Rust file search with storm-proof NTFS indexing, Dark & Light UI, QuickLook, Windows Service, CLI, MCP, and browser mode.">
+<link rel="canonical" href="https://thatonefile.com/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="manifest" href="site.webmanifest">
+<meta name="theme-color" content="#0b0e13">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ThatOneFile">
+<meta property="og:title" content="ThatOneFile: Instant file search in pure Rust">
+<meta property="og:description" content="Find any file on your PC in milliseconds. Bloat-free NTFS indexing that stays quiet during heavy file writes, plus QuickLook, Windows Service, CLI, MCP, and browser mode.">
+<meta property="og:url" content="https://thatonefile.com/">
+<meta property="og:image" content="https://thatonefile.com/img/dark-mode.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ThatOneFile: Instant file search in pure Rust">
+<meta name="twitter:description" content="Find any file on your PC in milliseconds. Native Rust, storm-proof indexing, signed updates.">
+<meta name="twitter:image" content="https://thatonefile.com/img/dark-mode.png">
+<script>
+  try {
+    var t = localStorage.getItem('t1f-theme');
+    if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+  } catch (e) {}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "ThatOneFile",
+  "alternateName": "T1F",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Windows 10, Windows 11, macOS, Linux",
+  "softwareVersion": "0.4.2",
+  "url": "https://thatonefile.com/",
+  "downloadUrl": "https://github.com/LunarWerxs/ThatOneFile/releases/download/v0.4.2/ThatOneFile-win-x64-0.4.2.exe",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+}
+</script>
+<style>
+  :root {
+    --bg: #0b0e13;
+    --surface: #12161f;
+    --surface-2: #181d29;
+    --border: #262c3a;
+    --text: #f3f4f6;
+    --muted: #9ca3af;
+    --accent: #3b82f6;
+    --accent-hover: #2563eb;
+    --code-bg: #0f131b;
+    --shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+  }
+  [data-theme="light"] {
+    --bg: #f6f8fb;
+    --surface: #ffffff;
+    --surface-2: #eef2f7;
+    --border: #d7dee8;
+    --text: #111827;
+    --muted: #4b5563;
+    --accent: #2563eb;
+    --accent-hover: #1d4ed8;
+    --code-bg: #eef2f7;
+    --shadow: 0 18px 48px rgba(15, 23, 42, 0.12);
+  }
+  @media (prefers-color-scheme: light) {
+    :root:not([data-theme="dark"]) {
+      --bg: #f6f8fb;
+      --surface: #ffffff;
+      --surface-2: #eef2f7;
+      --border: #d7dee8;
+      --text: #111827;
+      --muted: #4b5563;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --code-bg: #eef2f7;
+      --shadow: 0 18px 48px rgba(15, 23, 42, 0.12);
+    }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; text-decoration: none; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+  /* Nav */
+  header {
+    position: sticky; top: 0; z-index: 20;
+    background: color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav {
+    display: flex; align-items: center; justify-content: space-between;
+    height: 64px; gap: 16px;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 17px; letter-spacing: -0.02em; }
+  .brand svg { width: 28px; height: 28px; }
+  .nav-links { display: flex; align-items: center; gap: 20px; font-size: 14px; color: var(--muted); }
+  .nav-links a:hover { color: var(--text); }
+  .nav-actions { display: flex; align-items: center; gap: 10px; }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 10px 18px; border-radius: 8px; font-weight: 600; font-size: 14px;
+    border: 1px solid var(--border); background: var(--surface); color: var(--text);
+    cursor: pointer; transition: background 0.15s, border-color 0.15s, transform 0.1s;
+  }
+  .btn:hover { background: var(--surface-2); }
+  .btn-primary {
+    background: var(--accent); border-color: var(--accent); color: #fff;
+  }
+  .btn-primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+  .btn-lg { padding: 13px 24px; font-size: 15px; border-radius: 10px; }
+  .icon-btn {
+    width: 36px; height: 36px; padding: 0; border-radius: 8px;
+    border: 1px solid var(--border); background: var(--surface); color: var(--text);
+    cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+  }
+  .icon-btn:hover { background: var(--surface-2); }
+
+  /* Hero */
+  .hero { padding: 72px 0 48px; text-align: center; }
+  .badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 5px 12px; border-radius: 999px; font-size: 12px; font-weight: 600;
+    background: var(--surface); border: 1px solid var(--border); color: var(--muted);
+    margin-bottom: 20px;
+  }
+  .badge-dot { width: 7px; height: 7px; border-radius: 50%; background: #22c55e; }
+  h1 {
+    margin: 0 auto 16px; max-width: 780px;
+    font-size: clamp(34px, 5vw, 54px); line-height: 1.08; letter-spacing: -0.03em;
+  }
+  .lead {
+    margin: 0 auto 30px; max-width: 620px;
+    font-size: clamp(16px, 2vw, 19px); color: var(--muted);
+  }
+  .cta-row { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin-bottom: 16px; }
+  .meta-line { font-size: 13px; color: var(--muted); }
+
+  /* Showcase */
+  .showcase { margin: 28px auto 72px; }
+  .tabs {
+    display: flex; justify-content: center; flex-wrap: wrap; gap: 8px;
+    margin-bottom: 18px;
+  }
+  .tab {
+    padding: 8px 14px; border-radius: 8px; font-size: 13px; font-weight: 600;
+    border: 1px solid var(--border); background: var(--surface); color: var(--muted);
+    cursor: pointer; transition: all 0.15s;
+  }
+  .tab:hover { color: var(--text); }
+  .tab.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .frame {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 14px; overflow: hidden; box-shadow: var(--shadow);
+  }
+  .frame img { display: none; width: 100%; height: auto; }
+  .frame img.active { display: block; }
+  .caption { text-align: center; font-size: 13px; color: var(--muted); margin-top: 12px; }
+
+  /* Sections */
+  section { padding: 56px 0; border-top: 1px solid var(--border); }
+  h2 { font-size: clamp(24px, 3vw, 32px); letter-spacing: -0.02em; margin: 0 0 10px; }
+  .sec-lead { color: var(--muted); margin: 0 0 28px; max-width: 640px; }
+
+  .grid {
+    display: grid; gap: 16px;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  }
+  .card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 12px; padding: 20px;
+  }
+  .card h3 { margin: 0 0 6px; font-size: 16px; }
+  .card p { margin: 0; font-size: 14px; color: var(--muted); }
+
+  /* Cheat sheet */
+  .code-grid {
+    display: grid; gap: 10px;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  }
+  .qrow {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 10px; padding: 12px 14px; font-size: 13px;
+  }
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    background: var(--code-bg); padding: 3px 7px; border-radius: 5px;
+    font-size: 12.5px; color: var(--accent);
+  }
+
+  /* Download strip */
+  .dl-box {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 14px; padding: 28px;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px;
+  }
+  .dl-box h3 { margin: 0 0 6px; font-size: 20px; }
+  .dl-box p { margin: 0; font-size: 14px; color: var(--muted); }
+
+  footer {
+    border-top: 1px solid var(--border); padding: 32px 0;
+    color: var(--muted); font-size: 13px;
+  }
+  .foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; }
+  .foot-links { display: flex; gap: 18px; }
+  .foot-links a:hover { color: var(--text); }
+
+  @media (max-width: 720px) {
+    .nav-links { display: none; }
+    .hero { padding: 48px 0 32px; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="/">
+      <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+        <rect width="64" height="64" rx="14" fill="#0d1117"/>
+        <circle cx="28" cy="27" r="14" stroke="#3b82f6" stroke-width="5"/>
+        <path d="M38.5 38.5L51 51" stroke="#3b82f6" stroke-width="5" stroke-linecap="round"/>
+      </svg>
+      ThatOneFile
+    </a>
+    <nav class="nav-links">
+      <a href="#features">Features</a>
+      <a href="#syntax">Query Syntax</a>
+      <a href="search/">Browser Search</a>
+      <a href="https://github.com/LunarWerxs/ThatOneFile" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="icon-btn" id="themeBtn" aria-label="Toggle theme" title="Toggle theme">&#9790;</button>
+      <a class="btn btn-primary" href="https://github.com/LunarWerxs/ThatOneFile/releases/download/v0.4.2/ThatOneFile-win-x64-0.4.2.exe">Download</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="wrap hero">
+    <div class="badge"><span class="badge-dot"></span>v0.4.2 released &middot; Ed25519 signed</div>
+    <h1>Find any file on your PC in milliseconds.</h1>
+    <p class="lead">Bloat-free instant file search written in pure Rust. Reads NTFS directly, stays quiet during heavy file writes, and ships with QuickLook, a Windows Service, CLI, MCP, and zero-install browser mode.</p>
+    <div class="cta-row">
+      <a class="btn btn-primary btn-lg" href="https://github.com/LunarWerxs/ThatOneFile/releases/download/v0.4.2/ThatOneFile-win-x64-0.4.2.exe">Download for Windows (v0.4.2)</a>
+      <a class="btn btn-lg" href="search/">Open Browser Search</a>
+    </div>
+    <div class="meta-line">Portable 5.5 MB EXE &middot; No installer required &middot; Windows, macOS &amp; Linux &middot; Free</div>
+  </div>
+
+  <div class="wrap showcase">
+    <div class="tabs" role="tablist">
+      <button class="tab active" data-shot="dark">Dark Mode</button>
+      <button class="tab" data-shot="light">Light Mode</button>
+      <button class="tab" data-shot="ql">Spacebar QuickLook</button>
+      <button class="tab" data-shot="simple">Settings (Simple)</button>
+      <button class="tab" data-shot="adv">Settings (Advanced)</button>
+    </div>
+    <div class="frame">
+      <img src="img/dark-mode.png" data-shot="dark" class="active" alt="ThatOneFile Dark Mode searching 18 million files in under 10 milliseconds">
+      <img src="img/light-mode.png" data-shot="light" alt="ThatOneFile Light Mode interface">
+      <img src="img/quicklook.png" data-shot="ql" alt="ThatOneFile Spacebar QuickLook preview window">
+      <img src="img/settings-simple.png" data-shot="simple" alt="ThatOneFile clean Simple Settings dialog with pill switches">
+      <img src="img/settings-advanced.png" data-shot="adv" alt="ThatOneFile Advanced Settings view with search and grouped cards">
+    </div>
+    <p class="caption" id="shotCap">Native Win32 Dark Mode searching 18.4 million files in under 10 ms with live scan progress bar.</p>
+  </div>
+
+  <section id="features">
+    <div class="wrap">
+      <h2>Fast when you search. Quiet when you work.</h2>
+      <p class="sec-lead">Built from the ground up to replace heavy background indexers without losing a single power feature.</p>
+      <div class="grid">
+        <div class="card">
+          <h3>Storm-proof NTFS indexing</h3>
+          <p>Reads the NTFS MFT directly and batches USN journal bursts so builds, extracts, and downloads do not peg your CPU.</p>
+        </div>
+        <div class="card">
+          <h3>3-tier smart scanning</h3>
+          <p>Indexes normal folders first, defers system folders, and scans massive folders last while serving your previous index in under a second.</p>
+        </div>
+        <div class="card">
+          <h3>Windows Service &amp; tray control</h3>
+          <p>Install <code>ThatOneFileService</code> to index at boot with zero tray icon. Open the app anytime and the service hands off RAM cleanly.</p>
+        </div>
+        <div class="card">
+          <h3>Simple &amp; Advanced Settings</h3>
+          <p>Start with five clean pages and clear pill toggle switches. Flip Advanced when you want regex rules, storm tuning, or API settings.</p>
+        </div>
+        <div class="card">
+          <h3>Spacebar QuickLook</h3>
+          <p>Press Space on any file to preview code, text, images, and metadata immediately. Automatically hooks SageThumbs 2K if installed.</p>
+        </div>
+        <div class="card">
+          <h3>Browser Search, CLI &amp; MCP</h3>
+          <p>Use <a href="search/" style="color:var(--accent);text-decoration:underline">/search</a> right in your browser, script with the tiny <code>t1f.exe</code> CLI, or connect AI agents via <code>--mcp</code>.</p>
+        </div>
+        <div class="card">
+          <h3>Live scan progress bar</h3>
+          <p>A subtle progress bar in the bottom status bar shows exact drive scan progress and background refresh activity.</p>
+        </div>
+        <div class="card">
+          <h3>Ed25519 signed updates</h3>
+          <p>Every release is checked against a two-key Ed25519 ring, SHA-256 digest, strict GitHub HTTPS origin, and Windows PE version stamp.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="syntax">
+    <div class="wrap">
+      <h2>Simple search syntax</h2>
+      <p class="sec-lead">Type part of a filename, or narrow millions of files with familiar filters.</p>
+      <div class="code-grid">
+        <div class="qrow"><code>ext:rs;toml</code><span>Filter by extension</span></div>
+        <div class="qrow"><code>size:&gt;100mb</code><span>Files over 100 MB</span></div>
+        <div class="qrow"><code>dm:today</code><span>Modified today</span></div>
+        <div class="qrow"><code>dm:&gt;now-1h</code><span>Modified in last hour</span></div>
+        <div class="qrow"><code>folder:</code><span>Folders only</span></div>
+        <div class="qrow"><code>file:</code><span>Files only</span></div>
+        <div class="qrow"><code>path:projects\</code><span>Match inside path</span></div>
+        <div class="qrow"><code>regex:^log_\d+$</code><span>Regular expression</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="download">
+    <div class="wrap">
+      <div class="dl-box">
+        <div>
+          <h3>Ready to try ThatOneFile?</h3>
+          <p>Portable EXE with built-in SQLite storage, optional Windows Service, and signed auto-updates.</p>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <a class="btn btn-primary btn-lg" href="https://github.com/LunarWerxs/ThatOneFile/releases/download/v0.4.2/ThatOneFile-win-x64-0.4.2.exe">Download v0.4.2</a>
+          <a class="btn btn-lg" href="https://github.com/LunarWerxs/ThatOneFile/releases/latest" target="_blank" rel="noopener">All Release Files</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div>&copy; 2026 LunarWerx &middot; ThatOneFile</div>
+    <div class="foot-links">
+      <a href="search/">Browser Search</a>
+      <a href="https://github.com/LunarWerxs/ThatOneFile/releases" target="_blank" rel="noopener">Releases</a>
+      <a href="https://github.com/LunarWerxs/ThatOneFile/issues" target="_blank" rel="noopener">Issues</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var btn = document.getElementById('themeBtn');
+  function applyTheme(t) {
+    document.documentElement.setAttribute('data-theme', t);
+    try { localStorage.setItem('t1f-theme', t); } catch (e) {}
+    btn.innerHTML = t === 'light' ? '&#9790;' : '&#9728;';
+  }
+  btn.addEventListener('click', function () {
+    var cur = document.documentElement.getAttribute('data-theme');
+    if (!cur) cur = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+    applyTheme(cur === 'light' ? 'dark' : 'light');
+  });
+
+  var caps = {
+    dark: 'Native Win32 Dark Mode searching 18.4 million files in under 10 ms with live scan progress bar.',
+    light: 'Crisp Light Mode with matching theme support across menus, columns, and dialogs.',
+    ql: 'Instant Spacebar QuickLook preview for source code, text, images, and metadata.',
+    simple: 'Clean Simple Settings with grouped cards and high-contrast pill toggle switches.',
+    adv: 'Flip Advanced to unlock regex rules, Hide Clutter patterns, storm throttling, and API/MCP settings.'
+  };
+  var tabs = document.querySelectorAll('.tab');
+  var imgs = document.querySelectorAll('.frame img');
+  var cap = document.getElementById('shotCap');
+  tabs.forEach(function (t) {
+    t.addEventListener('click', function () {
+      var id = t.getAttribute('data-shot');
+      tabs.forEach(function (x) { x.classList.toggle('active', x === t); });
+      imgs.forEach(function (im) { im.classList.toggle('active', im.getAttribute('data-shot') === id); });
+      cap.textContent = caps[id] || '';
+    });
+  });
+})();
+</script>
+</body>
+</html>
