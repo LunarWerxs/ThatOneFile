@@ -15,7 +15,7 @@ Instant, bloat-free file search written in pure Rust. Direct **NTFS MFT** on Win
 [![Latest release](https://img.shields.io/github/v/release/LunarWerxs/ThatOneFile?style=flat-square&color=f97316)](https://github.com/LunarWerxs/ThatOneFile/releases/latest)
 [![Ed25519 Signed](https://img.shields.io/badge/updates-Ed25519%20signed-10b981?style=flat-square)](#verified-updates)
 
-**[Download v0.5.0](https://github.com/LunarWerxs/ThatOneFile/releases/latest)** &middot; [Website](https://thatonefile.com/) &middot; [Browser Search](https://thatonefile.com/search/) &middot; [Benchmarks](#benchmarks) &middot; [Screenshots](#screenshots) &middot; [FAQ](#faq)
+**[Download v1.0.0](https://github.com/LunarWerxs/ThatOneFile/releases/latest)** &middot; [Website](https://thatonefile.com/) &middot; [Browser Search](https://thatonefile.com/search/) &middot; [Benchmarks](#benchmarks) &middot; [Screenshots](#screenshots) &middot; [FAQ](#faq)
 
 <br />
 
@@ -23,13 +23,20 @@ Instant, bloat-free file search written in pure Rust. Direct **NTFS MFT** on Win
 
 </div>
 
-## What's new in 0.5.0
+## What's new in 1.0.0
+
+- **Real OS shell + category-distinct file-type icons.** Windows Explorer icons are served live via `/file/icon` (with smart fallback to a crisp 24-category vector icon pack for unknown extensions so every row looks sharp instead of a blank sheet).
+- **Unified resizable tables everywhere.** Replaced ad-hoc column resizers with a shared `wireResizableTable` primitive across Search List, Disk Usage, Top Culprits, and Web Search — dragging any divider resizes that exact column 1:1 with synced horizontal scrolling and double-click reset.
+- **Cleaner submenu navigation.** Reorganized the hamburger menu into compact `View`, `Search & Sort`, `Theme`, and `Tools` submenus powered by a shared flyout/submenu component.
+- **Production-hardened v1.0.0.** Includes all holistic audit fixes (strict loopback/allowlist CORS & CSRF protection, USN/snapshot correctness, zero-warning cleanups across Windows, macOS, and Linux, and Ed25519-signed updates across all 5 release targets).
+
+### Earlier highlights (0.5.0)
 
 - **Parallel OS-native fast scanning.** `getattrlistbulk(2)` bulk reads on macOS (eliminating ~99% of `lstat` calls on APFS), `opendir` + `fstatfs` pseudo-FS filtering + `fstatat(dir_fd)` on Linux, and multi-threaded 3-tier work stealing across all CPU cores.
 - **O(1) incremental live updates on macOS &amp; Linux.** No more full-drive rescans on file edits or deletes — creates, modifies, nested subdirs, and deletions update the index and folder sizes in place with burst storm protection.
 - **Smart Linux `inotify` watching.** Skips massive build/cache trees (`node_modules`, `.git`, `target`, `.cache`) and handles `ENOSPC` gracefully.
 - **Native OS background services.** `--install-service` now installs `ThatOneFileService` on Windows, a `launchd` LaunchAgent on macOS, or a `systemd --user` unit (`Nice=10`, `IOSchedulingClass=idle`) on Linux.
-- **Native `.deb` packages &amp; Windows ARM64.** Added `thatonefile_0.5.0_amd64.deb`, `thatonefile_0.5.0_arm64.deb`, and native `ThatOneFile-win-arm64-0.5.0.exe` (Ed25519 signed).
+- **Native `.deb` packages &amp; Windows ARM64.** Added `thatonefile_1.0.0_amd64.deb`, `thatonefile_1.0.0_arm64.deb`, and native `ThatOneFile-win-arm64-1.0.0.exe` (Ed25519 signed).
 
 ## Benchmarks
 
@@ -50,29 +57,29 @@ Real measured numbers from `ThatOneFile --bench` on release builds:
 
 | Package | Best for |
 | --- | --- |
-| **[`ThatOneFile-Setup-0.5.0.exe`](https://github.com/LunarWerxs/ThatOneFile/releases/download/v0.5.0/ThatOneFile-Setup-0.5.0.exe)** | Recommended x64 installer with Start Menu &amp; optional Windows Service |
-| **[`ThatOneFile-Portable-0.5.0.zip`](https://github.com/LunarWerxs/ThatOneFile/releases/download/v0.5.0/ThatOneFile-Portable-0.5.0.zip)** | Zero-install portable x64 bundle (`ThatOneFile.exe` + `t1f.exe`) |
-| **[`ThatOneFile-win-x64-0.5.0.exe`](https://github.com/LunarWerxs/ThatOneFile/releases/download/v0.5.0/ThatOneFile-win-x64-0.5.0.exe)** | Single x64 EXE (verified by `.sig` auto-updater) |
-| **[`ThatOneFile-win-arm64-0.5.0.exe`](https://github.com/LunarWerxs/ThatOneFile/releases/download/v0.5.0/ThatOneFile-win-arm64-0.5.0.exe)** | Native Windows on ARM64 binary (verified by `.sig` auto-updater) |
-| **[`ThatOneFile-Portable-arm64-0.5.0.zip`](https://github.com/LunarWerxs/ThatOneFile/releases/download/v0.5.0/ThatOneFile-Portable-arm64-0.5.0.zip)** | Portable ARM64 bundle (`ThatOneFile.exe` + `t1f.exe`) |
+| **[`ThatOneFile-Setup-1.0.0.exe`](https://github.com/LunarWerxs/ThatOneFile/releases/download/v1.0.0/ThatOneFile-Setup-1.0.0.exe)** | Recommended x64 installer with Start Menu &amp; optional Windows Service |
+| **[`ThatOneFile-Portable-1.0.0.zip`](https://github.com/LunarWerxs/ThatOneFile/releases/download/v1.0.0/ThatOneFile-Portable-1.0.0.zip)** | Zero-install portable x64 bundle (`ThatOneFile.exe` + `t1f.exe`) |
+| **[`ThatOneFile-win-x64-1.0.0.exe`](https://github.com/LunarWerxs/ThatOneFile/releases/download/v1.0.0/ThatOneFile-win-x64-1.0.0.exe)** | Single x64 EXE (verified by `.sig` auto-updater) |
+| **[`ThatOneFile-win-arm64-1.0.0.exe`](https://github.com/LunarWerxs/ThatOneFile/releases/download/v1.0.0/ThatOneFile-win-arm64-1.0.0.exe)** | Native Windows on ARM64 binary (verified by `.sig` auto-updater) |
+| **[`ThatOneFile-Portable-arm64-1.0.0.zip`](https://github.com/LunarWerxs/ThatOneFile/releases/download/v1.0.0/ThatOneFile-Portable-arm64-1.0.0.zip)** | Portable ARM64 bundle (`ThatOneFile.exe` + `t1f.exe`) |
 
 <a id="macos"></a>
 ### macOS (Apple Silicon &amp; Intel)
 
 | Package | Architecture |
 | --- | --- |
-| **[`ThatOneFile-macos-arm64-0.5.0.tar.gz`](https://github.com/LunarWerxs/ThatOneFile/releases/download/v0.5.0/ThatOneFile-macos-arm64-0.5.0.tar.gz)** | Apple Silicon (M1 / M2 / M3 / M4) |
-| **[`ThatOneFile-macos-x64-0.5.0.tar.gz`](https://github.com/LunarWerxs/ThatOneFile/releases/download/v0.5.0/ThatOneFile-macos-x64-0.5.0.tar.gz)** | Intel Macs |
+| **[`ThatOneFile-macos-arm64-1.0.0.tar.gz`](https://github.com/LunarWerxs/ThatOneFile/releases/download/v1.0.0/ThatOneFile-macos-arm64-1.0.0.tar.gz)** | Apple Silicon (M1 / M2 / M3 / M4) |
+| **[`ThatOneFile-macos-x64-1.0.0.tar.gz`](https://github.com/LunarWerxs/ThatOneFile/releases/download/v1.0.0/ThatOneFile-macos-x64-1.0.0.tar.gz)** | Intel Macs |
 
 <a id="linux"></a>
 ### Linux (x86_64 &amp; ARM64)
 
 | Package | Format |
 | --- | --- |
-| **[`thatonefile_0.5.0_amd64.deb`](https://github.com/LunarWerxs/ThatOneFile/releases/download/v0.5.0/thatonefile_0.5.0_amd64.deb)** | Native Debian/Ubuntu x64 package (includes `systemd` user unit) |
-| **[`thatonefile_0.5.0_arm64.deb`](https://github.com/LunarWerxs/ThatOneFile/releases/download/v0.5.0/thatonefile_0.5.0_arm64.deb)** | Native Debian/Ubuntu ARM64 package (includes `systemd` user unit) |
-| **[`ThatOneFile-linux-x64-0.5.0.tar.gz`](https://github.com/LunarWerxs/ThatOneFile/releases/download/v0.5.0/ThatOneFile-linux-x64-0.5.0.tar.gz)** | Portable Linux x86_64 tarball |
-| **[`ThatOneFile-linux-arm64-0.5.0.tar.gz`](https://github.com/LunarWerxs/ThatOneFile/releases/download/v0.5.0/ThatOneFile-linux-arm64-0.5.0.tar.gz)** | Portable Linux ARM64 tarball |
+| **[`thatonefile_1.0.0_amd64.deb`](https://github.com/LunarWerxs/ThatOneFile/releases/download/v1.0.0/thatonefile_1.0.0_amd64.deb)** | Native Debian/Ubuntu x64 package (includes `systemd` user unit) |
+| **[`thatonefile_1.0.0_arm64.deb`](https://github.com/LunarWerxs/ThatOneFile/releases/download/v1.0.0/thatonefile_1.0.0_arm64.deb)** | Native Debian/Ubuntu ARM64 package (includes `systemd` user unit) |
+| **[`ThatOneFile-linux-x64-1.0.0.tar.gz`](https://github.com/LunarWerxs/ThatOneFile/releases/download/v1.0.0/ThatOneFile-linux-x64-1.0.0.tar.gz)** | Portable Linux x86_64 tarball |
+| **[`ThatOneFile-linux-arm64-1.0.0.tar.gz`](https://github.com/LunarWerxs/ThatOneFile/releases/download/v1.0.0/ThatOneFile-linux-arm64-1.0.0.tar.gz)** | Portable Linux ARM64 tarball |
 
 On macOS and Linux, run `./ThatOneFile --install-service` to start automatically at login, or run `./ThatOneFile --headless --port 17420` and open `http://127.0.0.1:17420/` (or [thatonefile.com/search](https://thatonefile.com/search/)). Use `./t1f <query>` for instant CLI search or `./ThatOneFile --mcp` for MCP agents.
 
