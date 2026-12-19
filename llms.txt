@@ -1,16 +1,18 @@
 # ThatOneFile (T1F)
 
-> Blazing-fast, bloat-free instant file search for Windows, macOS, and Linux. Written in pure Rust.
+> Fast, compact instant file search for Windows, macOS, and Linux, written in Rust by LunarWerx Studios.
 
-- Website: https://thatonefile.com/
+- Canonical Website: https://thatonefile.com/
+- Markdown Summary: https://thatonefile.com/index.md
 - Browser Search App: https://thatonefile.com/search/
+- GitHub Repository: https://github.com/LunarWerxs/ThatOneFile
 - Releases & Downloads: https://github.com/LunarWerxs/ThatOneFile/releases/latest
-- Issue Tracker: https://github.com/LunarWerxs/ThatOneFile/issues
+- Studio: https://lunarwerx.com/
 
 ## Highlights
-- Direct NTFS MFT scanning with storm-proof USN journal batching (Windows) and native OS watchers (macOS FSEvents / Linux inotify).
-- 3-tier smart scanning with zero-stall warm boot.
-- Native Win32 Dark & Light UI with scan progress bar, Spacebar QuickLook, tabs, and Simple/Advanced Settings.
-- Optional Windows Service (`ThatOneFileService`) with automatic GUI handoff and optional zero-tray shortcut mode.
-- Zero-install Browser Search App (`/search/`), tiny ~250 KB CLI (`t1f.exe`), localhost HTTP API (`127.0.0.1:17420`), and stdio MCP server (`--mcp`).
-- Hardened auto-updater using a two-key Ed25519 signature ring, SHA-256 verification, strict HTTPS origin lock, and PE version binding.
+- Direct NTFS MFT scanning with storm-proof USN journal batching (Windows) and native OS watchers (macOS FSEvents, Linux inotify).
+- Per-drive snapshot warm boot with live USN delta catch-up (0.55 s measured across 18.7M files on MPC-HELL).
+- Native Win32 Dark and Light UI with scan progress bar, Spacebar QuickLook, Spotlight launcher, built-in Disk Usage analyzer, and Image OCR.
+- Optional Windows Service (`ThatOneFileService`) with automatic GUI handoff.
+- Browser Search App (`/search/`), compact CLI (`t1f.exe`), localhost OpenAPI 3.1 HTTP API (`127.0.0.1:17420`), and 29-tool stdio/HTTP MCP server (`--mcp`).
+- Hardened auto-updater using a two-key Ed25519 signature ring, SHA-256 verification, HTTPS origin lock, and PE version binding.

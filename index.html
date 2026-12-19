@@ -1,227 +1,321 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ThatOneFile: Instant file search in pure Rust</title>
-<meta name="description" content="Find any file on your PC in milliseconds. Bloat-free native Rust file search with storm-proof NTFS indexing, Dark & Light UI, QuickLook, Windows Service, CLI, MCP, and browser mode.">
+<title>ThatOneFile: Instant File Search in Pure Rust</title>
+<meta name="description" content="Find any file in milliseconds. Native Rust file search with Spotlight launcher, built-in disk analyzer, Spacebar QuickLook, preview pane, CLI, and MCP.">
 <link rel="canonical" href="https://thatonefile.com/">
+<link rel="alternate" type="text/markdown" href="https://thatonefile.com/index.md">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="manifest" href="site.webmanifest">
-<meta name="theme-color" content="#0b0e13">
+<meta name="theme-color" content="#121214">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ThatOneFile">
-<meta property="og:title" content="ThatOneFile: Instant file search in pure Rust">
-<meta property="og:description" content="Find any file on your PC in milliseconds. Bloat-free NTFS indexing that stays quiet during heavy file writes, plus QuickLook, Windows Service, CLI, MCP, and browser mode.">
+<meta property="og:title" content="ThatOneFile: Instant File Search in Pure Rust">
+<meta property="og:description" content="Find any file in milliseconds. 2.6 MB native Rust binary with NTFS MFT indexing, storm control, Spotlight launcher, disk analyzer, and QuickLook.">
 <meta property="og:url" content="https://thatonefile.com/">
-<meta property="og:image" content="https://thatonefile.com/img/dark-mode.png">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="ThatOneFile: Instant file search in pure Rust">
-<meta name="twitter:description" content="Find any file on your PC in milliseconds. Native Rust, storm-proof indexing, signed updates.">
-<meta name="twitter:image" content="https://thatonefile.com/img/dark-mode.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://lunarwerx.com/#organization","name":"LunarWerx Studios","url":"https://lunarwerx.com/","sameAs":["https://lunarwerx.com/","https://github.com/LunarWerxs"]},{"@type":"WebSite","@id":"https://thatonefile.com/#website","name":"ThatOneFile","url":"https://thatonefile.com/","dateModified":"2026-12-19","publisher":{"@id":"https://lunarwerx.com/#organization"}},{"@type":"SoftwareApplication","@id":"https://thatonefile.com/#software","name":"ThatOneFile","url":"https://thatonefile.com/","description":"Native Rust file search with NTFS MFT indexing, Spotlight launcher, built-in disk analyzer, Spacebar QuickLook, CLI, HTTP API, and 29-tool MCP server.","applicationCategory":"UtilitiesApplication","operatingSystem":"Windows, macOS, Linux","softwareVersion":"0.5.0","dateModified":"2026-12-19","author":{"@id":"https://lunarwerx.com/#organization"},"publisher":{"@id":"https://lunarwerx.com/#organization"},"sameAs":["https://lunarwerx.com/","https://github.com/LunarWerxs","https://github.com/LunarWerxs/ThatOneFile"],"offers":{"@type":"Offer","price":"0","priceCurrency":"USD","availability":"https://schema.org/InStock"}},{"@type":"FAQPage","@id":"https://thatonefile.com/#faq","mainEntity":[{"@type":"Question","name":"How does ThatOneFile index files so quickly?","acceptedAnswer":{"@type":"Answer","text":"On Windows it reads the NTFS Master File Table directly and batches live USN journal changes. On macOS and Linux it uses parallel walkers paired with FSEvents and inotify."}},{"@type":"Question","name":"Does ThatOneFile include an MCP server and CLI?","acceptedAnswer":{"@type":"Answer","text":"Yes. It ships a compact CLI (t1f), an OpenAPI 3.1 HTTP API on 127.0.0.1:17420, and a 29-tool MCP server supporting stdio (--mcp) and Streamable HTTP."}},{"@type":"Question","name":"Is ThatOneFile free?","acceptedAnswer":{"@type":"Answer","text":"ThatOneFile is free for personal use, with optional commercial seat licenses for teams and enterprise deployments."}}]}]}</script>
 <script>
   try {
     var t = localStorage.getItem('t1f-theme');
     if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
   } catch (e) {}
 </script>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "SoftwareApplication",
-  "name": "ThatOneFile",
-  "alternateName": "T1F",
-  "applicationCategory": "UtilitiesApplication",
-  "operatingSystem": "Windows 10, Windows 11, macOS, Linux",
-  "softwareVersion": "0.4.2",
-  "url": "https://thatonefile.com/",
-  "downloadUrl": "https://github.com/LunarWerxs/ThatOneFile/releases/download/v0.4.2/ThatOneFile-win-x64-0.4.2.exe",
-  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
-}
+<script>
+  (function (w, d, k) {
+    if (w.location.hostname !== 'thatonefile.com' || d.getElementById('argus-pixel')) return;
+    try {
+      var P = (w.ArgusPixel = w.ArgusPixel || {});
+      P.key = k;
+      P.privacy = { scrubIds: true, elementText: false };
+      var j = d.createElement('script');
+      j.async = true;
+      j.id = 'argus-pixel';
+      j.src = 'https://analytics.connectionsapi.com/pixel.js?v=2';
+      (d.head || d.documentElement).appendChild(j);
+    } catch (e) {}
+  })(window, document, 'ak_e64e5b5bd149fff6a5376a63e9ceae0874e5');
 </script>
 <style>
-  :root {
-    --bg: #0b0e13;
-    --surface: #12161f;
-    --surface-2: #181d29;
-    --border: #262c3a;
-    --text: #f3f4f6;
-    --muted: #9ca3af;
-    --accent: #3b82f6;
-    --accent-hover: #2563eb;
-    --code-bg: #0f131b;
-    --shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+  :root, [data-theme="dark"] {
+    --bg: #121214;
+    --surface: #1a1a1e;
+    --surface-2: #222227;
+    --border: #2c2c34;
+    --border-hi: #3f3f4a;
+    --text: #f0f0f2;
+    --muted: #9a9da6;
+    --accent: #4a90f5;
+    --accent-hi: #60a0ff;
+    --accent-soft: rgba(74, 144, 245, 0.13);
+    --accent-line: rgba(74, 144, 245, 0.36);
+    --ok: #2ec472;
+    --warn: #d6a22e;
+    --no: #666a75;
+    --nav-bg: rgba(18, 18, 20, 0.86);
+    --shadow: 0 24px 64px rgba(0, 0, 0, 0.55);
   }
   [data-theme="light"] {
-    --bg: #f6f8fb;
+    --bg: #f8f9fb;
     --surface: #ffffff;
-    --surface-2: #eef2f7;
-    --border: #d7dee8;
-    --text: #111827;
-    --muted: #4b5563;
-    --accent: #2563eb;
-    --accent-hover: #1d4ed8;
-    --code-bg: #eef2f7;
-    --shadow: 0 18px 48px rgba(15, 23, 42, 0.12);
-  }
-  @media (prefers-color-scheme: light) {
-    :root:not([data-theme="dark"]) {
-      --bg: #f6f8fb;
-      --surface: #ffffff;
-      --surface-2: #eef2f7;
-      --border: #d7dee8;
-      --text: #111827;
-      --muted: #4b5563;
-      --accent: #2563eb;
-      --accent-hover: #1d4ed8;
-      --code-bg: #eef2f7;
-      --shadow: 0 18px 48px rgba(15, 23, 42, 0.12);
-    }
+    --surface-2: #f1f3f6;
+    --border: #dfe2e8;
+    --border-hi: #c4c9d4;
+    --text: #15171a;
+    --muted: #59606c;
+    --accent: #005ac8;
+    --accent-hi: #0047a0;
+    --accent-soft: rgba(0, 90, 200, 0.08);
+    --accent-line: rgba(0, 90, 200, 0.28);
+    --ok: #15803d;
+    --warn: #b45309;
+    --no: #9ca3af;
+    --nav-bg: rgba(248, 249, 251, 0.88);
+    --shadow: 0 20px 50px rgba(15, 23, 42, 0.11);
   }
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
   body {
     margin: 0;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
     background: var(--bg);
     color: var(--text);
-    line-height: 1.55;
+    font: 15px/1.55 "Segoe UI", -apple-system, BlinkMacSystemFont, "Inter", sans-serif;
     -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
   }
   a { color: inherit; text-decoration: none; }
-  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+  button { font: inherit; color: inherit; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+  .ico { width: 16px; height: 16px; flex-shrink: 0; display: block; }
+  .ico-sm { width: 13px; height: 13px; flex-shrink: 0; display: block; }
 
-  /* Nav */
+  /* Header */
   header {
-    position: sticky; top: 0; z-index: 20;
-    background: color-mix(in srgb, var(--bg) 88%, transparent);
+    position: sticky; top: 0; z-index: 40;
+    background: var(--nav-bg);
     backdrop-filter: blur(12px);
     border-bottom: 1px solid var(--border);
   }
-  .nav {
-    display: flex; align-items: center; justify-content: space-between;
-    height: 64px; gap: 16px;
-  }
-  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 17px; letter-spacing: -0.02em; }
-  .brand svg { width: 28px; height: 28px; }
-  .nav-links { display: flex; align-items: center; gap: 20px; font-size: 14px; color: var(--muted); }
+  .nav { display: flex; align-items: center; justify-content: space-between; height: 58px; gap: 16px; }
+  .brand { display: inline-flex; align-items: center; gap: 9px; font-weight: 700; font-size: 15.5px; letter-spacing: -0.02em; }
+  .brand svg { width: 26px; height: 26px; }
+  .nav-links { display: flex; align-items: center; gap: 22px; font-size: 13.5px; color: var(--muted); }
   .nav-links a:hover { color: var(--text); }
-  .nav-actions { display: flex; align-items: center; gap: 10px; }
+  .nav-actions { display: flex; align-items: center; gap: 8px; }
 
-  /* Buttons */
   .btn {
-    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-    padding: 10px 18px; border-radius: 8px; font-weight: 600; font-size: 14px;
+    display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+    height: 36px; padding: 0 15px; border-radius: 8px;
+    font-size: 13.5px; font-weight: 600;
     border: 1px solid var(--border); background: var(--surface); color: var(--text);
-    cursor: pointer; transition: background 0.15s, border-color 0.15s, transform 0.1s;
+    cursor: pointer; white-space: nowrap; transition: background .14s, border-color .14s, transform .12s;
   }
-  .btn:hover { background: var(--surface-2); }
-  .btn-primary {
-    background: var(--accent); border-color: var(--accent); color: #fff;
-  }
-  .btn-primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
-  .btn-lg { padding: 13px 24px; font-size: 15px; border-radius: 10px; }
+  .btn:hover { background: var(--surface-2); border-color: var(--border-hi); transform: translateY(-1px); }
+  .btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .btn-primary:hover { background: var(--accent-hi); border-color: var(--accent-hi); }
+  .btn-lg { height: 42px; padding: 0 22px; font-size: 14px; border-radius: 9px; }
+  .btn-sm { height: 31px; padding: 0 11px; font-size: 12.5px; border-radius: 7px; }
   .icon-btn {
-    width: 36px; height: 36px; padding: 0; border-radius: 8px;
-    border: 1px solid var(--border); background: var(--surface); color: var(--text);
-    cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+    width: 34px; height: 34px; border-radius: 8px; border: 1px solid var(--border);
+    background: var(--surface); color: var(--muted); cursor: pointer;
+    display: inline-flex; align-items: center; justify-content: center;
   }
-  .icon-btn:hover { background: var(--surface-2); }
+  .icon-btn:hover { background: var(--surface-2); border-color: var(--border-hi); color: var(--text); }
 
   /* Hero */
-  .hero { padding: 72px 0 48px; text-align: center; }
-  .badge {
-    display: inline-flex; align-items: center; gap: 8px;
-    padding: 5px 12px; border-radius: 999px; font-size: 12px; font-weight: 600;
+  .hero {
+    padding: 58px 0 30px;
+    text-align: center;
+    background: radial-gradient(ellipse 65% 42% at 50% 0%, var(--accent-soft), transparent 72%);
+  }
+  .kicker {
+    display: inline-flex; align-items: center; gap: 7px;
+    padding: 4px 11px; border-radius: 999px; font-size: 12px; font-weight: 500;
     background: var(--surface); border: 1px solid var(--border); color: var(--muted);
-    margin-bottom: 20px;
-  }
-  .badge-dot { width: 7px; height: 7px; border-radius: 50%; background: #22c55e; }
-  h1 {
-    margin: 0 auto 16px; max-width: 780px;
-    font-size: clamp(34px, 5vw, 54px); line-height: 1.08; letter-spacing: -0.03em;
-  }
-  .lead {
-    margin: 0 auto 30px; max-width: 620px;
-    font-size: clamp(16px, 2vw, 19px); color: var(--muted);
-  }
-  .cta-row { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin-bottom: 16px; }
-  .meta-line { font-size: 13px; color: var(--muted); }
-
-  /* Showcase */
-  .showcase { margin: 28px auto 72px; }
-  .tabs {
-    display: flex; justify-content: center; flex-wrap: wrap; gap: 8px;
     margin-bottom: 18px;
   }
-  .tab {
-    padding: 8px 14px; border-radius: 8px; font-size: 13px; font-weight: 600;
-    border: 1px solid var(--border); background: var(--surface); color: var(--muted);
-    cursor: pointer; transition: all 0.15s;
+  .kicker-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--ok); }
+  h1 {
+    margin: 0 auto 12px; max-width: 720px;
+    font-size: clamp(36px, 5vw, 54px); line-height: 1.07; letter-spacing: -0.035em;
   }
-  .tab:hover { color: var(--text); }
-  .tab.active { background: var(--accent); border-color: var(--accent); color: #fff; }
-  .frame {
+  .sub { margin: 0 auto 24px; max-width: 590px; font-size: 16.5px; color: var(--muted); }
+  .cta-row { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
+  .os-row { display: inline-flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-bottom: 26px; }
+  .os-pill {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 4px 12px; border-radius: 999px; font-size: 12px; color: var(--muted);
     background: var(--surface); border: 1px solid var(--border);
-    border-radius: 14px; overflow: hidden; box-shadow: var(--shadow);
   }
-  .frame img { display: none; width: 100%; height: auto; }
-  .frame img.active { display: block; }
-  .caption { text-align: center; font-size: 13px; color: var(--muted); margin-top: 12px; }
+  .os-pill.on { color: var(--text); border-color: var(--accent-line); background: var(--accent-soft); }
+
+  .metrics {
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+    max-width: 780px; margin: 0 auto;
+    background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+    overflow: hidden;
+  }
+  .metric { padding: 14px 10px; text-align: center; border-right: 1px solid var(--border); }
+  .metric:last-child { border-right: 0; }
+  .metric strong { display: block; font-size: 19px; letter-spacing: -0.02em; color: var(--text); }
+  .metric span { font-size: 12px; color: var(--muted); }
+
+  /* Live Interactive Showcase Frame */
+  .showcase { padding: 24px 0 64px; }
+  .sc-toolbar {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    flex-wrap: wrap; margin-bottom: 12px;
+  }
+  .tabs {
+    display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 4px;
+    background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+  }
+  .tab {
+    height: 30px; padding: 0 12px; border-radius: 7px; border: 0;
+    background: transparent; color: var(--muted); font-size: 12.5px; font-weight: 600;
+    cursor: pointer; transition: background .14s, color .14s;
+  }
+  .tab:hover { color: var(--text); background: var(--surface-2); }
+  .tab.active { background: var(--accent); color: #fff; }
+
+  .app-frame {
+    position: relative; width: 100%; height: 610px;
+    border-radius: 12px; border: 1px solid var(--border);
+    background: #181818; overflow: hidden; box-shadow: var(--shadow);
+    display: flex; flex-direction: column;
+  }
+  .app-frame.fullscreen {
+    position: fixed; inset: 0; z-index: 9999; width: 100vw; height: 100vh;
+    border-radius: 0; border: 0; box-shadow: none;
+  }
+  .frame-bar {
+    height: 36px; padding: 0 12px; flex-shrink: 0;
+    background: var(--surface); border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    font-size: 12px; color: var(--muted);
+  }
+  .frame-title { display: inline-flex; align-items: center; gap: 8px; color: var(--text); font-weight: 600; }
+  .frame-hint { font-weight: 400; color: var(--muted); font-size: 11.5px; }
+  .frame-btn {
+    height: 24px; padding: 0 10px; border-radius: 6px;
+    border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
+    font-size: 11.5px; font-weight: 600; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 5px;
+  }
+  .frame-btn:hover { border-color: var(--accent); color: var(--accent); }
+  .app-frame iframe { flex: 1; width: 100%; border: 0; display: block; background: #181818; }
 
   /* Sections */
-  section { padding: 56px 0; border-top: 1px solid var(--border); }
-  h2 { font-size: clamp(24px, 3vw, 32px); letter-spacing: -0.02em; margin: 0 0 10px; }
-  .sec-lead { color: var(--muted); margin: 0 0 28px; max-width: 640px; }
+  section { padding: 62px 0; border-top: 1px solid var(--border); }
+  .eyebrow { font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--accent); margin-bottom: 6px; }
+  h2 { margin: 0 0 8px; font-size: clamp(24px, 3vw, 32px); letter-spacing: -0.025em; }
+  .sec-sub { margin: 0 0 28px; color: var(--muted); max-width: 640px; font-size: 15px; }
 
-  .grid {
-    display: grid; gap: 16px;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  /* Benchmarks */
+  .bench-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-bottom: 24px; }
+  .bench-card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 18px;
   }
-  .card {
-    background: var(--surface); border: 1px solid var(--border);
-    border-radius: 12px; padding: 20px;
-  }
-  .card h3 { margin: 0 0 6px; font-size: 16px; }
-  .card p { margin: 0; font-size: 14px; color: var(--muted); }
+  .bench-card h3 { margin: 0 0 3px; font-size: 14.5px; }
+  .bench-note { font-size: 11.5px; color: var(--muted); margin: 0 0 14px; }
+  .bar-row { margin-bottom: 10px; }
+  .bar-row:last-child { margin-bottom: 0; }
+  .bar-lbl { display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 4px; gap: 8px; }
+  .bar-lbl strong { color: var(--text); font-weight: 600; }
+  .bar-lbl span { color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .bar-track { height: 7px; border-radius: 99px; background: var(--surface-2); overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 99px; background: var(--border-hi); }
+  .bar-fill.t1f { background: var(--accent); }
+  .bar-fill.warn { background: var(--warn); }
+  .bar-fill.bad { background: #c24141; }
 
-  /* Cheat sheet */
-  .code-grid {
-    display: grid; gap: 10px;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  /* Comparison Table */
+  .cmp-wrap {
+    border: 1px solid var(--border); border-radius: 12px;
+    background: var(--surface); overflow-x: auto;
   }
+  table.cmp { width: 100%; border-collapse: collapse; min-width: 880px; font-size: 12.5px; }
+  table.cmp th, table.cmp td { padding: 10px 10px; border-bottom: 1px solid var(--border); text-align: center; }
+  table.cmp tr:last-child td { border-bottom: 0; }
+  table.cmp th:first-child, table.cmp td:first-child { text-align: left; font-weight: 500; color: var(--text); padding-left: 14px; width: 24%; }
+  table.cmp thead th { background: var(--surface-2); font-size: 12px; font-weight: 700; color: var(--text); white-space: nowrap; }
+  table.cmp .t1f-col { background: var(--accent-soft); }
+  table.cmp thead th.t1f-col { color: var(--accent); border-bottom: 2px solid var(--accent); }
+  .mk-yes { color: var(--ok); font-weight: 700; font-size: 14px; }
+  .mk-mid { color: var(--warn); font-size: 11px; font-weight: 600; }
+  .mk-no { color: var(--no); font-size: 12.5px; }
+  .cmp-foot { font-size: 11.5px; color: var(--muted); margin-top: 11px; line-height: 1.5; }
+
+  /* Features */
+  .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 18px; }
+  .card h3 { margin: 0 0 6px; font-size: 15px; letter-spacing: -0.01em; }
+  .card p { margin: 0; font-size: 13.5px; color: var(--muted); }
+
+  /* Syntax */
+  .code-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
   .qrow {
-    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 11px 13px; border-radius: 9px;
     background: var(--surface); border: 1px solid var(--border);
-    border-radius: 10px; padding: 12px 14px; font-size: 13px;
+    cursor: pointer; text-align: left; transition: border-color .14s;
   }
+  .qrow:hover { border-color: var(--accent); }
+  .qrow.copied { border-color: var(--ok); }
+  .qrow span { font-size: 12px; color: var(--muted); white-space: nowrap; }
+  .qrow.copied span { color: var(--ok); font-weight: 600; }
   code {
-    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    background: var(--code-bg); padding: 3px 7px; border-radius: 5px;
-    font-size: 12.5px; color: var(--accent);
+    font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+    background: var(--surface-2); color: var(--accent);
+    padding: 2px 6px; border-radius: 5px; font-size: 12px;
   }
 
-  /* Download strip */
-  .dl-box {
-    background: var(--surface); border: 1px solid var(--border);
-    border-radius: 14px; padding: 28px;
-    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px;
+  /* Downloads */
+  .dl-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  .dl-card {
+    display: flex; flex-direction: column;
+    background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 22px;
   }
-  .dl-box h3 { margin: 0 0 6px; font-size: 20px; }
-  .dl-box p { margin: 0; font-size: 14px; color: var(--muted); }
+  .dl-card.featured { border-color: var(--accent-line); }
+  .dl-head { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+  .dl-os-ico {
+    width: 38px; height: 38px; border-radius: 10px;
+    display: inline-flex; align-items: center; justify-content: center;
+    background: var(--surface-2); border: 1px solid var(--border); color: var(--text); flex-shrink: 0;
+  }
+  .dl-card.featured .dl-os-ico { background: var(--accent-soft); border-color: var(--accent-line); color: var(--accent); }
+  .dl-card h3 { margin: 0; font-size: 17px; }
+  .dl-subtxt { font-size: 12px; color: var(--muted); }
+  .dl-card p { margin: 0 0 16px; font-size: 13.5px; color: var(--muted); flex: 1; }
+  .dl-btns { display: flex; flex-direction: column; gap: 8px; }
+  .dl-row { display: flex; gap: 8px; }
+  .dl-row .btn { flex: 1; }
 
-  footer {
-    border-top: 1px solid var(--border); padding: 32px 0;
-    color: var(--muted); font-size: 13px;
-  }
-  .foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; }
+  footer { border-top: 1px solid var(--border); padding: 28px 0; color: var(--muted); font-size: 13px; }
+  .foot { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px; }
   .foot-links { display: flex; gap: 18px; }
   .foot-links a:hover { color: var(--text); }
+  blockquote.studio-note {
+    margin: 0; padding: 20px 24px; border-radius: 12px;
+    background: var(--surface); border: 1px solid var(--border); border-left: 3px solid var(--accent);
+    color: var(--muted);
+  }
+  blockquote.studio-note p { margin: 0 0 8px; color: var(--text); font-size: 14.5px; }
+  blockquote.studio-note cite { font-style: normal; font-size: 12.5px; color: var(--muted); }
 
+  @media (max-width: 960px) {
+    .bench-grid, .grid, .dl-grid { grid-template-columns: 1fr; }
+    .code-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .metric:nth-child(2) { border-right: 0; }
+    .metric:nth-child(1), .metric:nth-child(2) { border-bottom: 1px solid var(--border); }
+  }
   @media (max-width: 720px) {
-    .nav-links { display: none; }
-    .hero { padding: 48px 0 32px; }
+    .nav-links, .frame-hint { display: none; }
+    .code-grid { grid-template-columns: 1fr; }
+    .app-frame { height: 500px; }
   }
 </style>
 </head>
@@ -230,170 +324,432 @@
   <div class="wrap nav">
     <a class="brand" href="/">
       <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
-        <rect width="64" height="64" rx="14" fill="#0d1117"/>
-        <circle cx="28" cy="27" r="14" stroke="#3b82f6" stroke-width="5"/>
-        <path d="M38.5 38.5L51 51" stroke="#3b82f6" stroke-width="5" stroke-linecap="round"/>
+        <rect x="2" y="2" width="60" height="60" rx="14" fill="#141417" stroke="#2e2e36" stroke-width="3"/>
+        <circle cx="28" cy="27" r="13.5" stroke="#4a90f5" stroke-width="5.5"/>
+        <path d="M38.2 37.8L49.5 49.1" stroke="#4a90f5" stroke-width="5.5" stroke-linecap="round"/>
       </svg>
       ThatOneFile
     </a>
     <nav class="nav-links">
+      <a href="#compare">Compare</a>
       <a href="#features">Features</a>
-      <a href="#syntax">Query Syntax</a>
-      <a href="search/">Browser Search</a>
-      <a href="https://github.com/LunarWerxs/ThatOneFile" target="_blank" rel="noopener">GitHub</a>
+      <a href="#api">API &amp; MCP</a>
+      <a href="#syntax">Syntax</a>
+      <a href="#download">Downloads</a>
     </nav>
     <div class="nav-actions">
-      <button class="icon-btn" id="themeBtn" aria-label="Toggle theme" title="Toggle theme">&#9790;</button>
-      <a class="btn btn-primary" href="https://github.com/LunarWerxs/ThatOneFile/releases/download/v0.4.2/ThatOneFile-win-x64-0.4.2.exe">Download</a>
+      <a class="icon-btn" href="https://github.com/LunarWerxs/ThatOneFile" target="_blank" rel="noopener" title="GitHub" aria-label="GitHub">
+        <svg class="ico" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55 0-.27-.01-1.17-.02-2.12-3.2.69-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.11 3.04.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.79-.01 3.17 0 .31.21.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+      </a>
+      <button class="icon-btn" id="themeBtn" title="Toggle Dark/Light" aria-label="Toggle theme">
+        <svg class="ico" id="themeIco" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      </button>
+      <a class="btn btn-primary btn-sm" href="#download">Download</a>
     </div>
   </div>
 </header>
 
 <main>
-  <div class="wrap hero">
-    <div class="badge"><span class="badge-dot"></span>v0.4.2 released &middot; Ed25519 signed</div>
-    <h1>Find any file on your PC in milliseconds.</h1>
-    <p class="lead">Bloat-free instant file search written in pure Rust. Reads NTFS directly, stays quiet during heavy file writes, and ships with QuickLook, a Windows Service, CLI, MCP, and zero-install browser mode.</p>
-    <div class="cta-row">
-      <a class="btn btn-primary btn-lg" href="https://github.com/LunarWerxs/ThatOneFile/releases/download/v0.4.2/ThatOneFile-win-x64-0.4.2.exe">Download for Windows (v0.4.2)</a>
-      <a class="btn btn-lg" href="search/">Open Browser Search</a>
+  <section class="hero" style="border-top:0">
+    <div class="wrap">
+      <div class="kicker"><span class="kicker-dot"></span>v0.5.0 &middot; Windows, macOS, Linux &amp; ARM64 &middot; Free for personal use</div>
+      <h1>Find any file. Instantly.</h1>
+      <p class="sub">Native Rust file search, built-in Spotlight launcher, disk analyzer, and Spacebar QuickLook in 2.91 MB. Fast to index, quiet during heavy builds.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary btn-lg" id="heroDl" href="https://github.com/LunarWerxs/ThatOneFile/releases/download/v0.5.0/ThatOneFile-Setup-0.5.0.exe">
+          <svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.5l7.5-1.1v7.2H3V5.5zm8.7-1.3L21 2.8v8.8h-9.3V4.2zM3 12.8h7.5v7.1L3 18.8v-6zm8.7 0H21v8.4l-9.3-1.3v-7.1z"/></svg>
+          Download for Windows (v0.5.0)
+        </a>
+      </div>
+      <div class="os-row">
+        <a class="os-pill" data-os="win" href="#download-win">
+          <svg class="ico-sm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.5l7.5-1.1v7.2H3V5.5zm8.7-1.3L21 2.8v8.8h-9.3V4.2zM3 12.8h7.5v7.1L3 18.8v-6zm8.7 0H21v8.4l-9.3-1.3v-7.1z"/></svg>
+          Windows
+        </a>
+        <a class="os-pill" data-os="mac" href="#download-mac">
+          <svg class="ico-sm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83zM15.97 6.33c.64-.78 1.08-1.86.96-2.94-.93.04-2.06.62-2.72 1.4-.59.68-1.11 1.79-.97 2.84 1.04.08 2.09-.52 2.73-1.3z"/></svg>
+          macOS
+        </a>
+        <a class="os-pill" data-os="linux" href="#download-linux">
+          <svg class="ico-sm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c-2.2 0-3.5 1.8-3.5 4.2 0 1.3.2 2.3-.5 3.2-.9 1.2-2.1 2.7-2.4 4.8-.2 1.5.1 2.8.8 3.6-.5.3-1.2.6-1.4 1.3-.2.7.5 1.3 1.5 1.4 1 .1 1.9-.2 2.5-.6.9.4 1.9.6 3 .6s2.1-.2 3-.6c.6.4 1.5.7 2.5.6 1-.1 1.7-.7 1.5-1.4-.2-.7-.9-1-1.4-1.3.7-.8 1-2.1.8-3.6-.3-2.1-1.5-3.6-2.4-4.8-.7-.9-.5-1.9-.5-3.2C15.5 3.8 14.2 2 12 2z"/></svg>
+          Linux
+        </a>
+      </div>
+      <div class="metrics">
+        <div class="metric"><strong>18.7M+</strong><span>Files indexed live</span></div>
+        <div class="metric"><strong>0.55 s</strong><span>Warm boot + USN delta</span></div>
+        <div class="metric"><strong>2.91 MB</strong><span>Release binary</span></div>
+        <div class="metric"><strong>0.52 s</strong><span>47.4 TB treemap</span></div>
+      </div>
     </div>
-    <div class="meta-line">Portable 5.5 MB EXE &middot; No installer required &middot; Windows, macOS &amp; Linux &middot; Free</div>
-  </div>
+  </section>
 
+  <!-- Live Interactive Showcase (single Fullscreen button inside frame bar) -->
   <div class="wrap showcase">
-    <div class="tabs" role="tablist">
-      <button class="tab active" data-shot="dark">Dark Mode</button>
-      <button class="tab" data-shot="light">Light Mode</button>
-      <button class="tab" data-shot="ql">Spacebar QuickLook</button>
-      <button class="tab" data-shot="simple">Settings (Simple)</button>
-      <button class="tab" data-shot="adv">Settings (Advanced)</button>
+    <div class="sc-toolbar">
+      <div class="tabs" role="tablist" aria-label="Interactive preview modes">
+        <button class="tab active" data-mode="dark">Dark Mode</button>
+        <button class="tab" data-mode="light">Light Mode</button>
+        <button class="tab" data-mode="oled">OLED</button>
+        <button class="tab" data-mode="grid">Grid View</button>
+        <button class="tab" data-mode="split">Disk Usage</button>
+        <button class="tab" data-mode="wiztree">Space Map</button>
+      </div>
+      <span id="liveStatusPill" class="os-pill" title="If ThatOneFile is running locally on 127.0.0.1:17420 it connects automatically; otherwise browsers sandbox full drives so you can pick a folder below.">Demo Dataset</span>
     </div>
-    <div class="frame">
-      <img src="img/dark-mode.png" data-shot="dark" class="active" alt="ThatOneFile Dark Mode searching 18 million files in under 10 milliseconds">
-      <img src="img/light-mode.png" data-shot="light" alt="ThatOneFile Light Mode interface">
-      <img src="img/quicklook.png" data-shot="ql" alt="ThatOneFile Spacebar QuickLook preview window">
-      <img src="img/settings-simple.png" data-shot="simple" alt="ThatOneFile clean Simple Settings dialog with pill switches">
-      <img src="img/settings-advanced.png" data-shot="adv" alt="ThatOneFile Advanced Settings view with search and grouped cards">
+
+    <div class="app-frame" id="appFrame">
+      <div class="frame-bar">
+        <div class="frame-title">
+          <svg width="15" height="15" viewBox="0 0 64 64" fill="none"><rect x="2" y="2" width="60" height="60" rx="14" fill="#141417" stroke="#2e2e36" stroke-width="3"/><circle cx="28" cy="27" r="13.5" stroke="#4a90f5" stroke-width="5.5"/><path d="M38.2 37.8L49.5 49.1" stroke="#4a90f5" stroke-width="5.5" stroke-linecap="round"/></svg>
+          <span>ThatOneFile</span>
+          <span class="frame-hint" id="frameHint">- live demo (auto-connects if desktop app is running, or click Scan My Folder)</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:6px">
+          <button class="frame-btn" id="btnPickFolder" type="button" title="Browse and index a real folder on your PC directly in the browser">Scan My Folder</button>
+          <button class="frame-btn" id="btnFrameFull" type="button">⤢ Fullscreen</button>
+        </div>
+      </div>
+      <iframe id="liveApp" src="search/?embed=1&theme=dark&preview=1" title="ThatOneFile Live Interactive Search" allow="clipboard-write"></iframe>
     </div>
-    <p class="caption" id="shotCap">Native Win32 Dark Mode searching 18.4 million files in under 10 ms with live scan progress bar.</p>
   </div>
 
+  <!-- Benchmarks & Expanded Competitor Comparison -->
+  <section id="compare">
+    <div class="wrap">
+      <div class="eyebrow">Benchmarks &amp; Comparison</div>
+      <h2>Where it actually beats the field.</h2>
+      <p class="sec-sub">Measured live on <strong>MPC-HELL</strong> (Windows 11, <strong>18,713,054 files</strong>, <strong>47.4 TB</strong> across 5 local NTFS + 3 network drives). Competitor binary sizes were measured directly from installed EXEs; non-measured speeds are labeled by architecture instead of guessed.</p>
+
+      <div class="bench-grid">
+        <div class="bench-card">
+          <h3>Warm boot + live USN delta</h3>
+          <p class="bench-note">Time until all 18.7M files are searchable after restart (measured)</p>
+          <div class="bar-row"><div class="bar-lbl"><strong>ThatOneFile (per-drive snap + USN)</strong><span>0.55 s</span></div><div class="bar-track"><div class="bar-fill t1f" style="width:14%"></div></div></div>
+          <div class="bar-row"><div class="bar-lbl"><strong>Everything 1.5 (578 MB single .db)</strong><span>Reloads full DB</span></div><div class="bar-track"><div class="bar-fill warn" style="width:58%"></div></div></div>
+          <div class="bar-row"><div class="bar-lbl"><strong>Windows Search</strong><span>Service + re-crawl</span></div><div class="bar-track"><div class="bar-fill bad" style="width:94%"></div></div></div>
+        </div>
+
+        <div class="bench-card">
+          <h3>All-drives treemap (47.4 TB, 8 drives)</h3>
+          <p class="bench-note">Full disk usage breakdown across every drive (measured)</p>
+          <div class="bar-row"><div class="bar-lbl"><strong>ThatOneFile (from live RAM)</strong><span>0.52 s</span></div><div class="bar-track"><div class="bar-fill t1f" style="width:12%"></div></div></div>
+          <div class="bar-row"><div class="bar-lbl"><strong>WizTree / TreeSize</strong><span>Rescans from disk</span></div><div class="bar-track"><div class="bar-fill warn" style="width:62%"></div></div></div>
+          <div class="bar-row"><div class="bar-lbl"><strong>Everything 1.5</strong><span>No treemap view</span></div><div class="bar-track"><div class="bar-fill bad" style="width:100%"></div></div></div>
+        </div>
+
+        <div class="bench-card">
+          <h3>Build cache &amp; junk audit (18.7M files)</h3>
+          <p class="bench-note">241 GB safe caches + 27 GB junk found across all drives (measured)</p>
+          <div class="bar-row"><div class="bar-lbl"><strong>ThatOneFile (safe caches)</strong><span>0.17 s</span></div><div class="bar-track"><div class="bar-fill t1f" style="width:8%"></div></div></div>
+          <div class="bar-row"><div class="bar-lbl"><strong>ThatOneFile (junk files)</strong><span>0.36 s</span></div><div class="bar-track"><div class="bar-fill t1f" style="width:14%"></div></div></div>
+          <div class="bar-row"><div class="bar-lbl"><strong>Disk-walking cleaners (kondo/BleachBit)</strong><span>Walks filesystem</span></div><div class="bar-track"><div class="bar-fill bad" style="width:92%"></div></div></div>
+        </div>
+
+        <div class="bench-card">
+          <h3>Content-hash duplicate finder</h3>
+          <p class="bench-note">3-spot SHA-256 + cached fingerprints (217 GB verified, measured)</p>
+          <div class="bar-row"><div class="bar-lbl"><strong>ThatOneFile (warm fp_cache)</strong><span>3.5 s</span></div><div class="bar-track"><div class="bar-fill t1f" style="width:18%"></div></div></div>
+          <div class="bar-row"><div class="bar-lbl"><strong>ThatOneFile (cold 4-thread hash)</strong><span>11.5 s</span></div><div class="bar-track"><div class="bar-fill t1f" style="width:36%"></div></div></div>
+          <div class="bar-row"><div class="bar-lbl"><strong>Czkawka / dupeGuru / AllDup</strong><span>Full disk walk</span></div><div class="bar-track"><div class="bar-fill warn" style="width:88%"></div></div></div>
+        </div>
+
+        <div class="bench-card">
+          <h3>Live search latency (18.7M files)</h3>
+          <p class="bench-note">Measured directly against the live HTTP API on MPC-HELL</p>
+          <div class="bar-row"><div class="bar-lbl"><strong>size:&gt;1gb (9,459 hits)</strong><span>13.8 ms</span></div><div class="bar-track"><div class="bar-fill t1f" style="width:12%"></div></div></div>
+          <div class="bar-row"><div class="bar-lbl"><strong>dm:today (571,650 hits)</strong><span>14.1 ms</span></div><div class="bar-track"><div class="bar-fill t1f" style="width:14%"></div></div></div>
+          <div class="bar-row"><div class="bar-lbl"><strong>cargo.toml (6,093 hits)</strong><span>19.1 ms</span></div><div class="bar-track"><div class="bar-fill t1f" style="width:19%"></div></div></div>
+          <div class="bar-row"><div class="bar-lbl"><strong>ext:rs;toml (192,146 hits)</strong><span>187.1 ms</span></div><div class="bar-track"><div class="bar-fill" style="width:52%"></div></div></div>
+        </div>
+
+        <div class="bench-card">
+          <h3>Installed binary footprint</h3>
+          <p class="bench-note">Exact EXE size on disk (log scale · lower is better)</p>
+          <div class="bar-row"><div class="bar-lbl"><strong>ThatOneFile (all-in-one)</strong><span>2.91 MB</span></div><div class="bar-track"><div class="bar-fill t1f" style="width:20%"></div></div></div>
+          <div class="bar-row"><div class="bar-lbl"><strong>Everything 1.5 (search only)</strong><span>4.89 MB</span></div><div class="bar-track"><div class="bar-fill" style="width:30%"></div></div></div>
+          <div class="bar-row"><div class="bar-lbl"><strong>WizTree 4.32</strong><span>10.46 MB</span></div><div class="bar-track"><div class="bar-fill" style="width:45%"></div></div></div>
+          <div class="bar-row"><div class="bar-lbl"><strong>TreeSize 9.9.1</strong><span>73.69 MB</span></div><div class="bar-track"><div class="bar-fill warn" style="width:76%"></div></div></div>
+          <div class="bar-row"><div class="bar-lbl"><strong>PowerToys Suite (approx.)</strong><span>~290 MB</span></div><div class="bar-track"><div class="bar-fill bad" style="width:100%"></div></div></div>
+        </div>
+      </div>
+
+      <div class="cmp-wrap">
+        <table class="cmp">
+          <thead>
+            <tr>
+              <th>Feature</th>
+              <th class="t1f-col">ThatOneFile</th>
+              <th>Everything 1.5</th>
+              <th>Listary</th>
+              <th>Flow Launcher</th>
+              <th>Fluent Search</th>
+              <th>PowerToys</th>
+              <th>WizTree</th>
+              <th>Win Search</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Direct NTFS MFT indexing</td><td class="t1f-col"><span class="mk-yes">✓</span></td><td><span class="mk-yes">✓</span></td><td><span class="mk-mid">Via engine</span></td><td><span class="mk-mid">Needs Everything</span></td><td><span class="mk-no">-</span></td><td><span class="mk-no">-</span></td><td><span class="mk-yes">✓</span></td><td><span class="mk-no">-</span></td></tr>
+            <tr><td>Storm-proof USN batching</td><td class="t1f-col"><span class="mk-yes">✓</span></td><td><span class="mk-mid">Partial</span></td><td><span class="mk-mid">Partial</span></td><td><span class="mk-no">-</span></td><td><span class="mk-no">-</span></td><td><span class="mk-no">-</span></td><td><span class="mk-no">-</span></td><td><span class="mk-no">-</span></td></tr>
+            <tr><td>Spotlight launcher (hotkey)</td><td class="t1f-col"><span class="mk-yes">✓</span></td><td><span class="mk-no">-</span></td><td><span class="mk-yes">✓</span></td><td><span class="mk-yes">✓</span></td><td><span class="mk-yes">✓</span></td><td><span class="mk-yes">✓</span></td><td><span class="mk-no">-</span></td><td><span class="mk-mid">Start Menu</span></td></tr>
+            <tr><td>Open/Save Dialog Jump</td><td class="t1f-col"><span class="mk-yes">✓</span></td><td><span class="mk-no">-</span></td><td><span class="mk-yes">✓</span></td><td><span class="mk-mid">v2.0+</span></td><td><span class="mk-no">-</span></td><td><span class="mk-no">-</span></td><td><span class="mk-no">-</span></td><td><span class="mk-no">-</span></td></tr>
+            <tr><td>Disk analyzer (Split + Treemap)</td><td class="t1f-col"><span class="mk-yes">✓</span></td><td><span class="mk-no">-</span></td><td><span class="mk-no">-</span></td><td><span class="mk-no">-</span></td><td><span class="mk-no">-</span></td><td><span class="mk-no">-</span></td><td><span class="mk-yes">✓</span></td><td><span class="mk-no">-</span></td></tr>
+            <tr><td>Spacebar QuickLook preview</td><td class="t1f-col"><span class="mk-yes">✓</span></td><td><span class="mk-mid">Plugin</span></td><td><span class="mk-mid">Plugin</span></td><td><span class="mk-mid">Plugin</span></td><td><span class="mk-mid">Basic</span></td><td><span class="mk-mid">Peek</span></td><td><span class="mk-no">-</span></td><td><span class="mk-no">-</span></td></tr>
+            <tr><td>Thumbnail Grid + Masonry</td><td class="t1f-col"><span class="mk-yes">✓</span></td><td><span class="mk-mid">Basic</span></td><td><span class="mk-no">-</span></td><td><span class="mk-no">-</span></td><td><span class="mk-no">-</span></td><td><span class="mk-no">-</span></td><td><span class="mk-no">-</span></td><td><span class="mk-mid">Explorer</span></td></tr>
+            <tr><td>Zoomable Preview Pane + Details</td><td class="t1f-col"><span class="mk-yes">✓</span></td><td><span class="mk-mid">Basic</span></td><td><span class="mk-no">-</span></td><td><span class="mk-no">-</span></td><td><span class="mk-mid">Basic</span></td><td><span class="mk-no">-</span></td><td><span class="mk-no">-</span></td><td><span class="mk-mid">Basic</span></td></tr>
+            <tr><td>Smart Top Picks + Hide Clutter</td><td class="t1f-col"><span class="mk-yes">✓</span></td><td><span class="mk-no">-</span></td><td><span class="mk-mid">Ranking</span></td><td><span class="mk-no">-</span></td><td><span class="mk-no">-</span></td><td><span class="mk-no">-</span></td><td><span class="mk-no">-</span></td><td><span class="mk-no">-</span></td></tr>
+            <tr><td>Built-in Image OCR</td><td class="t1f-col"><span class="mk-yes">✓</span></td><td><span class="mk-no">-</span></td><td><span class="mk-no">-</span></td><td><span class="mk-no">-</span></td><td><span class="mk-no">-</span></td><td><span class="mk-mid">Add-on</span></td><td><span class="mk-no">-</span></td><td><span class="mk-no">-</span></td></tr>
+            <tr><td>CLI + HTTP API + MCP</td><td class="t1f-col"><span class="mk-yes">✓</span></td><td><span class="mk-mid">CLI/SDK</span></td><td><span class="mk-no">-</span></td><td><span class="mk-no">-</span></td><td><span class="mk-no">-</span></td><td><span class="mk-no">-</span></td><td><span class="mk-mid">CLI</span></td><td><span class="mk-no">-</span></td></tr>
+            <tr><td>Windows, macOS &amp; Linux</td><td class="t1f-col"><span class="mk-yes">✓</span></td><td><span class="mk-no">Win only</span></td><td><span class="mk-no">Win only</span></td><td><span class="mk-no">Win only</span></td><td><span class="mk-no">Win only</span></td><td><span class="mk-no">Win only</span></td><td><span class="mk-no">Win only</span></td><td><span class="mk-no">Win only</span></td></tr>
+            <tr><td>Free for personal use</td><td class="t1f-col"><span class="mk-yes">✓</span></td><td><span class="mk-yes">✓</span></td><td><span class="mk-mid">Pro $20</span></td><td><span class="mk-yes">✓</span></td><td><span class="mk-mid">Pro $15</span></td><td><span class="mk-yes">✓</span></td><td><span class="mk-mid">Free</span></td><td><span class="mk-yes">✓</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="cmp-foot">Also compared: <strong>FSearch</strong> (fast Linux-only GTK clone of Everything, no Windows/macOS), <strong>DocFetcher</strong> (Java document content indexer: slow cold index, high RAM), <strong>UltraSearch</strong> (Windows MFT-only, no launcher or disk treemap), and <strong>Raycast for Windows</strong> (polished cloud-leaning launcher without native NTFS MFT or built-in disk analyzer). Benchmark bars use log scale where noted for readability.</p>
+    </div>
+  </section>
+
+  <!-- Concise Feature Highlights -->
   <section id="features">
     <div class="wrap">
-      <h2>Fast when you search. Quiet when you work.</h2>
-      <p class="sec-lead">Built from the ground up to replace heavy background indexers without losing a single power feature.</p>
+      <div class="eyebrow">Highlights</div>
+      <h2>One small app instead of five.</h2>
       <div class="grid">
-        <div class="card">
-          <h3>Storm-proof NTFS indexing</h3>
-          <p>Reads the NTFS MFT directly and batches USN journal bursts so builds, extracts, and downloads do not peg your CPU.</p>
-        </div>
-        <div class="card">
-          <h3>3-tier smart scanning</h3>
-          <p>Indexes normal folders first, defers system folders, and scans massive folders last while serving your previous index in under a second.</p>
-        </div>
-        <div class="card">
-          <h3>Windows Service &amp; tray control</h3>
-          <p>Install <code>ThatOneFileService</code> to index at boot with zero tray icon. Open the app anytime and the service hands off RAM cleanly.</p>
-        </div>
-        <div class="card">
-          <h3>Simple &amp; Advanced Settings</h3>
-          <p>Start with five clean pages and clear pill toggle switches. Flip Advanced when you want regex rules, storm tuning, or API settings.</p>
-        </div>
-        <div class="card">
-          <h3>Spacebar QuickLook</h3>
-          <p>Press Space on any file to preview code, text, images, and metadata immediately. Automatically hooks SageThumbs 2K if installed.</p>
-        </div>
-        <div class="card">
-          <h3>Browser Search, CLI &amp; MCP</h3>
-          <p>Use <a href="search/" style="color:var(--accent);text-decoration:underline">/search</a> right in your browser, script with the tiny <code>t1f.exe</code> CLI, or connect AI agents via <code>--mcp</code>.</p>
-        </div>
-        <div class="card">
-          <h3>Live scan progress bar</h3>
-          <p>A subtle progress bar in the bottom status bar shows exact drive scan progress and background refresh activity.</p>
-        </div>
-        <div class="card">
-          <h3>Ed25519 signed updates</h3>
-          <p>Every release is checked against a two-key Ed25519 ring, SHA-256 digest, strict GitHub HTTPS origin, and Windows PE version stamp.</p>
-        </div>
+        <div class="card"><h3>Toggleable Spotlight Launcher</h3><p>Press <code>Alt+Space</code> for instant files, installed apps, open windows, Windows Settings (<code>$</code>), calculator, unit conversion, and Dialog Jump.</p></div>
+        <div class="card"><h3>Storm-proof indexing</h3><p>Direct NTFS MFT reads on Windows, parallel walkers on macOS/Linux, and batched live updates so heavy builds stay smooth.</p></div>
+        <div class="card"><h3>Spacebar QuickLook &amp; Preview</h3><p>Press Space to preview images, video, code, or text. Use the side pane to zoom, pan, copy paths, and check full details.</p></div>
+        <div class="card"><h3>Built-in Disk Usage</h3><p>Switch between Split View charts (Pie, Bar, Details, Extensions, Age of Files, Top Files) and a full Space Map treemap.</p></div>
+        <div class="card"><h3>Smart Top Picks &amp; Clutter filter</h3><p>Promotes real project folders and apps over build junk. One toggle hides <code>node_modules</code>, <code>target</code>, and temp folders.</p></div>
+        <div class="card"><h3>Service, CLI, API &amp; MCP</h3><p>Run headless at boot with zero tray icon, query with <code>t1f</code>, or wire AI tools straight to your index via <code>--mcp</code>.</p></div>
       </div>
     </div>
   </section>
 
+  <!-- AI, MCP & Local HTTP API -->
+  <section id="api">
+    <div class="wrap">
+      <div class="eyebrow">AI, MCP &amp; Local API</div>
+      <h2>Built for AI agents and scripts out of the box.</h2>
+      <p class="sec-sub">ThatOneFile ships a built-in <strong>29-tool MCP server</strong> (stdio and Streamable HTTP) plus an <strong>OpenAPI 3.1</strong> REST API on <code>127.0.0.1:17420</code>. Give Claude, Cursor, or Antigravity instant visibility into every file, duplicate, bloated folder, and drive health metric on your PC.</p>
+      <div class="grid" style="margin-bottom:18px">
+        <div class="card">
+          <h3>One-Command MCP Setup</h3>
+          <p>Auto-wire into your AI tool in seconds:<br><code>ThatOneFile.exe --install-mcp antigravity</code><br><code>ThatOneFile.exe --install-mcp claude</code><br><code>ThatOneFile.exe --install-mcp cursor</code></p>
+        </div>
+        <div class="card">
+          <h3>Dual Transport: Stdio &amp; HTTP</h3>
+          <p>Connect over stdio with <code>ThatOneFile.exe --mcp</code> or Streamable HTTP at <code>http://127.0.0.1:17420/mcp</code>. Full schema published at <code>/openapi.json</code>.</p>
+        </div>
+        <div class="card">
+          <h3>Safe Diagnostics for AI</h3>
+          <p>Ask your AI to find duplicate folders, Reference&rarr;Target dupes, bloated caches, crash dumps, corrupt file headers, and S.M.A.R.T. drive health - without permanent deletes.</p>
+        </div>
+      </div>
+      <div class="code-grid">
+        <button class="qrow" data-copy="GET http://127.0.0.1:17420/search?q=ext:rs;toml&amp;limit=20"><code>GET /search?q=ext:rs</code><span>Instant search</span></button>
+        <button class="qrow" data-copy="GET http://127.0.0.1:17420/disk/anomalies?limit=25"><code>GET /disk/anomalies</code><span>Find bloat &amp; messes</span></button>
+        <button class="qrow" data-copy="GET http://127.0.0.1:17420/disk/duplicates?min_mb=50&amp;verify=1"><code>GET /disk/duplicates</code><span>Verified dupes</span></button>
+        <button class="qrow" data-copy="GET http://127.0.0.1:17420/disk/drive-health"><code>GET /disk/drive-health</code><span>S.M.A.R.T. health</span></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Query Syntax -->
   <section id="syntax">
     <div class="wrap">
-      <h2>Simple search syntax</h2>
-      <p class="sec-lead">Type part of a filename, or narrow millions of files with familiar filters.</p>
+      <div class="eyebrow">Query Syntax</div>
+      <h2>Click any filter to copy.</h2>
       <div class="code-grid">
-        <div class="qrow"><code>ext:rs;toml</code><span>Filter by extension</span></div>
-        <div class="qrow"><code>size:&gt;100mb</code><span>Files over 100 MB</span></div>
-        <div class="qrow"><code>dm:today</code><span>Modified today</span></div>
-        <div class="qrow"><code>dm:&gt;now-1h</code><span>Modified in last hour</span></div>
-        <div class="qrow"><code>folder:</code><span>Folders only</span></div>
-        <div class="qrow"><code>file:</code><span>Files only</span></div>
-        <div class="qrow"><code>path:projects\</code><span>Match inside path</span></div>
-        <div class="qrow"><code>regex:^log_\d+$</code><span>Regular expression</span></div>
+        <button class="qrow" data-copy="ext:rs;toml"><code>ext:rs;toml</code><span>Extensions</span></button>
+        <button class="qrow" data-copy="size:>100mb"><code>size:&gt;100mb</code><span>Over 100 MB</span></button>
+        <button class="qrow" data-copy="dm:today"><code>dm:today</code><span>Modified today</span></button>
+        <button class="qrow" data-copy="dm:>now-1h"><code>dm:&gt;now-1h</code><span>Last hour</span></button>
+        <button class="qrow" data-copy="folder:"><code>folder:</code><span>Folders only</span></button>
+        <button class="qrow" data-copy="file:"><code>file:</code><span>Files only</span></button>
+        <button class="qrow" data-copy="path:projects\"><code>path:projects\</code><span>Inside path</span></button>
+        <button class="qrow" data-copy="regex:^log_\d+$"><code>regex:^log_\d+$</code><span>Regex</span></button>
       </div>
     </div>
   </section>
 
+  <!-- Downloads with OS Icons -->
   <section id="download">
     <div class="wrap">
-      <div class="dl-box">
-        <div>
-          <h3>Ready to try ThatOneFile?</h3>
-          <p>Portable EXE with built-in SQLite storage, optional Windows Service, and signed auto-updates.</p>
+      <div class="eyebrow">Downloads</div>
+      <h2>Get ThatOneFile v0.5.0</h2>
+      <p class="sec-sub">Free for personal use. Optional commercial seat licenses for teams and enterprise rollouts.</p>
+      <div class="dl-grid">
+        <div class="dl-card featured" id="download-win">
+          <div class="dl-head">
+            <div class="dl-os-ico">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.5l7.5-1.1v7.2H3V5.5zm8.7-1.3L21 2.8v8.8h-9.3V4.2zM3 12.8h7.5v7.1L3 18.8v-6zm8.7 0H21v8.4l-9.3-1.3v-7.1z"/></svg>
+            </div>
+            <div><h3>Windows</h3><div class="dl-subtxt">x64 &amp; ARM64 &middot; Windows 10 / 11</div></div>
+          </div>
+          <p>Full desktop UI, Spotlight launcher, NTFS MFT engine, USN storm control, QuickLook, Service, CLI, and MCP.</p>
+          <div class="dl-btns">
+            <a class="btn btn-primary" href="https://github.com/LunarWerxs/ThatOneFile/releases/download/v0.5.0/ThatOneFile-Setup-0.5.0.exe">
+              <svg class="ico-sm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.5l7.5-1.1v7.2H3V5.5zm8.7-1.3L21 2.8v8.8h-9.3V4.2zM3 12.8h7.5v7.1L3 18.8v-6zm8.7 0H21v8.4l-9.3-1.3v-7.1z"/></svg>
+              Installer x64 (.exe)
+            </a>
+            <div class="dl-row">
+              <a class="btn btn-sm" href="https://github.com/LunarWerxs/ThatOneFile/releases/download/v0.5.0/ThatOneFile-Portable-0.5.0.zip">Portable x64</a>
+              <a class="btn btn-sm" href="https://github.com/LunarWerxs/ThatOneFile/releases/download/v0.5.0/ThatOneFile-win-arm64-0.5.0.exe">ARM64</a>
+            </div>
+          </div>
         </div>
-        <div style="display:flex;gap:10px;flex-wrap:wrap;">
-          <a class="btn btn-primary btn-lg" href="https://github.com/LunarWerxs/ThatOneFile/releases/download/v0.4.2/ThatOneFile-win-x64-0.4.2.exe">Download v0.4.2</a>
-          <a class="btn btn-lg" href="https://github.com/LunarWerxs/ThatOneFile/releases/latest" target="_blank" rel="noopener">All Release Files</a>
+        <div class="dl-card" id="download-mac">
+          <div class="dl-head">
+            <div class="dl-os-ico">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83zM15.97 6.33c.64-.78 1.08-1.86.96-2.94-.93.04-2.06.62-2.72 1.4-.59.68-1.11 1.79-.97 2.84 1.04.08 2.09-.52 2.73-1.3z"/></svg>
+            </div>
+            <div><h3>macOS</h3><div class="dl-subtxt">Apple Silicon &amp; Intel</div></div>
+          </div>
+          <p>Parallel walker, FSEvents live watcher, <code>launchd</code> service, CLI, MCP, and browser UI.</p>
+          <div class="dl-btns">
+            <a class="btn" href="https://github.com/LunarWerxs/ThatOneFile/releases/download/v0.5.0/ThatOneFile-macos-arm64-0.5.0.tar.gz">
+              <svg class="ico-sm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83zM15.97 6.33c.64-.78 1.08-1.86.96-2.94-.93.04-2.06.62-2.72 1.4-.59.68-1.11 1.79-.97 2.84 1.04.08 2.09-.52 2.73-1.3z"/></svg>
+              Apple Silicon (arm64)
+            </a>
+            <a class="btn btn-sm" href="https://github.com/LunarWerxs/ThatOneFile/releases/download/v0.5.0/ThatOneFile-macos-x64-0.5.0.tar.gz">Intel (x86_64)</a>
+          </div>
+        </div>
+        <div class="dl-card" id="download-linux">
+          <div class="dl-head">
+            <div class="dl-os-ico">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c-2.2 0-3.5 1.8-3.5 4.2 0 1.3.2 2.3-.5 3.2-.9 1.2-2.1 2.7-2.4 4.8-.2 1.5.1 2.8.8 3.6-.5.3-1.2.6-1.4 1.3-.2.7.5 1.3 1.5 1.4 1 .1 1.9-.2 2.5-.6.9.4 1.9.6 3 .6s2.1-.2 3-.6c.6.4 1.5.7 2.5.6 1-.1 1.7-.7 1.5-1.4-.2-.7-.9-1-1.4-1.3.7-.8 1-2.1.8-3.6-.3-2.1-1.5-3.6-2.4-4.8-.7-.9-.5-1.9-.5-3.2C15.5 3.8 14.2 2 12 2zm-1.4 4.2c.4 0 .7.4.7.9s-.3.9-.7.9-.7-.4-.7-.9.3-.9.7-.9zm2.8 0c.4 0 .7.4.7.9s-.3.9-.7.9-.7-.4-.7-.9.3-.9.7-.9zM12 8.7c.9 0 1.7.4 1.7.9s-.8.9-1.7.9-1.7-.4-1.7-.9.8-.9 1.7-.9zm0 3.1c1.8 0 3.2 1.8 3.2 4.1 0 1.6-.9 2.9-3.2 2.9s-3.2-1.3-3.2-2.9c0-2.3 1.4-4.1 3.2-4.1z"/></svg>
+            </div>
+            <div><h3>Linux</h3><div class="dl-subtxt">x86_64 &amp; ARM64</div></div>
+          </div>
+          <p>Parallel walker, smart <code>inotify</code> watcher, <code>systemd</code> unit, CLI, MCP, and browser UI.</p>
+          <div class="dl-btns">
+            <div class="dl-row">
+              <a class="btn btn-sm" href="https://github.com/LunarWerxs/ThatOneFile/releases/download/v0.5.0/thatonefile_0.5.0_amd64.deb">.deb x64</a>
+              <a class="btn btn-sm" href="https://github.com/LunarWerxs/ThatOneFile/releases/download/v0.5.0/thatonefile_0.5.0_arm64.deb">.deb arm64</a>
+            </div>
+            <div class="dl-row">
+              <a class="btn btn-sm" href="https://github.com/LunarWerxs/ThatOneFile/releases/download/v0.5.0/ThatOneFile-linux-x64-0.5.0.tar.gz">.tar.gz x64</a>
+              <a class="btn btn-sm" href="https://github.com/LunarWerxs/ThatOneFile/releases/download/v0.5.0/ThatOneFile-linux-arm64-0.5.0.tar.gz">.tar.gz arm64</a>
+            </div>
+          </div>
         </div>
       </div>
+    </div>
+  </section>
+
+  <section id="studio-note">
+    <div class="wrap">
+      <blockquote class="studio-note">
+        <p>ThatOneFile is built by LunarWerx Studios in Rust across Windows NTFS MFT, macOS FSEvents, and Linux inotify, with benchmark timings recorded directly on our workstation.</p>
+        <cite>LunarWerx Studios, <time datetime="2026-12-19">2026-12-19</time></cite>
+      </blockquote>
     </div>
   </section>
 </main>
 
 <footer>
   <div class="wrap foot">
-    <div>&copy; 2026 LunarWerx &middot; ThatOneFile</div>
+    <div>&copy; 2026 LunarWerx LLC &middot; ThatOneFile &middot; Updated <time datetime="2026-12-19">2026-12-19</time></div>
     <div class="foot-links">
-      <a href="search/">Browser Search</a>
+      <a href="https://lunarwerx.com/" target="_blank" rel="noopener">LunarWerx</a>
+      <a href="https://lunarwerx.com/#contact" target="_blank" rel="noopener">Contact</a>
       <a href="https://github.com/LunarWerxs/ThatOneFile/releases" target="_blank" rel="noopener">Releases</a>
       <a href="https://github.com/LunarWerxs/ThatOneFile/issues" target="_blank" rel="noopener">Issues</a>
+      <a href="https://github.com/LunarWerxs/ThatOneFile" target="_blank" rel="noopener">GitHub</a>
     </div>
   </div>
 </footer>
 
 <script>
 (function () {
-  var btn = document.getElementById('themeBtn');
-  function applyTheme(t) {
+  var sun = '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>';
+  var moon = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
+  var themeBtn = document.getElementById('themeBtn');
+  var themeIco = document.getElementById('themeIco');
+  var iframe = document.getElementById('liveApp');
+  var frame = document.getElementById('appFrame');
+  var btnFrameFull = document.getElementById('btnFrameFull');
+  var btnPickFolder = document.getElementById('btnPickFolder');
+  var liveStatusPill = document.getElementById('liveStatusPill');
+  var frameHint = document.getElementById('frameHint');
+
+  function sendApp(msg) {
+    try { if (iframe && iframe.contentWindow) iframe.contentWindow.postMessage(msg, '*'); } catch (e) {}
+  }
+  function getTheme() {
+    return document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+  }
+  function applyTheme(t, syncApp) {
     document.documentElement.setAttribute('data-theme', t);
     try { localStorage.setItem('t1f-theme', t); } catch (e) {}
-    btn.innerHTML = t === 'light' ? '&#9790;' : '&#9728;';
+    themeIco.innerHTML = t === 'light' ? moon : sun;
+    if (syncApp) sendApp({ type: 't1f:theme', theme: t });
   }
-  btn.addEventListener('click', function () {
-    var cur = document.documentElement.getAttribute('data-theme');
-    if (!cur) cur = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
-    applyTheme(cur === 'light' ? 'dark' : 'light');
+  themeIco.innerHTML = getTheme() === 'light' ? moon : sun;
+  themeBtn.addEventListener('click', function () { applyTheme(getTheme() === 'light' ? 'dark' : 'light', true); });
+
+  // Highlight detected OS pill
+  var ua = (navigator.userAgent || '').toLowerCase();
+  var os = ua.indexOf('mac') >= 0 ? 'mac' : (ua.indexOf('linux') >= 0 && ua.indexOf('android') < 0 ? 'linux' : 'win');
+  var pill = document.querySelector('.os-pill[data-os="' + os + '"]');
+  if (pill) pill.classList.add('on');
+
+  // Interactive showcase tabs drive the live embedded browser search directly
+  var tabs = document.querySelectorAll('.tab');
+  tabs.forEach(function (tab) {
+    tab.addEventListener('click', function () {
+      tabs.forEach(function (x) { x.classList.toggle('active', x === tab); });
+      var m = tab.getAttribute('data-mode');
+      if (m === 'dark' || m === 'light' || m === 'oled') {
+        sendApp({ type: 't1f:theme', theme: m });
+        sendApp({ type: 't1f:view', view: 'list' });
+      } else {
+        sendApp({ type: 't1f:view', view: m });
+      }
+    });
   });
 
-  var caps = {
-    dark: 'Native Win32 Dark Mode searching 18.4 million files in under 10 ms with live scan progress bar.',
-    light: 'Crisp Light Mode with matching theme support across menus, columns, and dialogs.',
-    ql: 'Instant Spacebar QuickLook preview for source code, text, images, and metadata.',
-    simple: 'Clean Simple Settings with grouped cards and high-contrast pill toggle switches.',
-    adv: 'Flip Advanced to unlock regex rules, Hide Clutter patterns, storm throttling, and API/MCP settings.'
-  };
-  var tabs = document.querySelectorAll('.tab');
-  var imgs = document.querySelectorAll('.frame img');
-  var cap = document.getElementById('shotCap');
-  tabs.forEach(function (t) {
-    t.addEventListener('click', function () {
-      var id = t.getAttribute('data-shot');
-      tabs.forEach(function (x) { x.classList.toggle('active', x === t); });
-      imgs.forEach(function (im) { im.classList.toggle('active', im.getAttribute('data-shot') === id); });
-      cap.textContent = caps[id] || '';
+  // Fullscreen expand / minimize toggle (single button inside frame bar)
+  var isFull = false;
+  function setFull(next) {
+    isFull = next;
+    frame.classList.toggle('fullscreen', isFull);
+    document.body.style.overflow = isFull ? 'hidden' : '';
+    btnFrameFull.textContent = isFull ? '⤡ Minimize' : '⤢ Fullscreen';
+    if (isFull) sendApp({ type: 't1f:focus' });
+  }
+  btnFrameFull.addEventListener('click', function () { setFull(!isFull); });
+  if (btnPickFolder) {
+    btnPickFolder.addEventListener('click', function () {
+      sendApp({ type: 't1f:pick' });
+    });
+  }
+  window.addEventListener('message', function (ev) {
+    var d = ev.data;
+    if (!d || typeof d !== 'object') return;
+    if (d.type === 't1f:agent' && d.connected) {
+      if (liveStatusPill) {
+        var n = d.total_files ? Number(d.total_files).toLocaleString() : 'live';
+        liveStatusPill.textContent = '● Live PC Connected (' + n + ' files)';
+        liveStatusPill.classList.add('on');
+      }
+      if (frameHint) frameHint.textContent = '- connected to your local ThatOneFile service';
+    }
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && isFull) setFull(false);
+  });
+
+  // Click-to-copy syntax chips
+  document.querySelectorAll('.qrow').forEach(function (row) {
+    var span = row.querySelector('span');
+    var orig = span.textContent;
+    row.addEventListener('click', function () {
+      var val = row.getAttribute('data-copy');
+      if (navigator.clipboard) navigator.clipboard.writeText(val).catch(function () {});
+      row.classList.add('copied'); span.textContent = 'Copied!';
+      setTimeout(function () { row.classList.remove('copied'); span.textContent = orig; }, 1100);
     });
   });
 })();
