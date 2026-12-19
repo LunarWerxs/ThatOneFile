@@ -112,6 +112,31 @@ path:projects\              Match full path
 regex:^log_\d+\.txt$        Regex match
 ```
 
+## AI, MCP Server &amp; Local HTTP API
+
+ThatOneFile includes a built-in **29-tool MCP server** (stdio &amp; Streamable HTTP) and an **OpenAPI 3.1** local REST API at `http://127.0.0.1:17420` so AI agents and scripts can search files, audit disk bloat, compare duplicate folders, and check S.M.A.R.T. drive health directly from the live index.
+
+```powershell
+# Wire ThatOneFile straight into your AI client
+ThatOneFile.exe --install-mcp antigravity   # or: claude | cursor | print
+
+# Or run stdio MCP manually
+ThatOneFile.exe --mcp
+```
+
+| Endpoint / Tool | What it does |
+| --- | --- |
+| `GET /search` (`t1f_search`) | Instant query across every indexed drive |
+| `GET /disk/anomalies` (`t1f_find_anomalies`) | File explosions, deep paths, empty graveyards, stale/bloated folders |
+| `GET /disk/duplicates` (`t1f_find_duplicates`) | Content-hash verified dupes, Reference&rarr;Target &amp; multi-folder compare (`$RECYCLE.BIN` excluded by default) |
+| `GET /disk/duplicate-dirs` (`t1f_find_duplicate_dirs`) | Duplicate directory trees straight from RAM |
+| `GET /cleanup/candidates` (`t1f_cleanup_candidates`) | 23+ ecosystem build artifacts &amp; app/temp caches (`SAFE` / `REVIEW`) |
+| `GET /disk/junk-files` (`t1f_find_junk_files`) | Temp, crash dump, partial download, backup &amp; OS metadata junk |
+| `POST /disk/verify-files` (`t1f_verify_files`) | Magic-byte header vs extension check |
+| `GET /disk/drive-health` (`t1f_drive_health`) | S.M.A.R.T. status, temperature, wear %, power-on hours &amp; errors |
+| `GET /disk/recycle-bin` (`t1f_recycle_bin_status`) | Live Recycle Bin item count &amp; size across drives |
+| `GET /openapi.json` | Full OpenAPI 3.1 spec (HTTP MCP at `/mcp`) |
+
 ## Keyboard Shortcuts
 
 | Shortcut | Action |
