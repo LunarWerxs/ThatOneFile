@@ -4,12 +4,12 @@
 
 **Blazing-fast, bloat-free instant file search for Windows, macOS, and Linux.**
 
-[![Version](https://img.shields.io/badge/version-0.4.0-2ea44f?style=flat-square)](https://github.com/LunarWerxs/ThatOneFile/releases/latest)
+[![Version](https://img.shields.io/badge/version-0.4.1-2ea44f?style=flat-square)](https://github.com/LunarWerxs/ThatOneFile/releases/latest)
 [![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-0078d4?style=flat-square)](#download)
 [![Built in Rust](https://img.shields.io/badge/built%20in-Rust-dea584?style=flat-square)](#highlights)
 [![Signed Updates](https://img.shields.io/badge/updates-Ed25519%20signed-6f42c1?style=flat-square)](#verified-updates)
 
-**[Download Latest Release (v0.4.0)](https://github.com/LunarWerxs/ThatOneFile/releases/latest)**
+**[Download Latest Release (v0.4.1)](https://github.com/LunarWerxs/ThatOneFile/releases/latest)**
 
 </div>
 
@@ -44,15 +44,16 @@ ThatOneFile (`T1F`) indexes millions of files straight from the NTFS MFT (Window
 | **Browser Search App** | Zero-install web mode served from `http://127.0.0.1:17420/` (and usable standalone with IndexedDB persistence). |
 | **Tiny CLI (`t1f.exe`)** | ~250 KB zero-dependency command-line bridge for scripting and quick terminal searches. |
 | **HTTP API & MCP Server** | Local JSON API (`127.0.0.1:17420`) and stdio MCP server (`ThatOneFile.exe --mcp`) for automation and AI agents. |
+| **Windows Service + Zero Tray** | Optional `ThatOneFileService` (`--install-service` or **Options → General**) runs at boot with no notification-area icon and hands off RAM/port cleanly when you open the app. |
 | **Hardened Auto-Updater** | Ed25519 signature ring + mandatory SHA-256 + Windows PE version binding + strict HTTPS origin lock. |
 
 ## Download
 
 Grab the latest Windows binaries from the **[Releases page](https://github.com/LunarWerxs/ThatOneFile/releases/latest)**:
 
-- **`ThatOneFile-win-x64-0.4.0.exe`** — Portable Windows desktop app (includes GUI, tray, headless API, MCP server, and embedded browser UI)
-- **`ThatOneFile-win-x64-0.4.0.exe.sig`** — Detached Ed25519 signature verified by the built-in auto-updater
-- **`t1f-win-x64-0.4.0.exe`** — Tiny standalone CLI helper
+- **`ThatOneFile-win-x64-0.4.1.exe`** — Portable Windows desktop app (includes GUI, optional Windows Service, headless API, MCP server, and embedded browser UI)
+- **`ThatOneFile-win-x64-0.4.1.exe.sig`** — Detached Ed25519 signature verified by the built-in auto-updater
+- **`t1f-win-x64-0.4.1.exe`** — Tiny standalone CLI helper
 
 All settings, exclusions, bookmarks, filters, history, and update state live in a single SQLite database (`data/t1f.db`) next to the executable.
 
