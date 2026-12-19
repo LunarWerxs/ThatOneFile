@@ -4,12 +4,12 @@
 
 **Blazing-fast, bloat-free instant file search for Windows, macOS, and Linux.**
 
-[![Version](https://img.shields.io/badge/version-0.4.1-2ea44f?style=flat-square)](https://github.com/LunarWerxs/ThatOneFile/releases/latest)
+[![Version](https://img.shields.io/badge/version-0.4.2-2ea44f?style=flat-square)](https://github.com/LunarWerxs/ThatOneFile/releases/latest)
+[![Website](https://img.shields.io/badge/website-thatonefile.com-3b82f6?style=flat-square)](https://thatonefile.com/)
 [![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-0078d4?style=flat-square)](#download)
-[![Built in Rust](https://img.shields.io/badge/built%20in-Rust-dea584?style=flat-square)](#highlights)
 [![Signed Updates](https://img.shields.io/badge/updates-Ed25519%20signed-6f42c1?style=flat-square)](#verified-updates)
 
-**[Download Latest Release (v0.4.1)](https://github.com/LunarWerxs/ThatOneFile/releases/latest)**
+**[Visit thatonefile.com](https://thatonefile.com/)** &middot; **[Download Latest Release (v0.4.2)](https://github.com/LunarWerxs/ThatOneFile/releases/latest)** &middot; **[Browser Search](https://thatonefile.com/search/)**
 
 </div>
 
@@ -23,13 +23,9 @@ ThatOneFile (`T1F`) indexes millions of files straight from the NTFS MFT (Window
 | :---: | :---: |
 | ![Dark Mode](assets/screenshots/dark-mode.png) | ![Light Mode](assets/screenshots/light-mode.png) |
 
-<div align="center">
-
-![Spacebar QuickLook](assets/screenshots/quicklook.png)
-
-*Instant Spacebar QuickLook preview (images, code, text, and metadata).*
-
-</div>
+| Spacebar QuickLook | Settings (Simple & Advanced) |
+| :---: | :---: |
+| ![Spacebar QuickLook](assets/screenshots/quicklook.png) | ![Simple Settings](assets/screenshots/settings-simple.png) |
 
 ---
 
@@ -51,9 +47,9 @@ ThatOneFile (`T1F`) indexes millions of files straight from the NTFS MFT (Window
 
 Grab the latest Windows binaries from the **[Releases page](https://github.com/LunarWerxs/ThatOneFile/releases/latest)**:
 
-- **`ThatOneFile-win-x64-0.4.1.exe`** — Portable Windows desktop app (includes GUI, optional Windows Service, headless API, MCP server, and embedded browser UI)
-- **`ThatOneFile-win-x64-0.4.1.exe.sig`** — Detached Ed25519 signature verified by the built-in auto-updater
-- **`t1f-win-x64-0.4.1.exe`** — Tiny standalone CLI helper
+- **`ThatOneFile-win-x64-0.4.2.exe`** — Portable Windows desktop app (includes GUI, optional Windows Service, headless API, MCP server, and embedded browser UI)
+- **`ThatOneFile-win-x64-0.4.2.exe.sig`** — Detached Ed25519 signature verified by the built-in auto-updater
+- **`t1f-win-x64-0.4.2.exe`** — Tiny standalone CLI helper
 
 All settings, exclusions, bookmarks, filters, history, and update state live in a single SQLite database (`data/t1f.db`) next to the executable.
 
