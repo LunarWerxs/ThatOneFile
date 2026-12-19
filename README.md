@@ -6,16 +6,16 @@
 
 ### Find any file in milliseconds. Quiet during heavy writes.
 
-Instant, bloat-free file search written in pure Rust. Reads the NTFS MFT directly on Windows (and native FSEvents/inotify on macOS &amp; Linux), stays out of your way during massive file writes, and includes Spacebar QuickLook, a headless Windows Service, CLI, MCP server, and zero-install browser search.
+Instant, bloat-free file search written in pure Rust. Direct **NTFS MFT** on Windows, parallel **`getattrlistbulk(2)` + FSEvents** on macOS, **`fstatat` + smart `inotify`** on Linux, and **O(1) incremental live updates** across **x64 &amp; ARM64**.
 
-[![Windows 10/11](https://img.shields.io/badge/Windows%2010%2F11-x64-f97316?style=flat-square&logo=windows11&logoColor=white)](#windows)
+[![Windows 10/11](https://img.shields.io/badge/Windows%2010%2F11-x64%20%7C%20ARM64-f97316?style=flat-square&logo=windows11&logoColor=white)](#windows)
 [![macOS](https://img.shields.io/badge/macOS-arm64%20%7C%20x64-18181b?style=flat-square&logo=apple&logoColor=white)](#macos)
-[![Linux](https://img.shields.io/badge/Linux-x64%20%7C%20arm64-18181b?style=flat-square&logo=linux&logoColor=white)](#linux)
+[![Linux](https://img.shields.io/badge/Linux-.deb%20%7C%20.tar.gz-18181b?style=flat-square&logo=linux&logoColor=white)](#linux)
 [![Built with Rust](https://img.shields.io/badge/Rust-DEA584?style=flat-square&logo=rust&logoColor=222)](https://thatonefile.com/)
 [![Latest release](https://img.shields.io/github/v/release/LunarWerxs/ThatOneFile?style=flat-square&color=f97316)](https://github.com/LunarWerxs/ThatOneFile/releases/latest)
 [![Ed25519 Signed](https://img.shields.io/badge/updates-Ed25519%20signed-10b981?style=flat-square)](#verified-updates)
 
-**[Download v0.4.4](https://github.com/LunarWerxs/ThatOneFile/releases/latest)** &middot; [Website](https://thatonefile.com/) &middot; [Browser Search](https://thatonefile.com/search/) &middot; [Screenshots](#screenshots) &middot; [Query Syntax](#query-syntax) &middot; [FAQ](#faq)
+**[Download v0.5.0](https://github.com/LunarWerxs/ThatOneFile/releases/latest)** &middot; [Website](https://thatonefile.com/) &middot; [Browser Search](https://thatonefile.com/search/) &middot; [Benchmarks](#benchmarks) &middot; [Screenshots](#screenshots) &middot; [FAQ](#faq)
 
 <br />
 
@@ -23,43 +23,58 @@ Instant, bloat-free file search written in pure Rust. Reads the NTFS MFT directl
 
 </div>
 
-## What's new in 0.4.4
+## What's new in 0.5.0
 
-- **Auto (All Drives) Browser Search.** [thatonefile.com/search](https://thatonefile.com/search/) now auto-connects to your local `ThatOneFile` service to search every drive instantly, with guided quick-scan presets when running standalone.
-- **Smart Top Picks.** Optional heuristic ranking toggle promotes your most likely files and project folders to the top of results and learns from your picks locally.
-- **Refined neutral-charcoal Settings UI.** Zero blue tint, crisp pill toggles, **Ctrl+F** settings search, and full JSON settings export/import.
-- **Cross-platform builds + Windows Installer.** Dedicated Windows Setup `.exe`, Portable `.zip`, standalone `.exe`, plus macOS (`arm64` / `x64`) and Linux (`x64` / `arm64`) bundles.
+- **Parallel OS-native fast scanning.** `getattrlistbulk(2)` bulk reads on macOS (eliminating ~99% of `lstat` calls on APFS), `opendir` + `fstatfs` pseudo-FS filtering + `fstatat(dir_fd)` on Linux, and multi-threaded 3-tier work stealing across all CPU cores.
+- **O(1) incremental live updates on macOS &amp; Linux.** No more full-drive rescans on file edits or deletes — creates, modifies, nested subdirs, and deletions update the index and folder sizes in place with burst storm protection.
+- **Smart Linux `inotify` watching.** Skips massive build/cache trees (`node_modules`, `.git`, `target`, `.cache`) and handles `ENOSPC` gracefully.
+- **Native OS background services.** `--install-service` now installs `ThatOneFileService` on Windows, a `launchd` LaunchAgent on macOS, or a `systemd --user` unit (`Nice=10`, `IOSchedulingClass=idle`) on Linux.
+- **Native `.deb` packages &amp; Windows ARM64.** Added `thatonefile_0.5.0_amd64.deb`, `thatonefile_0.5.0_arm64.deb`, and native `ThatOneFile-win-arm64-0.5.0.exe` (Ed25519 signed).
+
+## Benchmarks
+
+Real measured numbers from `ThatOneFile --bench` on release builds:
+
+| Platform | Indexed Files | Index RAM | `cargo.toml` Search | `ext:rs;toml` | Mid-Storm Query |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| **Windows x64** (`MPC-HELL`, NTFS MFT) | 18,447,488 | ~1.8 GB | 11.9 ms | &lt;15 ms | &lt;15 ms |
+| **macOS ARM64** (Apple Silicon, `getattrlistbulk`) | 1,834,029 | 87.9 MB | 7.92 ms | 5.08 ms | 4.73 ms |
+| **macOS x64** (Intel, `getattrlistbulk`) | 1,832,760 | 87.8 MB | 9.21 ms | 5.81 ms | 2.32 ms |
+| **Linux ARM64** (`fstatat` + `inotify`) | 20,727 | 1.3 MB | 0.48 ms | 0.52 ms | 0.14 ms |
+| **Linux x64** (`fstatat` + `inotify`) | 9,733 | 0.8 MB | 0.60 ms | 0.63 ms | 0.16 ms |
 
 ## Install
 
 <a id="windows"></a>
-### Windows 10 &amp; 11 (x64)
+### Windows 10 &amp; 11 (x64 &amp; ARM64)
 
 | Package | Best for |
 | --- | --- |
-| **[`ThatOneFile-Setup-0.4.4.exe`](https://github.com/LunarWerxs/ThatOneFile/releases/download/v0.4.4/ThatOneFile-Setup-0.4.4.exe)** | Recommended installer with Start Menu shortcut &amp; optional Windows Service |
-| **[`ThatOneFile-Portable-0.4.4.zip`](https://github.com/LunarWerxs/ThatOneFile/releases/download/v0.4.4/ThatOneFile-Portable-0.4.4.zip)** | Zero-install portable bundle (`ThatOneFile.exe` + `t1f.exe`) |
-| **[`ThatOneFile-win-x64-0.4.4.exe`](https://github.com/LunarWerxs/ThatOneFile/releases/download/v0.4.4/ThatOneFile-win-x64-0.4.4.exe)** | Single standalone executable (verified by `.sig` auto-updater) |
-
-All settings, exclusions, bookmarks, filters, history, and analytics stay locally in `data/t1f.db` next to the executable.
+| **[`ThatOneFile-Setup-0.5.0.exe`](https://github.com/LunarWerxs/ThatOneFile/releases/download/v0.5.0/ThatOneFile-Setup-0.5.0.exe)** | Recommended x64 installer with Start Menu &amp; optional Windows Service |
+| **[`ThatOneFile-Portable-0.5.0.zip`](https://github.com/LunarWerxs/ThatOneFile/releases/download/v0.5.0/ThatOneFile-Portable-0.5.0.zip)** | Zero-install portable x64 bundle (`ThatOneFile.exe` + `t1f.exe`) |
+| **[`ThatOneFile-win-x64-0.5.0.exe`](https://github.com/LunarWerxs/ThatOneFile/releases/download/v0.5.0/ThatOneFile-win-x64-0.5.0.exe)** | Single x64 EXE (verified by `.sig` auto-updater) |
+| **[`ThatOneFile-win-arm64-0.5.0.exe`](https://github.com/LunarWerxs/ThatOneFile/releases/download/v0.5.0/ThatOneFile-win-arm64-0.5.0.exe)** | Native Windows on ARM64 binary (verified by `.sig` auto-updater) |
+| **[`ThatOneFile-Portable-arm64-0.5.0.zip`](https://github.com/LunarWerxs/ThatOneFile/releases/download/v0.5.0/ThatOneFile-Portable-arm64-0.5.0.zip)** | Portable ARM64 bundle (`ThatOneFile.exe` + `t1f.exe`) |
 
 <a id="macos"></a>
 ### macOS (Apple Silicon &amp; Intel)
 
 | Package | Architecture |
 | --- | --- |
-| **[`ThatOneFile-macos-arm64-0.4.4.tar.gz`](https://github.com/LunarWerxs/ThatOneFile/releases/download/v0.4.4/ThatOneFile-macos-arm64-0.4.4.tar.gz)** | Apple Silicon (M1 / M2 / M3 / M4) |
-| **[`ThatOneFile-macos-x64-0.4.4.tar.gz`](https://github.com/LunarWerxs/ThatOneFile/releases/download/v0.4.4/ThatOneFile-macos-x64-0.4.4.tar.gz)** | Intel Macs |
+| **[`ThatOneFile-macos-arm64-0.5.0.tar.gz`](https://github.com/LunarWerxs/ThatOneFile/releases/download/v0.5.0/ThatOneFile-macos-arm64-0.5.0.tar.gz)** | Apple Silicon (M1 / M2 / M3 / M4) |
+| **[`ThatOneFile-macos-x64-0.5.0.tar.gz`](https://github.com/LunarWerxs/ThatOneFile/releases/download/v0.5.0/ThatOneFile-macos-x64-0.5.0.tar.gz)** | Intel Macs |
 
 <a id="linux"></a>
 ### Linux (x86_64 &amp; ARM64)
 
-| Package | Architecture |
+| Package | Format |
 | --- | --- |
-| **[`ThatOneFile-linux-x64-0.4.4.tar.gz`](https://github.com/LunarWerxs/ThatOneFile/releases/download/v0.4.4/ThatOneFile-linux-x64-0.4.4.tar.gz)** | x86_64 |
-| **[`ThatOneFile-linux-arm64-0.4.4.tar.gz`](https://github.com/LunarWerxs/ThatOneFile/releases/download/v0.4.4/ThatOneFile-linux-arm64-0.4.4.tar.gz)** | ARM64 |
+| **[`thatonefile_0.5.0_amd64.deb`](https://github.com/LunarWerxs/ThatOneFile/releases/download/v0.5.0/thatonefile_0.5.0_amd64.deb)** | Native Debian/Ubuntu x64 package (includes `systemd` user unit) |
+| **[`thatonefile_0.5.0_arm64.deb`](https://github.com/LunarWerxs/ThatOneFile/releases/download/v0.5.0/thatonefile_0.5.0_arm64.deb)** | Native Debian/Ubuntu ARM64 package (includes `systemd` user unit) |
+| **[`ThatOneFile-linux-x64-0.5.0.tar.gz`](https://github.com/LunarWerxs/ThatOneFile/releases/download/v0.5.0/ThatOneFile-linux-x64-0.5.0.tar.gz)** | Portable Linux x86_64 tarball |
+| **[`ThatOneFile-linux-arm64-0.5.0.tar.gz`](https://github.com/LunarWerxs/ThatOneFile/releases/download/v0.5.0/ThatOneFile-linux-arm64-0.5.0.tar.gz)** | Portable Linux ARM64 tarball |
 
-On macOS and Linux, extract the archive and run `./ThatOneFile --headless --port 17420`, then open `http://127.0.0.1:17420/` (or [thatonefile.com/search](https://thatonefile.com/search/)) in your browser. Use `./t1f <query>` for instant CLI search or `./ThatOneFile --mcp` for MCP agents.
+On macOS and Linux, run `./ThatOneFile --install-service` to start automatically at login, or run `./ThatOneFile --headless --port 17420` and open `http://127.0.0.1:17420/` (or [thatonefile.com/search](https://thatonefile.com/search/)). Use `./t1f <query>` for instant CLI search or `./ThatOneFile --mcp` for MCP agents.
 
 ## Screenshots
 
@@ -75,13 +90,13 @@ On macOS and Linux, extract the archive and run `./ThatOneFile --headless --port
 
 | Feature | What it does |
 | --- | --- |
-| **Instant NTFS MFT + Storm-Proof USN** | Reads NTFS MFT records directly and batches USN journal bursts so builds, extracts, and downloads never thrash your CPU. |
-| **3-Tier Smart Scanning** | Indexes normal user folders first, defers system folders, and scans massive folders (>2,000 items) last while serving your previous index instantly. |
-| **Smart Top Picks + Hide Clutter** | Heuristic + fuzzy ranking highlights likely hits at the top; one-click clutter icon hides build junk and temp folders without deleting them from the index. |
-| **Native Dark &amp; Light Win32 UI** | Zero Electron, zero WebView2. Folder-first sorting, tabs, pinning (`Ctrl+Shift+P`), live scan progress bar, and smooth column sorting. |
+| **OS-Native Fast Scanning** | NTFS MFT on Windows, parallel `getattrlistbulk(2)` on macOS, parallel `fstatat` + `fstatfs` on Linux. |
+| **O(1) Live Incremental Updates** | Coalesced USN journal (Windows), FSEvents (macOS), and smart `inotify` (Linux) with storm protection. |
+| **Smart Top Picks + Hide Clutter** | Heuristic + fuzzy ranking highlights likely hits at the top; one-click clutter icon hides build junk and temp folders. |
+| **Native Dark &amp; Light UI** | Zero Electron, zero WebView2. Folder-first sorting, tabs, pinning (`Ctrl+Shift+P`), live scan progress bar. |
 | **Spacebar QuickLook** | Instant preview for code, text, images, and metadata. Automatically hooks SageThumbs 2K if installed. |
-| **Windows Service + Zero Tray** | Optional `ThatOneFileService` runs at boot with zero notification-area icon and hands off RAM/port cleanly when you launch the GUI. |
-| **Browser Search, CLI &amp; MCP** | Auto All-Drives web UI on `127.0.0.1:17420`, tiny `t1f` CLI bridge, and stdio MCP server (`--mcp`) for AI tools. |
+| **Native Background Services** | `ThatOneFileService` (Windows), `launchd` LaunchAgent (macOS), `systemd --user` unit (Linux). |
+| **Browser Search, CLI &amp; MCP** | Auto All-Drives web UI on `127.0.0.1:17420`, tiny `t1f` CLI bridge, and stdio MCP server (`--mcp`). |
 | **Ed25519 Signed Updates** | Two-key Ed25519 ring + mandatory SHA-256 + strict HTTPS origin + Windows PE version verification. |
 
 ## Query Syntax
@@ -115,41 +130,32 @@ regex:^log_\d+\.txt$        Regex match
 <details>
 <summary><b>How does Auto (All Drives) work in the browser?</b></summary>
 
-Open [thatonefile.com/search](https://thatonefile.com/search/) and click **Auto (All Drives)**. If `ThatOneFile` or `ThatOneFileService` is running locally on `127.0.0.1:17420`, it connects and searches every drive immediately. Without the desktop app installed, browsers block websites from silently reading `C:\`, so Auto offers one-click folder presets saved locally in IndexedDB.
+Open [thatonefile.com/search](https://thatonefile.com/search/) and click **Auto (All Drives)**. If `ThatOneFile` is running locally on `127.0.0.1:17420`, it connects and searches every drive immediately. Without the desktop app installed, browsers block websites from silently reading `C:\`, so Auto offers one-click folder presets saved locally in IndexedDB.
 
 </details>
 
 <details>
-<summary><b>Can it run as a background service without a tray icon?</b></summary>
+<summary><b>How do background services work on Windows, macOS, and Linux?</b></summary>
 
-Yes. Enable **Install as Windows Service** in **Settings &rarr; General** (or run `ThatOneFile.exe --install-service`). Disable the tray icon if you want zero taskbar clutter; opening the shortcut hands off the index cleanly with zero double RAM.
-
-</details>
-
-<details>
-<summary><b>Installer or Portable ZIP?</b></summary>
-
-Use **`ThatOneFile-Setup-0.4.4.exe`** for Start Menu integration and easy service setup. Use **`ThatOneFile-Portable-0.4.4.zip`** if you prefer extracting to a folder with zero installer changes.
+Run `ThatOneFile --install-service` on any OS: installs `ThatOneFileService` on Windows, a `launchd` LaunchAgent on macOS, or a low-priority `systemd --user` unit on Linux (`Nice=10`, `IOSchedulingClass=idle`).
 
 </details>
 
 <details>
 <summary><b>Does ThatOneFile phone home or collect personal data?</b></summary>
 
-No. File names, paths, queries, and click-learning stay 100% local in `data/t1f.db`. Optional anonymous usage counters are local-only, strictly validated, and can be turned off or wiped anytime in **Settings &rarr; Data &amp; Backup**.
+No. File names, paths, queries, and click-learning stay 100% local in `data/t1f.db`. Optional anonymous usage counters are local-only and can be disabled or wiped anytime in **Settings &rarr; Data &amp; Backup**.
 
 </details>
 
 ## Verified Updates
 
-Every Windows release binary is signed offline with Ed25519. Before installing an update, `ThatOneFile.exe` verifies:
+Every Windows release binary (x64 &amp; ARM64) is signed offline with Ed25519. Before installing an update, `ThatOneFile.exe` verifies:
 
 1. Exact HTTPS origin (`https://github.com/LunarWerxs/ThatOneFile/releases/download/`).
 2. Exact byte size and `sha256:` digest from GitHub release metadata.
 3. Valid detached `.sig` signature against the compiled-in Ed25519 public key ring (primary + offline backup key).
 4. Windows `VS_VERSIONINFO` version stamp strictly matches the offered release tag and is newer than the running version.
-
-Checks run silently every 24 hours (toggleable in **Settings &rarr; General**) or manually via **Help &rarr; Check for Updates...**.
 
 <div align="center">
 
