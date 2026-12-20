@@ -312,9 +312,32 @@
     .metric:nth-child(1), .metric:nth-child(2) { border-bottom: 1px solid var(--border); }
   }
   @media (max-width: 720px) {
+    .wrap { padding: 0 14px; }
+    .nav { height: 50px; gap: 10px; }
+    .brand { font-size: 14.5px; }
+    .brand svg { width: 22px; height: 22px; }
     .nav-links, .frame-hint { display: none; }
+    .hero { padding: 26px 0 18px; }
+    .kicker { font-size: 11px; padding: 3px 9px; margin-bottom: 12px; }
+    h1 { font-size: clamp(28px, 8vw, 38px); margin-bottom: 8px; }
+    .sub { font-size: 14px; margin-bottom: 16px; }
+    .cta-row { flex-direction: column; gap: 8px; margin-bottom: 12px; }
+    .cta-row .btn-lg { width: 100%; height: 40px; font-size: 13.5px; }
+    .os-row { gap: 6px; margin-bottom: 16px; }
+    .os-pill { padding: 3px 10px; font-size: 11px; }
+    .metric { padding: 10px 8px; }
+    .metric strong { font-size: 16px; }
+    .metric span { font-size: 11px; }
+    .showcase { padding: 12px 0 36px; }
+    .sc-toolbar { margin-bottom: 8px; gap: 6px; }
+    .tabs { flex-wrap: nowrap; overflow-x: auto; max-width: 100%; scrollbar-width: none; padding: 3px; }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab { height: 27px; padding: 0 10px; font-size: 11.5px; white-space: nowrap; flex-shrink: 0; }
+    .frame-bar { height: 32px; padding: 0 8px; }
     .code-grid { grid-template-columns: 1fr; }
-    .app-frame { height: 500px; }
+    .app-frame { height: 460px; }
+    section { padding: 38px 0; }
+    .bench-card, .card, .dl-card { padding: 14px; }
   }
 </style>
 </head>
@@ -343,7 +366,7 @@
       <button class="icon-btn" id="themeBtn" title="Toggle Dark/Light" aria-label="Toggle theme">
         <svg class="ico" id="themeIco" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
       </button>
-      <a class="btn btn-primary btn-sm" href="#download">Download</a>
+      <a class="btn btn-primary btn-sm" id="navCta" href="#download">Download</a>
     </div>
   </div>
 </header>
@@ -351,7 +374,7 @@
 <main>
   <section class="hero" style="border-top:0">
     <div class="wrap">
-      <div class="kicker"><span class="kicker-dot"></span>v1.1.0 &middot; Windows, macOS, Linux &amp; ARM64 &middot; Free for personal use</div>
+      <div class="kicker"><span class="kicker-dot"></span>v1.1.0 &middot; Windows, macOS, Linux &amp; Mobile &middot; Free</div>
       <h1>Find any file. Instantly.</h1>
       <p class="sub">Native Rust file search, built-in Spotlight launcher, disk analyzer, and Spacebar QuickLook in 2.91 MB. Fast to index, quiet during heavy builds.</p>
       <div class="cta-row">
@@ -359,6 +382,7 @@
           <svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.5l7.5-1.1v7.2H3V5.5zm8.7-1.3L21 2.8v8.8h-9.3V4.2zM3 12.8h7.5v7.1L3 18.8v-6zm8.7 0H21v8.4l-9.3-1.3v-7.1z"/></svg>
           Download for Windows (v1.1.0)
         </a>
+        <a class="btn btn-lg" id="heroPhone" href="/search/">Try Live in Browser</a>
       </div>
       <div class="os-row">
         <a class="os-pill" data-os="win" href="#download-win">
@@ -402,10 +426,10 @@
         <div class="frame-title">
           <svg width="15" height="15" viewBox="0 0 64 64" fill="none"><rect x="2" y="2" width="60" height="60" rx="14" fill="#141417" stroke="#2e2e36" stroke-width="3"/><circle cx="28" cy="27" r="13.5" stroke="#4a90f5" stroke-width="5.5"/><path d="M38.2 37.8L49.5 49.1" stroke="#4a90f5" stroke-width="5.5" stroke-linecap="round"/></svg>
           <span>ThatOneFile</span>
-          <span class="frame-hint" id="frameHint">- live demo (auto-connects if desktop app is running, or click Scan My Folder)</span>
+          <span class="frame-hint" id="frameHint">- live demo (auto-connects locally, or scan files in browser)</span>
         </div>
         <div style="display:flex;align-items:center;gap:6px">
-          <button class="frame-btn" id="btnPickFolder" type="button" title="Browse and index a real folder on your PC directly in the browser">Scan My Folder</button>
+          <button class="frame-btn" id="btnPickFolder" type="button" title="Scan files directly in your browser">Scan Files</button>
           <button class="frame-btn" id="btnFrameFull" type="button">⤢ Fullscreen</button>
         </div>
       </div>
@@ -660,6 +684,6 @@
   </div>
 </footer>
 
-<script>(()=>{var n=(l)=>document.getElementById(l);function h(l){let c=document.getElementById(l);if(!c)throw Error(`Missing required element #${l}`);return c}(()=>{let E=n("themeBtn"),s=n("themeIco"),M=h("liveApp"),v=n("appFrame"),a=n("btnFrameFull"),L=n("btnPickFolder"),d=n("liveStatusPill"),m=n("frameHint");function i(e){try{M?.contentWindow?.postMessage(e,"*")}catch{}}function f(){return document.documentElement.getAttribute("data-theme")==="light"?"light":"dark"}function T(e,t){document.documentElement.setAttribute("data-theme",e);try{localStorage.setItem("t1f-theme",e)}catch{}if(s)s.innerHTML=e==="light"?'<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>':'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>';if(t)i({type:"t1f:theme",theme:e})}if(s)s.innerHTML=f()==="light"?'<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>':'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>';E?.addEventListener("click",()=>{T(f()==="light"?"dark":"light",!0)});let u=(navigator.userAgent||"").toLowerCase(),y=u.includes("mac")?"mac":u.includes("linux")&&!u.includes("android")?"linux":"win";document.querySelector(`.os-pill[data-os="${y}"]`)?.classList.add("on");let g=document.querySelectorAll(".tab");g.forEach((e)=>{e.addEventListener("click",()=>{g.forEach((r)=>r.classList.toggle("active",r===e));let t=e.dataset.mode;if(!t)return;if(t==="dark"||t==="light"||t==="oled")i({type:"t1f:theme",theme:t}),i({type:"t1f:view",view:"list"});else i({type:"t1f:view",view:t})})});let o=!1;function p(e){if(o=e,v?.classList.toggle("fullscreen",o),document.body.style.overflow=o?"hidden":"",a)a.textContent=o?"⤡ Minimize":"⤢ Fullscreen";if(o)i({type:"t1f:focus"})}a?.addEventListener("click",()=>p(!o)),L?.addEventListener("click",()=>i({type:"t1f:pick"})),window.addEventListener("message",(e)=>{let t=e.data;if(!t||typeof t!=="object")return;if(t.type==="t1f:agent"&&t.connected){if(d){let r=t.total_files?Number(t.total_files).toLocaleString():"live";d.textContent=`● Live PC Connected (${r} files)`,d.classList.add("on")}if(m)m.textContent="- connected to your local ThatOneFile service"}}),document.addEventListener("keydown",(e)=>{if(e.key==="Escape"&&o)p(!1)}),document.querySelectorAll(".qrow").forEach((e)=>{let t=e.querySelector("span"),r=t?.textContent??"";e.addEventListener("click",()=>{let x=e.dataset.copy??"";if(navigator.clipboard?.writeText(x).catch(()=>{}),e.classList.add("copied"),t)t.textContent="Copied!";setTimeout(()=>{if(e.classList.remove("copied"),t)t.textContent=r},1100)})})})();})();</script>
+<script>(()=>{var n=(l)=>document.getElementById(l);function h(l){let a=document.getElementById(l);if(!a)throw Error(`Missing required element #${l}`);return a}(()=>{let M=n("themeBtn"),s=n("themeIco"),v=h("liveApp"),E=n("appFrame"),d=n("btnFrameFull"),L=n("btnPickFolder"),u=n("liveStatusPill"),m=n("frameHint");function r(e){try{v?.contentWindow?.postMessage(e,"*")}catch{}}function f(){return document.documentElement.getAttribute("data-theme")==="light"?"light":"dark"}function T(e,t){document.documentElement.setAttribute("data-theme",e);try{localStorage.setItem("t1f-theme",e)}catch{}if(s)s.innerHTML=e==="light"?'<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>':'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>';if(t)r({type:"t1f:theme",theme:e})}if(s)s.innerHTML=f()==="light"?'<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>':'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>';M?.addEventListener("click",()=>{T(f()==="light"?"dark":"light",!0)});let c=(navigator.userAgent||"").toLowerCase(),y=/android|iphone|ipad|ipod|mobile/i.test(c),x=c.includes("mac")?"mac":c.includes("linux")&&!c.includes("android")?"linux":"win";if(document.querySelector(`.os-pill[data-os="${x}"]`)?.classList.add("on"),y){let e=n("heroPhone"),t=n("heroDl"),o=n("navCta");if(e)e.textContent="Try on Your Phone",e.classList.add("btn-primary");if(t)t.textContent="Desktop Builds (v1.1.0)",t.setAttribute("href","#download"),t.classList.remove("btn-primary");if(o)o.textContent="Try Now",o.setAttribute("href","/search/")}let g=document.querySelectorAll(".tab");g.forEach((e)=>{e.addEventListener("click",()=>{g.forEach((o)=>o.classList.toggle("active",o===e));let t=e.dataset.mode;if(!t)return;if(t==="dark"||t==="light"||t==="oled")r({type:"t1f:theme",theme:t}),r({type:"t1f:view",view:"list"});else r({type:"t1f:view",view:t})})});let i=!1;function p(e){if(i=e,E?.classList.toggle("fullscreen",i),document.body.style.overflow=i?"hidden":"",d)d.textContent=i?"⤡ Minimize":"⤢ Fullscreen";if(i)r({type:"t1f:focus"})}d?.addEventListener("click",()=>p(!i)),L?.addEventListener("click",()=>r({type:"t1f:pick"})),window.addEventListener("message",(e)=>{let t=e.data;if(!t||typeof t!=="object")return;if(t.type==="t1f:agent"&&t.connected){if(u){let o=t.total_files?Number(t.total_files).toLocaleString():"live";u.textContent=`● Live PC Connected (${o} files)`,u.classList.add("on")}if(m)m.textContent="- connected to your local ThatOneFile service"}}),document.addEventListener("keydown",(e)=>{if(e.key==="Escape"&&i)p(!1)}),document.querySelectorAll(".qrow").forEach((e)=>{let t=e.querySelector("span"),o=t?.textContent??"";e.addEventListener("click",()=>{let b=e.dataset.copy??"";if(navigator.clipboard?.writeText(b).catch(()=>{}),e.classList.add("copied"),t)t.textContent="Copied!";setTimeout(()=>{if(e.classList.remove("copied"),t)t.textContent=o},1100)})})})();})();</script>
 </body>
 </html>
