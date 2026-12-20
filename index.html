@@ -274,7 +274,7 @@
   }
 
   /* Downloads */
-  .dl-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  .dl-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
   .dl-card {
     display: flex; flex-direction: column;
     background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 22px;
@@ -660,6 +660,24 @@
             <div class="dl-row">
               <a class="btn btn-sm" href="https://github.com/LunarWerxs/ThatOneFile/releases/download/v1.1.0/ThatOneFile-linux-x64-1.1.0.tar.gz">.tar.gz x64</a>
               <a class="btn btn-sm" href="https://github.com/LunarWerxs/ThatOneFile/releases/download/v1.1.0/ThatOneFile-linux-arm64-1.1.0.tar.gz">.tar.gz arm64</a>
+            </div>
+          </div>
+        </div>
+        <div class="dl-card" id="download-mobile">
+          <div class="dl-head">
+            <div class="dl-os-ico">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg>
+            </div>
+            <div><h3>Mobile</h3><div class="dl-subtxt">Android APK &amp; iOS IPA (arm64)</div></div>
+          </div>
+          <p>Android auto-discovers every folder and file on your phone after one permission prompt. iOS ships as an unsigned <code>.ipa</code> for AltStore or Sideloadly.</p>
+          <div class="dl-btns">
+            <a class="btn btn-primary" href="https://github.com/LunarWerxs/ThatOneFile/releases/download/v1.1.0/ThatOneFile-android-arm64-1.1.0.apk">
+              Android APK — auto-scans all files
+            </a>
+            <div class="dl-row">
+              <a class="btn btn-sm" href="https://github.com/LunarWerxs/ThatOneFile/releases/download/v1.1.0/ThatOneFile-ios-arm64-unsigned-1.1.0.ipa">iOS .ipa (AltStore / Sideloadly)</a>
+              <a class="btn btn-sm" href="/search/">Open Web App</a>
             </div>
           </div>
         </div>

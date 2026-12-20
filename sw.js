@@ -1,4 +1,4 @@
-const CACHE = "t1f-web-v4";
+const CACHE = "t1f-web-v5";
 const PRECACHE = ["/search/", "/", "/favicon.svg", "/site.webmanifest"];
 
 self.addEventListener("install", (event) => {
