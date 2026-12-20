@@ -15,7 +15,7 @@ Instant, bloat-free file search written in pure Rust. Direct **NTFS MFT** on Win
 [![Latest release](https://img.shields.io/github/v/release/LunarWerxs/ThatOneFile?style=flat-square&color=f97316)](https://github.com/LunarWerxs/ThatOneFile/releases/latest)
 [![Ed25519 Signed](https://img.shields.io/badge/updates-Ed25519%20signed-10b981?style=flat-square)](#verified-updates)
 
-**[Download v1.2.0](https://github.com/LunarWerxs/ThatOneFile/releases/latest)** &middot; [Website](https://thatonefile.com/) &middot; [Browser Search](https://thatonefile.com/search/) &middot; [Benchmarks](#benchmarks) &middot; [Screenshots](#screenshots) &middot; [FAQ](#faq)
+**[Download v1.2.1](https://github.com/LunarWerxs/ThatOneFile/releases/latest)** &middot; [Website](https://thatonefile.com/) &middot; [Browser Search](https://thatonefile.com/search/) &middot; [Benchmarks](#benchmarks) &middot; [Screenshots](#screenshots) &middot; [FAQ](#faq)
 
 <br />
 
@@ -23,7 +23,7 @@ Instant, bloat-free file search written in pure Rust. Direct **NTFS MFT** on Win
 
 </div>
 
-## What's new in 1.2.0
+## What's new in 1.2.1
 
 - **1.84 GB lower peak memory.** Eliminated a per-volume rollup retention spike during disk diagnostics and trimmed binary size by 265 KB.
 - **Faster cold startup.** Lazy Spotlight WebView2 initialization, parallel snapshot bootstrap, non-blocking API boot, and lazy UI caches.
@@ -43,7 +43,7 @@ Instant, bloat-free file search written in pure Rust. Direct **NTFS MFT** on Win
 - **O(1) incremental live updates on macOS &amp; Linux.** No more full-drive rescans on file edits or deletes — creates, modifies, nested subdirs, and deletions update the index and folder sizes in place with burst storm protection.
 - **Smart Linux `inotify` watching.** Skips massive build/cache trees (`node_modules`, `.git`, `target`, `.cache`) and handles `ENOSPC` gracefully.
 - **Native OS background services.** `--install-service` now installs `ThatOneFileService` on Windows, a `launchd` LaunchAgent on macOS, or a `systemd --user` unit (`Nice=10`, `IOSchedulingClass=idle`) on Linux.
-- **Native `.deb` packages &amp; Windows ARM64.** Added `thatonefile_1.2.0_amd64.deb`, `thatonefile_1.2.0_arm64.deb`, and native `ThatOneFile-win-arm64-1.2.0.exe` (Ed25519 signed).
+- **Native `.deb` packages &amp; Windows ARM64.** Added `thatonefile_1.2.1_amd64.deb`, `thatonefile_1.2.1_arm64.deb`, and native `ThatOneFile-win-arm64-1.2.1.exe` (Ed25519 signed).
 
 ## Benchmarks
 
@@ -64,29 +64,29 @@ Real measured numbers from `ThatOneFile --bench` on release builds:
 
 | Package | Best for |
 | --- | --- |
-| **[`ThatOneFile-Setup-1.2.0.exe`](https://github.com/LunarWerxs/ThatOneFile/releases/download/v1.2.0/ThatOneFile-Setup-1.2.0.exe)** | Recommended x64 installer with Start Menu &amp; optional Windows Service |
-| **[`ThatOneFile-Portable-1.2.0.zip`](https://github.com/LunarWerxs/ThatOneFile/releases/download/v1.2.0/ThatOneFile-Portable-1.2.0.zip)** | Zero-install portable x64 bundle (`ThatOneFile.exe` + `t1f.exe`) |
-| **[`ThatOneFile-win-x64-1.2.0.exe`](https://github.com/LunarWerxs/ThatOneFile/releases/download/v1.2.0/ThatOneFile-win-x64-1.2.0.exe)** | Single x64 EXE (verified by `.sig` auto-updater) |
-| **[`ThatOneFile-win-arm64-1.2.0.exe`](https://github.com/LunarWerxs/ThatOneFile/releases/download/v1.2.0/ThatOneFile-win-arm64-1.2.0.exe)** | Native Windows on ARM64 binary (verified by `.sig` auto-updater) |
-| **[`ThatOneFile-Portable-arm64-1.2.0.zip`](https://github.com/LunarWerxs/ThatOneFile/releases/download/v1.2.0/ThatOneFile-Portable-arm64-1.2.0.zip)** | Portable ARM64 bundle (`ThatOneFile.exe` + `t1f.exe`) |
+| **[`ThatOneFile-Setup-1.2.1.exe`](https://github.com/LunarWerxs/ThatOneFile/releases/download/v1.2.1/ThatOneFile-Setup-1.2.1.exe)** | Recommended x64 installer with Start Menu &amp; optional Windows Service |
+| **[`ThatOneFile-Portable-1.2.1.zip`](https://github.com/LunarWerxs/ThatOneFile/releases/download/v1.2.1/ThatOneFile-Portable-1.2.1.zip)** | Zero-install portable x64 bundle (`ThatOneFile.exe` + `t1f.exe`) |
+| **[`ThatOneFile-win-x64-1.2.1.exe`](https://github.com/LunarWerxs/ThatOneFile/releases/download/v1.2.1/ThatOneFile-win-x64-1.2.1.exe)** | Single x64 EXE (verified by `.sig` auto-updater) |
+| **[`ThatOneFile-win-arm64-1.2.1.exe`](https://github.com/LunarWerxs/ThatOneFile/releases/download/v1.2.1/ThatOneFile-win-arm64-1.2.1.exe)** | Native Windows on ARM64 binary (verified by `.sig` auto-updater) |
+| **[`ThatOneFile-Portable-arm64-1.2.1.zip`](https://github.com/LunarWerxs/ThatOneFile/releases/download/v1.2.1/ThatOneFile-Portable-arm64-1.2.1.zip)** | Portable ARM64 bundle (`ThatOneFile.exe` + `t1f.exe`) |
 
 <a id="macos"></a>
 ### macOS (Apple Silicon &amp; Intel)
 
 | Package | Architecture |
 | --- | --- |
-| **[`ThatOneFile-macos-arm64-1.2.0.tar.gz`](https://github.com/LunarWerxs/ThatOneFile/releases/download/v1.2.0/ThatOneFile-macos-arm64-1.2.0.tar.gz)** | Apple Silicon (M1 / M2 / M3 / M4) |
-| **[`ThatOneFile-macos-x64-1.2.0.tar.gz`](https://github.com/LunarWerxs/ThatOneFile/releases/download/v1.2.0/ThatOneFile-macos-x64-1.2.0.tar.gz)** | Intel Macs |
+| **[`ThatOneFile-macos-arm64-1.2.1.tar.gz`](https://github.com/LunarWerxs/ThatOneFile/releases/download/v1.2.1/ThatOneFile-macos-arm64-1.2.1.tar.gz)** | Apple Silicon (M1 / M2 / M3 / M4) |
+| **[`ThatOneFile-macos-x64-1.2.1.tar.gz`](https://github.com/LunarWerxs/ThatOneFile/releases/download/v1.2.1/ThatOneFile-macos-x64-1.2.1.tar.gz)** | Intel Macs |
 
 <a id="linux"></a>
 ### Linux (x86_64 &amp; ARM64)
 
 | Package | Format |
 | --- | --- |
-| **[`thatonefile_1.2.0_amd64.deb`](https://github.com/LunarWerxs/ThatOneFile/releases/download/v1.2.0/thatonefile_1.2.0_amd64.deb)** | Native Debian/Ubuntu x64 package (includes `systemd` user unit) |
-| **[`thatonefile_1.2.0_arm64.deb`](https://github.com/LunarWerxs/ThatOneFile/releases/download/v1.2.0/thatonefile_1.2.0_arm64.deb)** | Native Debian/Ubuntu ARM64 package (includes `systemd` user unit) |
-| **[`ThatOneFile-linux-x64-1.2.0.tar.gz`](https://github.com/LunarWerxs/ThatOneFile/releases/download/v1.2.0/ThatOneFile-linux-x64-1.2.0.tar.gz)** | Portable Linux x86_64 tarball |
-| **[`ThatOneFile-linux-arm64-1.2.0.tar.gz`](https://github.com/LunarWerxs/ThatOneFile/releases/download/v1.2.0/ThatOneFile-linux-arm64-1.2.0.tar.gz)** | Portable Linux ARM64 tarball |
+| **[`thatonefile_1.2.1_amd64.deb`](https://github.com/LunarWerxs/ThatOneFile/releases/download/v1.2.1/thatonefile_1.2.1_amd64.deb)** | Native Debian/Ubuntu x64 package (includes `systemd` user unit) |
+| **[`thatonefile_1.2.1_arm64.deb`](https://github.com/LunarWerxs/ThatOneFile/releases/download/v1.2.1/thatonefile_1.2.1_arm64.deb)** | Native Debian/Ubuntu ARM64 package (includes `systemd` user unit) |
+| **[`ThatOneFile-linux-x64-1.2.1.tar.gz`](https://github.com/LunarWerxs/ThatOneFile/releases/download/v1.2.1/ThatOneFile-linux-x64-1.2.1.tar.gz)** | Portable Linux x86_64 tarball |
+| **[`ThatOneFile-linux-arm64-1.2.1.tar.gz`](https://github.com/LunarWerxs/ThatOneFile/releases/download/v1.2.1/ThatOneFile-linux-arm64-1.2.1.tar.gz)** | Portable Linux ARM64 tarball |
 
 On macOS and Linux, run `./ThatOneFile --install-service` to start automatically at login, or run `./ThatOneFile --headless --port 17420` and open `http://127.0.0.1:17420/` (or [thatonefile.com/search](https://thatonefile.com/search/)). Use `./t1f <query>` for instant CLI search or `./ThatOneFile --mcp` for MCP agents.
 
