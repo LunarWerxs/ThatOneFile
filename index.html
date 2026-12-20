@@ -204,6 +204,7 @@
     display: inline-flex; align-items: center; gap: 5px;
   }
   .frame-btn:hover { border-color: var(--accent); color: var(--accent); }
+  .mob-open-app, .cmp-scroll-hint { display: none; }
   .app-frame iframe { flex: 1; width: 100%; border: 0; display: block; background: #181818; }
 
   /* Sections */
@@ -252,6 +253,7 @@
   .card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 18px; }
   .card h3 { margin: 0 0 6px; font-size: 15px; letter-spacing: -0.01em; }
   .card p { margin: 0; font-size: 13.5px; color: var(--muted); }
+  .card code { overflow-wrap: anywhere; word-break: break-word; }
 
   /* Syntax */
   .code-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
@@ -289,12 +291,12 @@
   .dl-subtxt { font-size: 12px; color: var(--muted); }
   .dl-card p { margin: 0 0 16px; font-size: 13.5px; color: var(--muted); flex: 1; }
   .dl-btns { display: flex; flex-direction: column; gap: 8px; }
-  .dl-row { display: flex; gap: 8px; }
+  .dl-row { display: flex; flex-wrap: wrap; gap: 8px; }
   .dl-row .btn { flex: 1; }
 
   footer { border-top: 1px solid var(--border); padding: 28px 0; color: var(--muted); font-size: 13px; }
   .foot { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px; }
-  .foot-links { display: flex; gap: 18px; }
+  .foot-links { display: flex; flex-wrap: wrap; gap: 10px 16px; }
   .foot-links a:hover { color: var(--text); }
   blockquote.studio-note {
     margin: 0; padding: 20px 24px; border-radius: 12px;
@@ -323,8 +325,10 @@
     .sub { font-size: 14px; margin-bottom: 16px; }
     .cta-row { flex-direction: column; gap: 8px; margin-bottom: 12px; }
     .cta-row .btn-lg { width: 100%; height: 40px; font-size: 13.5px; }
-    .os-row { gap: 6px; margin-bottom: 16px; }
-    .os-pill { padding: 3px 10px; font-size: 11px; }
+    #heroPhone { order: -1; }
+    .os-row, #liveStatusPill, #btnPickFolder { display: none !important; }
+    .mob-open-app { display: inline-flex; }
+    .cmp-scroll-hint { display: block; font-size: 11.5px; color: var(--muted); margin: 0 0 6px; text-align: right; }
     .metric { padding: 10px 8px; }
     .metric strong { font-size: 16px; }
     .metric span { font-size: 11px; }
@@ -429,6 +433,7 @@
           <span class="frame-hint" id="frameHint">- live demo (auto-connects locally, or scan files in browser)</span>
         </div>
         <div style="display:flex;align-items:center;gap:6px">
+          <a class="frame-btn mob-open-app" href="/search/">Open Full App →</a>
           <button class="frame-btn" id="btnPickFolder" type="button" title="Scan files directly in your browser">Scan Files</button>
           <button class="frame-btn" id="btnFrameFull" type="button">⤢ Fullscreen</button>
         </div>
@@ -497,6 +502,7 @@
         </div>
       </div>
 
+      <div class="cmp-scroll-hint">Swipe table horizontally to compare all tools →</div>
       <div class="cmp-wrap">
         <table class="cmp">
           <thead>
@@ -684,6 +690,6 @@
   </div>
 </footer>
 
-<script>(()=>{var n=(l)=>document.getElementById(l);function h(l){let a=document.getElementById(l);if(!a)throw Error(`Missing required element #${l}`);return a}(()=>{let M=n("themeBtn"),s=n("themeIco"),v=h("liveApp"),E=n("appFrame"),d=n("btnFrameFull"),L=n("btnPickFolder"),u=n("liveStatusPill"),m=n("frameHint");function r(e){try{v?.contentWindow?.postMessage(e,"*")}catch{}}function f(){return document.documentElement.getAttribute("data-theme")==="light"?"light":"dark"}function T(e,t){document.documentElement.setAttribute("data-theme",e);try{localStorage.setItem("t1f-theme",e)}catch{}if(s)s.innerHTML=e==="light"?'<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>':'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>';if(t)r({type:"t1f:theme",theme:e})}if(s)s.innerHTML=f()==="light"?'<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>':'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>';M?.addEventListener("click",()=>{T(f()==="light"?"dark":"light",!0)});let c=(navigator.userAgent||"").toLowerCase(),y=/android|iphone|ipad|ipod|mobile/i.test(c),x=c.includes("mac")?"mac":c.includes("linux")&&!c.includes("android")?"linux":"win";if(document.querySelector(`.os-pill[data-os="${x}"]`)?.classList.add("on"),y){let e=n("heroPhone"),t=n("heroDl"),o=n("navCta");if(e)e.textContent="Try on Your Phone",e.classList.add("btn-primary");if(t)t.textContent="Desktop Builds (v1.1.0)",t.setAttribute("href","#download"),t.classList.remove("btn-primary");if(o)o.textContent="Try Now",o.setAttribute("href","/search/")}let g=document.querySelectorAll(".tab");g.forEach((e)=>{e.addEventListener("click",()=>{g.forEach((o)=>o.classList.toggle("active",o===e));let t=e.dataset.mode;if(!t)return;if(t==="dark"||t==="light"||t==="oled")r({type:"t1f:theme",theme:t}),r({type:"t1f:view",view:"list"});else r({type:"t1f:view",view:t})})});let i=!1;function p(e){if(i=e,E?.classList.toggle("fullscreen",i),document.body.style.overflow=i?"hidden":"",d)d.textContent=i?"⤡ Minimize":"⤢ Fullscreen";if(i)r({type:"t1f:focus"})}d?.addEventListener("click",()=>p(!i)),L?.addEventListener("click",()=>r({type:"t1f:pick"})),window.addEventListener("message",(e)=>{let t=e.data;if(!t||typeof t!=="object")return;if(t.type==="t1f:agent"&&t.connected){if(u){let o=t.total_files?Number(t.total_files).toLocaleString():"live";u.textContent=`● Live PC Connected (${o} files)`,u.classList.add("on")}if(m)m.textContent="- connected to your local ThatOneFile service"}}),document.addEventListener("keydown",(e)=>{if(e.key==="Escape"&&i)p(!1)}),document.querySelectorAll(".qrow").forEach((e)=>{let t=e.querySelector("span"),o=t?.textContent??"";e.addEventListener("click",()=>{let b=e.dataset.copy??"";if(navigator.clipboard?.writeText(b).catch(()=>{}),e.classList.add("copied"),t)t.textContent="Copied!";setTimeout(()=>{if(e.classList.remove("copied"),t)t.textContent=o},1100)})})})();})();</script>
+<script>(()=>{var n=(l)=>document.getElementById(l);function M(l){let a=document.getElementById(l);if(!a)throw Error(`Missing required element #${l}`);return a}(()=>{let v=n("themeBtn"),s=n("themeIco"),E=M("liveApp"),L=n("appFrame"),d=n("btnFrameFull"),T=n("btnPickFolder"),u=n("liveStatusPill"),m=n("frameHint");function r(e){try{E?.contentWindow?.postMessage(e,"*")}catch{}}function f(){return document.documentElement.getAttribute("data-theme")==="light"?"light":"dark"}function y(e,t){document.documentElement.setAttribute("data-theme",e);try{localStorage.setItem("t1f-theme",e)}catch{}if(s)s.innerHTML=e==="light"?'<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>':'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>';if(t)r({type:"t1f:theme",theme:e})}if(s)s.innerHTML=f()==="light"?'<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>':'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>';v?.addEventListener("click",()=>{y(f()==="light"?"dark":"light",!0)});let c=(navigator.userAgent||"").toLowerCase(),g=/android|iphone|ipad|ipod|mobile/i.test(c)||window.innerWidth<=720,x=c.includes("mac")?"mac":c.includes("linux")&&!c.includes("android")?"linux":"win";if(document.querySelector(`.os-pill[data-os="${x}"]`)?.classList.add("on"),g){let e=n("heroPhone"),t=n("heroDl"),o=n("navCta");if(e)e.textContent="Try on Your Phone",e.classList.add("btn-primary");if(t)t.textContent="Desktop Downloads (v1.1.0)",t.setAttribute("href","#download"),t.classList.remove("btn-primary");if(o)o.textContent="Try Now",o.setAttribute("href","/search/")}let p=document.querySelectorAll(".tab");p.forEach((e)=>{e.addEventListener("click",()=>{p.forEach((o)=>o.classList.toggle("active",o===e));let t=e.dataset.mode;if(!t)return;if(t==="dark"||t==="light"||t==="oled")r({type:"t1f:theme",theme:t}),r({type:"t1f:view",view:"list"});else r({type:"t1f:view",view:t})})});let i=!1;function h(e){if(i=e,L?.classList.toggle("fullscreen",i),document.body.style.overflow=i?"hidden":"",d)d.textContent=i?"⤡ Minimize":"⤢ Fullscreen";if(i)r({type:"t1f:focus"})}d?.addEventListener("click",()=>h(!i)),T?.addEventListener("click",()=>{if(g){location.href="/search/";return}r({type:"t1f:pick"})}),window.addEventListener("message",(e)=>{let t=e.data;if(!t||typeof t!=="object")return;if(t.type==="t1f:agent"&&t.connected){if(u){let o=t.total_files?Number(t.total_files).toLocaleString():"live";u.textContent=`● Live PC Connected (${o} files)`,u.classList.add("on")}if(m)m.textContent="- connected to your local ThatOneFile service"}}),document.addEventListener("keydown",(e)=>{if(e.key==="Escape"&&i)h(!1)}),document.querySelectorAll(".qrow").forEach((e)=>{let t=e.querySelector("span"),o=t?.textContent??"";e.addEventListener("click",()=>{let b=e.dataset.copy??"";if(navigator.clipboard?.writeText(b).catch(()=>{}),e.classList.add("copied"),t)t.textContent="Copied!";setTimeout(()=>{if(e.classList.remove("copied"),t)t.textContent=o},1100)})})})();})();</script>
 </body>
 </html>
