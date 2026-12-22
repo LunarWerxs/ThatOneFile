@@ -190,13 +190,6 @@ Run `ThatOneFile --install-service` on any OS: installs `ThatOneFileService` on 
 
 </details>
 
-<details>
-<summary><b>Does ThatOneFile phone home or collect personal data?</b></summary>
-
-No. File names, paths, queries, and click-learning stay 100% local in `data/t1f.db`. Optional anonymous usage counters are local-only and can be disabled or wiped anytime in **Settings &rarr; Data &amp; Backup**.
-
-</details>
-
 ## Verified Updates
 
 Every Windows release binary (x64 &amp; ARM64) is signed offline with Ed25519. Before installing an update, `ThatOneFile.exe` verifies:
