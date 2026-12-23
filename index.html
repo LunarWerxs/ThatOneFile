@@ -6,22 +6,36 @@
 <title>ThatOneFile: Instant File Search in Pure Rust</title>
 <meta name="description" content="Find any file in milliseconds. Native Rust file search with Spotlight launcher, built-in disk analyzer, Spacebar QuickLook, preview pane, CLI, and MCP.">
 <link rel="canonical" href="https://thatonefile.com/">
+<link rel="sitemap" type="application/xml" href="/sitemap.xml">
 <link rel="alternate" type="text/markdown" href="https://thatonefile.com/index.md">
-<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
 <meta name="theme-color" content="#121214">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ThatOneFile">
 <meta property="og:title" content="ThatOneFile: Instant File Search in Pure Rust">
-<meta property="og:description" content="Find any file in milliseconds. 2.6 MB native Rust binary with NTFS MFT indexing, storm control, Spotlight launcher, disk analyzer, and QuickLook.">
+<meta property="og:description" content="Find any file in milliseconds. 3.45 MB native Rust binary with NTFS MFT indexing, storm control, Spotlight launcher, disk analyzer, and QuickLook.">
 <meta property="og:url" content="https://thatonefile.com/">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://lunarwerx.com/#organization","name":"LunarWerx Studios","url":"https://lunarwerx.com/","sameAs":["https://lunarwerx.com/","https://github.com/LunarWerxs"]},{"@type":"WebSite","@id":"https://thatonefile.com/#website","name":"ThatOneFile","url":"https://thatonefile.com/","dateModified":"2026-12-19","publisher":{"@id":"https://lunarwerx.com/#organization"}},{"@type":"SoftwareApplication","@id":"https://thatonefile.com/#software","name":"ThatOneFile","url":"https://thatonefile.com/","description":"Native Rust file search with NTFS MFT indexing, Spotlight launcher, built-in disk analyzer, Spacebar QuickLook, CLI, HTTP API, and 29-tool MCP server.","applicationCategory":"UtilitiesApplication","operatingSystem":"Windows, macOS, Linux","softwareVersion":"1.1.0","dateModified":"2026-12-19","author":{"@id":"https://lunarwerx.com/#organization"},"publisher":{"@id":"https://lunarwerx.com/#organization"},"sameAs":["https://lunarwerx.com/","https://github.com/LunarWerxs","https://github.com/LunarWerxs/ThatOneFile"],"offers":{"@type":"Offer","price":"0","priceCurrency":"USD","availability":"https://schema.org/InStock"}},{"@type":"FAQPage","@id":"https://thatonefile.com/#faq","mainEntity":[{"@type":"Question","name":"How does ThatOneFile index files so quickly?","acceptedAnswer":{"@type":"Answer","text":"On Windows it reads the NTFS Master File Table directly and batches live USN journal changes. On macOS and Linux it uses parallel walkers paired with FSEvents and inotify."}},{"@type":"Question","name":"Does ThatOneFile include an MCP server and CLI?","acceptedAnswer":{"@type":"Answer","text":"Yes. It ships a compact CLI (t1f), an OpenAPI 3.1 HTTP API on 127.0.0.1:17420, and a 29-tool MCP server supporting stdio (--mcp) and Streamable HTTP."}},{"@type":"Question","name":"Is ThatOneFile free?","acceptedAnswer":{"@type":"Answer","text":"ThatOneFile is free for personal use, with optional commercial seat licenses for teams and enterprise deployments."}}]}]}</script>
+<meta property="og:image" content="https://thatonefile.com/og.png">
+<meta property="og:image:secure_url" content="https://thatonefile.com/og.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ThatOneFile: Instant File Search, Disk Analyzer and Spotlight in 3.45 MB Rust">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ThatOneFile: Instant File Search in Pure Rust">
+<meta name="twitter:description" content="Find any file in milliseconds. 3.45 MB native Rust binary with NTFS MFT indexing, Spotlight launcher, disk analyzer, QuickLook, and 29-tool MCP server.">
+<meta name="twitter:image" content="https://thatonefile.com/og.png">
+<meta name="twitter:image:alt" content="ThatOneFile: Instant File Search, Disk Analyzer and Spotlight in 3.45 MB Rust">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://lunarwerx.com/#organization","name":"LunarWerx Studios","url":"https://lunarwerx.com/","sameAs":["https://lunarwerx.com/","https://github.com/LunarWerxs"]},{"@type":"WebSite","@id":"https://thatonefile.com/#website","name":"ThatOneFile","url":"https://thatonefile.com/","dateModified":"2026-12-22","publisher":{"@id":"https://lunarwerx.com/#organization"}},{"@type":"SoftwareApplication","@id":"https://thatonefile.com/#software","name":"ThatOneFile","url":"https://thatonefile.com/","image":"https://thatonefile.com/og.png","description":"Native Rust file search with NTFS MFT indexing, Spotlight launcher, built-in disk analyzer, Spacebar QuickLook, CLI, HTTP API, and 29-tool MCP server.","applicationCategory":"UtilitiesApplication","operatingSystem":"Windows, macOS, Linux","softwareVersion":"1.2.4","dateModified":"2026-12-22","author":{"@id":"https://lunarwerx.com/#organization"},"publisher":{"@id":"https://lunarwerx.com/#organization"},"sameAs":["https://lunarwerx.com/","https://github.com/LunarWerxs","https://github.com/LunarWerxs/ThatOneFile"],"offers":{"@type":"Offer","price":"0","priceCurrency":"USD","availability":"https://schema.org/InStock"}},{"@type":"FAQPage","@id":"https://thatonefile.com/#faq","mainEntity":[{"@type":"Question","name":"How does ThatOneFile index files so quickly?","acceptedAnswer":{"@type":"Answer","text":"On Windows it reads the NTFS Master File Table directly and batches live USN journal changes. On macOS and Linux it uses parallel walkers paired with FSEvents and inotify."}},{"@type":"Question","name":"Does ThatOneFile include an MCP server and CLI?","acceptedAnswer":{"@type":"Answer","text":"Yes. It ships a compact CLI (t1f), an OpenAPI 3.1 HTTP API on 127.0.0.1:17420, and a 29-tool MCP server supporting stdio (--mcp) and Streamable HTTP."}},{"@type":"Question","name":"Is ThatOneFile free?","acceptedAnswer":{"@type":"Answer","text":"ThatOneFile is free for personal use. Plus ($2 a month or $20 a year) adds reading text in images, bulk duplicate cleanup and app leftover cleanup. Using it for work takes a commercial license: $5 a month or $50 a year for each computer."}},{"@type":"Question","name":"How does ThatOneFile compare to Everything 1.5?","acceptedAnswer":{"@type":"Answer","text":"Both read the Windows NTFS MFT directly. Everything 1.5 is Windows-only and focuses on filename search. ThatOneFile adds a 0.52 s all-drives treemap, SHA-256 duplicate finder, Spacebar QuickLook, and a 29-tool MCP server across Windows, macOS, and Linux, plus a Spotlight launcher and Image OCR on Windows, in a 3.45 MB binary."}},{"@type":"Question","name":"How does ThatOneFile compare to WizTree?","acceptedAnswer":{"@type":"Answer","text":"WizTree is a dedicated Windows disk space analyzer that rescans drives on launch. ThatOneFile computes its 47.4 TB Space Map treemap directly from live RAM in 0.52 s alongside instant file search, duplicate detection, and build-cache auditing."}},{"@type":"Question","name":"Does ThatOneFile send file lists or data to the cloud?","acceptedAnswer":{"@type":"Answer","text":"No. Indexing, previews, OCR, duplicate hashing, the HTTP API, and the MCP server run strictly locally on your machine with no account required."}}]}]}</script>
 <script>
   try {
     var t = localStorage.getItem('t1f-theme');
     if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
   } catch (e) {}
+  document.documentElement.classList.add('js');
 </script>
 <script>
   (function (w, d, k) {
@@ -37,357 +51,61 @@
     } catch (e) {}
   })(window, document, 'ak_e64e5b5bd149fff6a5376a63e9ceae0874e5');
 </script>
-<style>  :root, [data-theme="dark"] {
-    --bg: #121214;
-    --surface: #1a1a1e;
-    --surface-2: #222227;
-    --border: #2c2c34;
-    --border-hi: #3f3f4a;
-    --text: #f0f0f2;
-    --muted: #9a9da6;
-    --accent: #4a90f5;
-    --accent-hi: #60a0ff;
-    --accent-soft: rgba(74, 144, 245, 0.13);
-    --accent-line: rgba(74, 144, 245, 0.36);
-    --ok: #2ec472;
-    --warn: #d6a22e;
-    --no: #666a75;
-    --nav-bg: rgba(18, 18, 20, 0.86);
-    --shadow: 0 24px 64px rgba(0, 0, 0, 0.55);
-  }
-  [data-theme="light"] {
-    --bg: #f8f9fb;
-    --surface: #ffffff;
-    --surface-2: #f1f3f6;
-    --border: #dfe2e8;
-    --border-hi: #c4c9d4;
-    --text: #15171a;
-    --muted: #59606c;
-    --accent: #005ac8;
-    --accent-hi: #0047a0;
-    --accent-soft: rgba(0, 90, 200, 0.08);
-    --accent-line: rgba(0, 90, 200, 0.28);
-    --ok: #15803d;
-    --warn: #b45309;
-    --no: #9ca3af;
-    --nav-bg: rgba(248, 249, 251, 0.88);
-    --shadow: 0 20px 50px rgba(15, 23, 42, 0.11);
-  }
-  * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--text);
-    font: 15px/1.55 "Segoe UI", -apple-system, BlinkMacSystemFont, "Inter", sans-serif;
-    -webkit-font-smoothing: antialiased;
-    overflow-x: hidden;
-  }
-  a { color: inherit; text-decoration: none; }
-  button { font: inherit; color: inherit; }
-  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
-  .ico { width: 16px; height: 16px; flex-shrink: 0; display: block; }
-  .ico-sm { width: 13px; height: 13px; flex-shrink: 0; display: block; }
-
-  /* Header */
-  header {
-    position: sticky; top: 0; z-index: 40;
-    background: var(--nav-bg);
-    backdrop-filter: blur(12px);
-    border-bottom: 1px solid var(--border);
-  }
-  .nav { display: flex; align-items: center; justify-content: space-between; height: 58px; gap: 16px; }
-  .brand { display: inline-flex; align-items: center; gap: 9px; font-weight: 700; font-size: 15.5px; letter-spacing: -0.02em; }
-  .brand svg { width: 26px; height: 26px; }
-  .nav-links { display: flex; align-items: center; gap: 22px; font-size: 13.5px; color: var(--muted); }
-  .nav-links a:hover { color: var(--text); }
-  .nav-actions { display: flex; align-items: center; gap: 8px; }
-
-  .btn {
-    display: inline-flex; align-items: center; justify-content: center; gap: 7px;
-    height: 36px; padding: 0 15px; border-radius: 8px;
-    font-size: 13.5px; font-weight: 600;
-    border: 1px solid var(--border); background: var(--surface); color: var(--text);
-    cursor: pointer; white-space: nowrap; transition: background .14s, border-color .14s, transform .12s;
-  }
-  .btn:hover { background: var(--surface-2); border-color: var(--border-hi); transform: translateY(-1px); }
-  .btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
-  .btn-primary:hover { background: var(--accent-hi); border-color: var(--accent-hi); }
-  .btn-lg { height: 42px; padding: 0 22px; font-size: 14px; border-radius: 9px; }
-  .btn-sm { height: 31px; padding: 0 11px; font-size: 12.5px; border-radius: 7px; }
-  .icon-btn {
-    width: 34px; height: 34px; border-radius: 8px; border: 1px solid var(--border);
-    background: var(--surface); color: var(--muted); cursor: pointer;
-    display: inline-flex; align-items: center; justify-content: center;
-  }
-  .icon-btn:hover { background: var(--surface-2); border-color: var(--border-hi); color: var(--text); }
-
-  /* Hero */
-  .hero {
-    padding: 58px 0 30px;
-    text-align: center;
-    background: radial-gradient(ellipse 65% 42% at 50% 0%, var(--accent-soft), transparent 72%);
-  }
-  .kicker {
-    display: inline-flex; align-items: center; gap: 7px;
-    padding: 4px 11px; border-radius: 999px; font-size: 12px; font-weight: 500;
-    background: var(--surface); border: 1px solid var(--border); color: var(--muted);
-    margin-bottom: 18px;
-  }
-  .kicker-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--ok); }
-  h1 {
-    margin: 0 auto 12px; max-width: 720px;
-    font-size: clamp(36px, 5vw, 54px); line-height: 1.07; letter-spacing: -0.035em;
-  }
-  .sub { margin: 0 auto 24px; max-width: 590px; font-size: 16.5px; color: var(--muted); }
-  .cta-row { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
-  .os-row { display: inline-flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-bottom: 26px; }
-  .os-pill {
-    display: inline-flex; align-items: center; gap: 6px;
-    padding: 4px 12px; border-radius: 999px; font-size: 12px; color: var(--muted);
-    background: var(--surface); border: 1px solid var(--border);
-  }
-  .os-pill.on { color: var(--text); border-color: var(--accent-line); background: var(--accent-soft); }
-
-  .metrics {
-    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
-    max-width: 780px; margin: 0 auto;
-    background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
-    overflow: hidden;
-  }
-  .metric { padding: 14px 10px; text-align: center; border-right: 1px solid var(--border); }
-  .metric:last-child { border-right: 0; }
-  .metric strong { display: block; font-size: 19px; letter-spacing: -0.02em; color: var(--text); }
-  .metric span { font-size: 12px; color: var(--muted); }
-
-  /* Live Interactive Showcase Frame */
-  .showcase { padding: 24px 0 64px; }
-  .sc-toolbar {
-    display: flex; align-items: center; justify-content: space-between; gap: 10px;
-    flex-wrap: wrap; margin-bottom: 12px;
-  }
-  .tabs {
-    display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 4px;
-    background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
-  }
-  .tab {
-    height: 30px; padding: 0 12px; border-radius: 7px; border: 0;
-    background: transparent; color: var(--muted); font-size: 12.5px; font-weight: 600;
-    cursor: pointer; transition: background .14s, color .14s;
-  }
-  .tab:hover { color: var(--text); background: var(--surface-2); }
-  .tab.active { background: var(--accent); color: #fff; }
-
-  .app-frame {
-    position: relative; width: 100%; height: 610px;
-    border-radius: 12px; border: 1px solid var(--border);
-    background: #181818; overflow: hidden; box-shadow: var(--shadow);
-    display: flex; flex-direction: column;
-  }
-  .app-frame.fullscreen {
-    position: fixed; inset: 0; z-index: 9999; width: 100vw; height: 100vh;
-    border-radius: 0; border: 0; box-shadow: none;
-  }
-  .frame-bar {
-    height: 36px; padding: 0 12px; flex-shrink: 0;
-    background: var(--surface); border-bottom: 1px solid var(--border);
-    display: flex; align-items: center; justify-content: space-between; gap: 10px;
-    font-size: 12px; color: var(--muted);
-  }
-  .frame-title { display: inline-flex; align-items: center; gap: 8px; color: var(--text); font-weight: 600; }
-  .frame-hint { font-weight: 400; color: var(--muted); font-size: 11.5px; }
-  .frame-btn {
-    height: 24px; padding: 0 10px; border-radius: 6px;
-    border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
-    font-size: 11.5px; font-weight: 600; cursor: pointer;
-    display: inline-flex; align-items: center; gap: 5px;
-  }
-  .frame-btn:hover { border-color: var(--accent); color: var(--accent); }
-  .mob-open-app, .cmp-scroll-hint { display: none; }
-  .app-frame iframe { flex: 1; width: 100%; border: 0; display: block; background: #181818; }
-
-  /* Sections */
-  section { padding: 62px 0; border-top: 1px solid var(--border); }
-  .eyebrow { font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--accent); margin-bottom: 6px; }
-  h2 { margin: 0 0 8px; font-size: clamp(24px, 3vw, 32px); letter-spacing: -0.025em; }
-  .sec-sub { margin: 0 0 28px; color: var(--muted); max-width: 640px; font-size: 15px; }
-
-  /* Benchmarks */
-  .bench-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-bottom: 24px; }
-  .bench-card {
-    background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 18px;
-  }
-  .bench-card h3 { margin: 0 0 3px; font-size: 14.5px; }
-  .bench-note { font-size: 11.5px; color: var(--muted); margin: 0 0 14px; }
-  .bar-row { margin-bottom: 10px; }
-  .bar-row:last-child { margin-bottom: 0; }
-  .bar-lbl { display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 4px; gap: 8px; }
-  .bar-lbl strong { color: var(--text); font-weight: 600; }
-  .bar-lbl span { color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
-  .bar-track { height: 7px; border-radius: 99px; background: var(--surface-2); overflow: hidden; }
-  .bar-fill { height: 100%; border-radius: 99px; background: var(--border-hi); }
-  .bar-fill.t1f { background: var(--accent); }
-  .bar-fill.warn { background: var(--warn); }
-  .bar-fill.bad { background: #c24141; }
-
-  /* Comparison Table */
-  .cmp-wrap {
-    border: 1px solid var(--border); border-radius: 12px;
-    background: var(--surface); overflow-x: auto;
-  }
-  table.cmp { width: 100%; border-collapse: collapse; min-width: 880px; font-size: 12.5px; }
-  table.cmp th, table.cmp td { padding: 10px 10px; border-bottom: 1px solid var(--border); text-align: center; }
-  table.cmp tr:last-child td { border-bottom: 0; }
-  table.cmp th:first-child, table.cmp td:first-child { text-align: left; font-weight: 500; color: var(--text); padding-left: 14px; width: 24%; }
-  table.cmp thead th { background: var(--surface-2); font-size: 12px; font-weight: 700; color: var(--text); white-space: nowrap; }
-  table.cmp .t1f-col { background: var(--accent-soft); }
-  table.cmp thead th.t1f-col { color: var(--accent); border-bottom: 2px solid var(--accent); }
-  .mk-yes { color: var(--ok); font-weight: 700; font-size: 14px; }
-  .mk-mid { color: var(--warn); font-size: 11px; font-weight: 600; }
-  .mk-no { color: var(--no); font-size: 12.5px; }
-  .cmp-foot { font-size: 11.5px; color: var(--muted); margin-top: 11px; line-height: 1.5; }
-
-  /* Features */
-  .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
-  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 18px; }
-  .card h3 { margin: 0 0 6px; font-size: 15px; letter-spacing: -0.01em; }
-  .card p { margin: 0; font-size: 13.5px; color: var(--muted); }
-  .card code { overflow-wrap: anywhere; word-break: break-word; }
-
-  /* Syntax */
-  .code-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
-  .qrow {
-    display: flex; align-items: center; justify-content: space-between; gap: 10px;
-    padding: 11px 13px; border-radius: 9px;
-    background: var(--surface); border: 1px solid var(--border);
-    cursor: pointer; text-align: left; transition: border-color .14s;
-  }
-  .qrow:hover { border-color: var(--accent); }
-  .qrow.copied { border-color: var(--ok); }
-  .qrow span { font-size: 12px; color: var(--muted); white-space: nowrap; }
-  .qrow.copied span { color: var(--ok); font-weight: 600; }
-  code {
-    font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
-    background: var(--surface-2); color: var(--accent);
-    padding: 2px 6px; border-radius: 5px; font-size: 12px;
-  }
-
-  /* Downloads */
-  .dl-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
-  .dl-card {
-    display: flex; flex-direction: column;
-    background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 22px;
-  }
-  .dl-card.featured { border-color: var(--accent-line); }
-  .dl-head { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
-  .dl-os-ico {
-    width: 38px; height: 38px; border-radius: 10px;
-    display: inline-flex; align-items: center; justify-content: center;
-    background: var(--surface-2); border: 1px solid var(--border); color: var(--text); flex-shrink: 0;
-  }
-  .dl-card.featured .dl-os-ico { background: var(--accent-soft); border-color: var(--accent-line); color: var(--accent); }
-  .dl-card h3 { margin: 0; font-size: 17px; }
-  .dl-subtxt { font-size: 12px; color: var(--muted); }
-  .dl-card p { margin: 0 0 16px; font-size: 13.5px; color: var(--muted); flex: 1; }
-  .dl-btns { display: flex; flex-direction: column; gap: 8px; }
-  .dl-row { display: flex; flex-wrap: wrap; gap: 8px; }
-  .dl-row .btn { flex: 1; }
-
-  footer { border-top: 1px solid var(--border); padding: 28px 0; color: var(--muted); font-size: 13px; }
-  .foot { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px; }
-  .foot-links { display: flex; flex-wrap: wrap; gap: 10px 16px; }
-  .foot-links a:hover { color: var(--text); }
-  blockquote.studio-note {
-    margin: 0; padding: 20px 24px; border-radius: 12px;
-    background: var(--surface); border: 1px solid var(--border); border-left: 3px solid var(--accent);
-    color: var(--muted);
-  }
-  blockquote.studio-note p { margin: 0 0 8px; color: var(--text); font-size: 14.5px; }
-  blockquote.studio-note cite { font-style: normal; font-size: 12.5px; color: var(--muted); }
-
-  @media (max-width: 960px) {
-    .bench-grid, .grid, .dl-grid { grid-template-columns: 1fr; }
-    .code-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .metric:nth-child(2) { border-right: 0; }
-    .metric:nth-child(1), .metric:nth-child(2) { border-bottom: 1px solid var(--border); }
-  }
-  @media (max-width: 720px) {
-    .wrap { padding: 0 14px; }
-    .nav { height: 50px; gap: 10px; }
-    .brand { font-size: 14.5px; }
-    .brand svg { width: 22px; height: 22px; }
-    .nav-links, .frame-hint { display: none; }
-    .hero { padding: 26px 0 18px; }
-    .kicker { font-size: 11px; padding: 3px 9px; margin-bottom: 12px; }
-    h1 { font-size: clamp(28px, 8vw, 38px); margin-bottom: 8px; }
-    .sub { font-size: 14px; margin-bottom: 16px; }
-    .cta-row { flex-direction: column; gap: 8px; margin-bottom: 12px; }
-    .cta-row .btn-lg { width: 100%; height: 40px; font-size: 13.5px; }
-    #heroPhone { order: -1; }
-    .os-row, #liveStatusPill, #btnPickFolder { display: none !important; }
-    .mob-open-app { display: inline-flex; }
-    .cmp-scroll-hint { display: block; font-size: 11.5px; color: var(--muted); margin: 0 0 6px; text-align: right; }
-    .metric { padding: 10px 8px; }
-    .metric strong { font-size: 16px; }
-    .metric span { font-size: 11px; }
-    .showcase { padding: 12px 0 36px; }
-    .sc-toolbar { margin-bottom: 8px; gap: 6px; }
-    .tabs { flex-wrap: nowrap; overflow-x: auto; max-width: 100%; scrollbar-width: none; padding: 3px; }
-    .tabs::-webkit-scrollbar { display: none; }
-    .tab { height: 27px; padding: 0 10px; font-size: 11.5px; white-space: nowrap; flex-shrink: 0; }
-    .frame-bar { height: 32px; padding: 0 8px; }
-    .code-grid { grid-template-columns: 1fr; }
-    .app-frame { height: 460px; }
-    section { padding: 38px 0; }
-    .bench-card, .card, .dl-card { padding: 14px; }
-  }
-</style>
+<link rel="preload" href="/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:"Archivo";src:url("/fonts/archivo-latin.woff2") format("woff2");font-weight:100 900;font-display:swap}:root,[data-theme="dark"]{--bg:#121214;--band:#17171b;--surface:#1b1b20;--surface-2:#24242a;--border:#2c2c34;--border-hi:#44444f;--text:#f3f2f0;--muted:#a2a3ab;--accent:#6aa5fa;--accent-soft:rgba(74,144,245,.13);--accent-line:rgba(74,144,245,.4);--brand:#ff6a2b;--brand-hi:#ff8450;--brand-ink:#1d0d05;--brand-text:#ff8a55;--brand-soft:rgba(255,106,43,.1);--brand-line:rgba(255,106,43,.42);--ok:#2ec472;--warn:#d6a22e;--no:#80828d;--nav-bg:rgba(18,18,20,.82);--shadow:0 30px 80px rgba(0,0,0,.55)}[data-theme="light"]{--bg:#fbfaf8;--band:#f3f1ed;--surface:#fff;--surface-2:#f1efeb;--border:#e2dfd9;--border-hi:#c6c1b8;--text:#17181c;--muted:#5b5e67;--accent:#005ac8;--accent-soft:rgba(0,90,200,.08);--accent-line:rgba(0,90,200,.3);--brand-hi:#ff7d45;--brand-text:#bd3d0a;--brand-soft:rgba(255,106,43,.1);--ok:#15803d;--warn:#a14a08;--no:#747883;--nav-bg:rgba(251,250,248,.86);--shadow:0 24px 60px rgba(60,40,20,.14)}:root{--ease:cubic-bezier(.22,1,.36,1);--spring:cubic-bezier(.34,1.56,.64,1);--display:"Archivo","Segoe UI",system-ui,sans-serif}*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:84px}body{margin:0;background:var(--bg);color:var(--text);font:15.5px/1.6 "Segoe UI",-apple-system,BlinkMacSystemFont,"Inter",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}::selection{background:var(--brand);color:var(--brand-ink)}a{color:inherit;text-decoration:none}button{font:inherit;color:inherit}:focus-visible{outline:2px solid var(--brand);outline-offset:3px;border-radius:6px}.wrap{max-width:1180px;margin:0 auto;padding:0 24px}.ico{width:16px;height:16px;flex-shrink:0;display:block}.ico-sm{width:13px;height:13px;flex-shrink:0;display:block}h1,h2{font-family:var(--display);font-weight:800;text-wrap:balance}h2{margin:0 0 10px;font-size:clamp(28px,4vw,44px);line-height:1.06;letter-spacing:-.03em}h3{font-family:var(--display);font-weight:700}section{padding:88px 0}.band{background:var(--band)}.sec-head{max-width:720px;margin-bottom:34px}.sec-sub{margin:0;color:var(--muted);max-width:640px;font-size:16px;text-wrap:pretty}code{font-family:ui-monospace,"Cascadia Mono",SFMono-Regular,Consolas,monospace;background:var(--surface-2);color:var(--accent);padding:2px 6px;border-radius:5px;font-size:.84em}kbd{font:600 11px/1 "Segoe UI",system-ui,sans-serif;color:var(--muted);padding:5px 7px;border-radius:6px;background:var(--surface-2);border:1px solid var(--border);border-bottom-width:2px}.progress{position:fixed;top:0;left:0;right:0;height:2px;z-index:60;background:var(--brand);transform:scaleX(var(--p,0));transform-origin:0 50%}header{position:sticky;top:0;z-index:40;border-bottom:1px solid transparent;transition:background .25s,border-color .25s}header.stuck{background:var(--nav-bg);backdrop-filter:blur(14px);border-color:var(--border)}.nav{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}.brand{display:inline-flex;align-items:center;gap:10px;font:800 17px/1 var(--display);letter-spacing:-.02em}.brand svg{width:30px;height:30px;transition:transform .45s var(--spring)}.brand:hover svg{transform:rotate(-8deg) scale(1.08)}.nav-links{position:relative;display:flex;align-items:center;gap:4px;font-size:13.5px;color:var(--muted)}.nav-links a{padding:8px 11px;transition:color .15s}.nav-links a:hover,.nav-links a.on{color:var(--text)}.nav-ink{position:absolute;left:0;bottom:0;height:2px;width:10px;border-radius:2px;background:var(--brand);opacity:0;transform-origin:0 50%;transition:transform .35s var(--ease),opacity .2s}.nav-actions{display:flex;align-items:center;gap:8px}.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:38px;padding:0 16px;border-radius:10px;font-size:14px;font-weight:600;border:1px solid var(--border);background:var(--surface);color:var(--text);cursor:pointer;white-space:nowrap;transition:background .15s,border-color .15s,transform .2s var(--ease),box-shadow .2s}.btn:hover{background:var(--surface-2);border-color:var(--border-hi)}.btn:active{transform:scale(.97)}.btn-brand{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}.btn-brand:hover{background:var(--brand-hi);border-color:var(--brand-hi);box-shadow:0 8px 26px -10px var(--brand)}.btn-lg{height:48px;padding:0 22px;font-size:15px;border-radius:12px}.btn-sm{height:34px;padding:0 13px;font-size:13px;border-radius:9px}.icon-btn{width:34px;height:34px;border-radius:9px;border:1px solid transparent;background:transparent;color:var(--muted);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;transition:background .15s,color .15s}.icon-btn:hover{background:var(--surface-2);color:var(--text)}#themeIco.spin{animation:turn .5s var(--ease)}@keyframes turn{from{transform:rotate(-120deg) scale(.4);opacity:0}}.hero{position:relative;padding:62px 0 0;margin-top:-65px;isolation:isolate}#field{position:absolute;inset:0;width:100%;height:100%;z-index:-1;-webkit-mask-image:linear-gradient(90deg,transparent 32%,#000 62%),linear-gradient(#000 60%,transparent);mask-image:linear-gradient(90deg,transparent 32%,#000 62%),linear-gradient(#000 60%,transparent);-webkit-mask-composite:source-in;mask-composite:intersect}.hero-in{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:end;gap:24px}.hero-copy{padding:56px 0 54px}.kicker{display:inline-flex;align-items:center;gap:8px;margin:0 0 18px;font-size:13px;font-weight:600;color:var(--muted)}.kicker-dot{width:7px;height:7px;border-radius:50%;background:var(--ok)}h1{margin:0 0 20px;font-size:clamp(44px,7.4vw,88px);font-weight:900;line-height:.96;letter-spacing:-.045em}.one{position:relative;display:inline-block;white-space:nowrap}.one svg{position:absolute;left:-1%;bottom:-.13em;width:102%;height:.2em;overflow:visible}.one path{fill:none;stroke:var(--brand);stroke-width:7;stroke-linecap:round;vector-effect:non-scaling-stroke;stroke-dasharray:1;animation:draw .7s .35s var(--ease) backwards}@keyframes draw{from{stroke-dashoffset:1}}.sub{margin:0 0 28px;max-width:500px;font-size:18px;line-height:1.55;color:var(--muted);text-wrap:pretty}.cta-row{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px}.os-row{display:flex;gap:6px 16px;flex-wrap:wrap}.os-pill{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--muted);transition:color .15s}.os-pill:hover,.os-pill.on{color:var(--text)}.os-row .on svg{color:var(--brand-text)}.hero-peek{justify-self:center;width:min(300px,78%);margin-bottom:-9px;position:relative;z-index:2;cursor:pointer}.js .hero-peek .peek{animation:rise .8s .15s var(--spring) backwards}@keyframes rise{from{transform:translateY(46%) scale(.94);opacity:0}}.peek{display:block;width:100%;height:auto;overflow:visible}.pk-all{transform-origin:98px 200px;animation:breathe 3.6s ease-in-out infinite}@keyframes breathe{50%{transform:scale(1.012,.985)}}.pk-eye{transform-box:fill-box;transform-origin:50% 50%;animation:blink 5.2s infinite}@keyframes blink{0%,95%,100%{transform:none}97.5%{transform:scaleY(.08)}}.pk-look{transform:translate(calc(var(--lx,0) * 1px),calc(var(--ly,0) * 1px));transition:transform .16s ease-out}.pk-wave{transform-origin:46px 116px}.pk-glass{transform-origin:148px 146px;transition:transform .5s var(--spring)}.wave .pk-wave{animation:wave 1.3s ease-in-out}@keyframes wave{0%,100%{transform:none}15%,45%,75%{transform:rotate(24deg)}30%,60%{transform:rotate(-6deg)}}.hop .pk-all{animation:hop .62s var(--ease)}.hop .pk-shadow{animation:hopsh .62s var(--ease)}@keyframes hop{0%,100%{transform:none}18%{transform:scale(1.07,.9)}50%{transform:translateY(-26px) scale(.97,1.04)}82%{transform:scale(1.05,.94)}}@keyframes hopsh{50%{opacity:.1}}.pk-shadow{transform-origin:98px 205px}.showcase{position:relative;margin-bottom:26px}.frame-slot{height:620px}.app-frame{position:relative;z-index:1;width:100%;height:100%;display:flex;flex-direction:column;overflow:hidden;border-radius:14px;border:1px solid var(--border-hi);background:#181818;box-shadow:var(--shadow)}.app-frame.moving,.app-frame.full{position:fixed;z-index:9999;margin:0}.app-frame.moving{--go:.56s cubic-bezier(.55,0,.12,1);transition:left var(--go),top var(--go),width var(--go),height var(--go);will-change:left,top,width,height}.app-frame.moving iframe{pointer-events:none}.veil{position:fixed;inset:0;z-index:9998;background:rgba(8,8,10,.8);opacity:0;pointer-events:none;transition:opacity .5s}.veil.on{opacity:1;pointer-events:auto;cursor:zoom-out}.frame-slot.empty{border-radius:14px;border:2px dashed var(--border-hi)}.frame-bar{height:42px;padding:0 8px 0 13px;flex-shrink:0;background:var(--surface);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:12.5px;color:var(--muted)}.frame-title{display:inline-flex;align-items:center;gap:8px;color:var(--text);font-weight:600;min-width:0}.frame-title svg{flex-shrink:0}.frame-hint{font-weight:400;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.frame-acts{display:flex;gap:6px;flex-shrink:0}.frame-btn{height:28px;padding:0 11px;border-radius:8px;border:1px solid var(--border);background:var(--surface-2);color:var(--text);font-size:12px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:border-color .15s,background .2s,color .2s}.frame-btn:hover{border-color:var(--brand-line)}.frame-btn svg{width:13px;height:13px}.frame-btn path{transition:transform .3s var(--ease);transform-box:fill-box;transform-origin:50% 50%}.frame-full:hover .ff-a{transform:translate(1.2px,-1.2px)}.frame-full:hover .ff-b{transform:translate(-1.2px,1.2px)}.full .frame-full{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}.full .ff-a,.full .ff-b{transform:rotate(180deg) !important}.app-frame iframe{flex:1;width:100%;border:0;display:block;background:#181818;min-height:0}.sc-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px}.tabs{position:relative;display:flex;gap:2px;min-width:0}.tab{position:relative;height:34px;padding:0 13px;border:0;background:transparent;color:var(--muted);font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap;transition:color .15s}.tab:hover,.tab.active{color:var(--text)}.tab-ink{position:absolute;left:0;top:0;height:34px;width:0;border-radius:9px;background:var(--surface-2);transition:transform .32s var(--ease),width .32s var(--ease)}#liveStatusPill{white-space:nowrap}#liveStatusPill.on{color:var(--ok);font-weight:600}.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:44px;margin-bottom:8px}.metric strong{display:block;font:800 clamp(30px,4vw,46px)/1.05 var(--display);letter-spacing:-.035em;font-variant-numeric:tabular-nums}.metric span{font-size:14px;color:var(--muted)}.bento{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px}.tile{grid-column:span 2;background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:0 22px 22px;overflow:hidden;transition:border-color .25s,transform .35s var(--ease)}.tile:hover{border-color:var(--brand-line)}.t-launch{grid-column:span 4}.tile h3{margin:18px 0 5px;font-size:19px;letter-spacing:-.015em}.tile p{margin:0;font-size:14.5px;color:var(--muted);max-width:58ch;text-wrap:pretty}.scene{position:relative;height:196px;margin:0 -22px;background:var(--band);border-bottom:1px solid var(--border);overflow:hidden}.band .scene{background:var(--bg)}.s-launch{display:flex;flex-direction:column;align-items:center;padding-top:26px}.ln-bar,.ln-rows{width:min(480px,88%)}.ln-bar{display:flex;align-items:center;gap:6px;height:46px;padding:0 12px;background:var(--surface);border:1px solid var(--border-hi);border-radius:12px;box-shadow:0 12px 30px -14px rgba(0,0,0,.5);z-index:1}.ln-bar svg{width:17px;height:17px;color:var(--brand);margin-right:4px}.ln-bar b{font-weight:500;font-size:16px;white-space:pre}.ln-bar i{width:2px;height:20px;background:var(--brand);margin-right:auto;animation:caret 1.05s steps(1) infinite}@keyframes caret{50%{opacity:0}}.ln-rows{padding:8px 4px}.ln-row{display:flex;align-items:center;gap:10px;height:32px;padding:0 10px;border-radius:8px;font-size:13.5px;animation:rowin .3s var(--ease) backwards}.ln-row:first-child{background:var(--accent-soft)}.ln-row u{width:17px;height:17px;border-radius:5px;background:var(--c,var(--border-hi));flex-shrink:0}.ln-row span{margin-left:auto;font-size:12px;color:var(--muted)}.ln-row.big{height:58px;font:800 26px/1 var(--display);letter-spacing:-.02em}@keyframes rowin{from{opacity:0;transform:translateY(8px)}}.s-map i{position:absolute;border-radius:6px;background:var(--c);animation:12s var(--ease) infinite}.s-map i::after{content:"";position:absolute;inset:0;border-radius:6px;background:linear-gradient(140deg,rgba(255,255,255,.14),transparent 60%)}.s-map i:nth-child(1){--c:#3f6fb8;animation-name:m1}.s-map i:nth-child(2){--c:var(--brand);animation-name:m2}.s-map i:nth-child(3){--c:#4b8f86;animation-name:m3}.s-map i:nth-child(4){--c:#6f63b5;animation-name:m4}.s-map i:nth-child(5){--c:#a8804a;animation-name:m5}.s-map i:nth-child(6){--c:#57606f;animation-name:m6}.s-map i:nth-child(7){--c:#7d8797;animation-name:m7}@keyframes m1{0%,28%,100%{inset:14px 52% 14px 14px}36%,61%{inset:14px 66% 14px 14px}69%,94%{inset:14px 38% 76px 14px}}@keyframes m2{0%,28%,100%{inset:14px 14px 104px 50%}36%,61%{inset:14px 26% 58px 36%}69%,94%{inset:14px 14px 14px 64%}}@keyframes m3{0%,28%,100%{inset:96px 28% 14px 50%}36%,61%{inset:14px 14px 110px 76%}69%,94%{inset:124px 62% 14px 14px}}@keyframes m4{0%,28%,100%{inset:96px 14px 62px 74%}36%,61%{inset:90px 14px 58px 76%}69%,94%{inset:124px 38% 46px 40%}}@keyframes m5{0%,28%,100%{inset:138px 13.5% 14px 74%}36%,61%{inset:142px 46% 14px 36%}69%,94%{inset:154px 50% 14px 40%}}@keyframes m6{0%,28%,100%{inset:138px 14px 14px 88%}36%,61%{inset:142px 26% 14px 56%}69%,94%{inset:154px 38% 14px 52%}}@keyframes m7{0%,28%,100%{inset:96px 28% 14px 68%;opacity:0}36%,61%{inset:142px 14px 14px 76%;opacity:1}69%,94%{inset:154px 38% 14px 58%;opacity:0}}.s-look{display:grid;place-items:center}.s-look kbd{position:absolute;bottom:14px;padding:7px 34px;animation:press 5s infinite}@keyframes press{0%,14%,20%,58%,64%,100%{transform:none;border-bottom-width:2px;color:var(--muted)}17%,61%{transform:translateY(2px);border-bottom-width:1px;color:var(--brand-text);border-color:var(--brand-line)}}.lk-file{width:46px;height:58px;margin-top:-34px;border-radius:7px;border:2px solid var(--border-hi);background:var(--surface);padding:20px 8px 0;animation:lkf 5s infinite}.lk-file u{display:block;height:3px;margin-bottom:5px;border-radius:2px;background:var(--border-hi)}.lk-card{position:absolute;top:16px;width:186px;height:124px;border-radius:12px;overflow:hidden;border:2px solid var(--brand);box-shadow:0 16px 36px -14px rgba(0,0,0,.6);animation:lkc 5s var(--ease) infinite}.lk-card svg{width:100%;height:100%;display:block}@keyframes lkc{0%,17%,72%,100%{transform:scale(.24);opacity:0}27%,61%{transform:none;opacity:1}}@keyframes lkf{0%,17%,70%,100%{opacity:1}25%,61%{opacity:0}}.s-storm i{position:absolute;left:var(--x);top:-8px;width:5px;height:11px;border-radius:3px;background:var(--accent);opacity:.75;animation:fall var(--d) var(--w) linear infinite}@keyframes fall{0%{transform:translate(0,0)}58%{transform:translate(0,92px);opacity:.75}74%,100%{transform:translate(var(--tx),126px);opacity:0}}.s-storm b{position:absolute;left:50%;bottom:44px;width:132px;margin-left:-66px;height:12px;border-radius:9px;background:var(--surface-2);overflow:hidden}.s-storm b::after{content:"";position:absolute;inset:0;border-radius:9px;background:var(--brand);transform-origin:0 50%;animation:batch 2.6s ease-in infinite}@keyframes batch{0%{transform:scaleX(0)}82%{transform:none;opacity:1}100%{transform:none;opacity:0}}.s-storm span{position:absolute;left:0;right:0;bottom:16px;text-align:center;font-size:12px;color:var(--muted)}.s-clut{display:flex;flex-direction:column;align-items:center;padding-top:14px;font-size:13px}.cl-sw{display:inline-flex;align-items:center;gap:8px;color:var(--muted);font-size:12.5px}.cl-sw i{position:relative;width:32px;height:18px;border-radius:99px;animation:swbg 6s infinite}.cl-sw i::after{content:"";position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:#fff;animation:swk 6s var(--ease) infinite}@keyframes swbg{0%,22%,88%,100%{background:var(--border-hi)}27%,84%{background:var(--brand)}}@keyframes swk{0%,22%,88%,100%{transform:none}27%,84%{transform:translateX(14px)}}.s-clut ul{list-style:none;margin:8px 0 0;padding:0;width:72%}.s-clut li{height:28px;display:flex;align-items:center;padding-left:26px;position:relative;overflow:hidden}.s-clut li::before{content:"";position:absolute;left:2px;width:15px;height:11px;border-radius:3px;background:#e2b453}.s-clut .x{color:var(--no);animation:gone 6s var(--ease) infinite}@keyframes gone{0%,27%,88%,100%{height:28px;opacity:1;transform:none}34%,82%{height:0;opacity:0;transform:translateX(-18px)}}.js [data-live]:not(.live) *,.js [data-live]:not(.live) *::after{animation-play-state:paused}.bench-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.bench-card{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:20px}.bench-card h3{margin:0 0 3px;font-size:17px}.bench-note{font-size:13px;color:var(--muted);margin:0 0 18px}.bar-row{margin-bottom:14px}.bar-lbl{display:flex;justify-content:space-between;font-size:13.5px;margin-bottom:6px;gap:10px}.bar-lbl strong{font-weight:600}.bar-lbl span{color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}.bar-track{height:10px;border-radius:99px;background:var(--surface-2);overflow:hidden}.bar-fill{height:100%;width:var(--w);border-radius:99px;background:var(--border-hi)}.bar-fill.t1f{background:var(--brand)}.race-peek{display:none}.js .race{display:grid;grid-template-columns:330px minmax(0,1fr);gap:18px;align-items:stretch}.race-tabs{display:flex;flex-direction:column;gap:2px}.race-tab{position:relative;text-align:left;border:0;background:transparent;padding:11px 16px;border-radius:12px;cursor:pointer;font-size:14px;color:var(--muted);display:flex;justify-content:space-between;gap:12px;align-items:baseline;transition:background .2s,color .2s;overflow:hidden}.race-tab b{font:800 16px/1.3 var(--display);white-space:nowrap}.race-tab:hover{color:var(--text)}.race-tab[aria-selected="true"]{background:var(--surface);color:var(--text)}.race-tab[aria-selected="true"] b{color:var(--brand-text)}.race-tab::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:100%;background:var(--brand);transform:scaleX(0);transform-origin:0 50%}.race.auto .race-tab[aria-selected="true"]::after{animation:tick 6s linear forwards}@keyframes tick{to{transform:none}}.js .bench-grid{display:grid;grid-template-columns:1fr;position:relative}.js .bench-card{grid-area:1 / 1;padding:30px 32px 22px;visibility:hidden;opacity:0;transition:opacity .3s,visibility 0s .3s}.js .bench-card.on{visibility:visible;opacity:1;transition:opacity .3s}.js .bench-card{display:flex;flex-direction:column}.js .bench-card h3{font-size:24px;letter-spacing:-.02em}.js .bench-card .bench-note{font-size:14px}.js .bar-row{flex:0 1 84px}.js .bar-track{height:16px}.js .bar-fill{width:0}.js .on .bar-fill{width:var(--w);transition:width calc(.35s + var(--t,1) * 1.5s) cubic-bezier(.3,.1,.3,1)}.js .race-peek{display:block;position:absolute;right:34px;top:-107px;width:104px}.cmp-wrap{border:1px solid var(--border);border-radius:18px;background:var(--surface);overflow-x:auto}table.cmp{width:100%;border-collapse:collapse;min-width:900px;font-size:13.5px}table.cmp th,table.cmp td{padding:12px 10px;border-bottom:1px solid var(--border);text-align:center;transition:background .12s}table.cmp tbody tr:last-child td{border-bottom:0}table.cmp th:first-child,table.cmp td:first-child{text-align:left;font-weight:500;padding-left:20px;width:25%}table.cmp thead th{font:700 13px/1.3 var(--display);white-space:nowrap}table.cmp tbody tr:hover td{background:var(--surface-2)}table.cmp .t1f-col,table.cmp tbody tr:hover td.t1f-col{background:var(--brand-soft)}table.cmp thead th.t1f-col{color:var(--brand-text);box-shadow:inset 0 3px var(--brand)}.mk{width:17px;height:17px;vertical-align:-3px}.mk-yes{color:var(--muted)}.t1f-col .mk-yes{color:var(--brand-text)}.t1f-col .mk path{stroke-dasharray:16}.js [data-reveal]:not(.in) .t1f-col .mk path{stroke-dashoffset:16}.js .in .t1f-col .mk path{transition:stroke-dashoffset .4s calc(.2s + var(--i,0) * 45ms) ease-out}.mk-mid{color:var(--warn);font-size:12px;font-weight:600}.mk-no{color:var(--no);font-size:12.5px}.cmp-foot{font-size:13px;color:var(--muted);margin:14px 0 0}.cmp-scroll-hint{display:none}.vs-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}.vs-links a{padding:8px 14px;border-radius:99px;border:1px solid var(--border);font-size:13.5px;transition:border-color .15s,background .15s}.vs-links a:hover{border-color:var(--brand-line);background:var(--brand-soft)}.api-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 56px;align-items:center}.setup{margin:26px 0 22px}.setup-tabs{display:flex;gap:4px;margin-bottom:8px}.setup-tabs button{border:0;background:transparent;color:var(--muted);font-size:13.5px;font-weight:600;padding:6px 12px;border-radius:8px;cursor:pointer;transition:background .2s,color .2s}.setup-tabs button:hover,.setup-tabs .on{color:var(--text)}.setup-tabs .on{background:var(--surface-2)}.cmd{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left;padding:13px 14px;border-radius:12px;border:1px solid var(--border-hi);background:var(--bg);cursor:pointer;transition:border-color .15s}.cmd:hover{border-color:var(--brand-line)}.cmd code{background:none;padding:0;font-size:13px;color:var(--text);overflow-wrap:anywhere}.cmd b{color:var(--brand-text);display:inline-block}.cmd b.swap{animation:rowin .3s var(--ease)}.cp{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--muted);flex-shrink:0}.cp svg{width:14px;height:14px}.cp em{font-style:normal}.copied .cp,.copied>span{color:var(--ok) !important}.facts{margin:0;padding:0;list-style:none;color:var(--muted);font-size:14.5px}.facts li{padding-left:18px;position:relative;margin-bottom:8px}.facts li::before{content:"";position:absolute;left:0;top:.62em;width:7px;height:7px;border-radius:2px;background:var(--brand)}.term{border-radius:16px;border:1px solid var(--border-hi);background:#101013;color:#eceae6;box-shadow:var(--shadow);overflow:hidden;font-size:14px}.term-bar{display:flex;align-items:center;gap:6px;padding:12px 14px;border-bottom:1px solid #26262c}.term-bar i{width:10px;height:10px;border-radius:50%;background:#34343c}.term-bar span{margin-left:auto;font-size:12px;color:#8d8f99}.term-body{padding:18px 18px 20px;display:flex;flex-direction:column;gap:10px}.term p{margin:0}.term .u{align-self:flex-end;background:#2b2b33;padding:8px 13px;border-radius:14px 14px 4px 14px}.term .a{line-height:1.55}.term code{background:#24242b;color:#8fbcff}.term .c{font:12.5px/1.5 ui-monospace,"Cascadia Mono",Consolas,monospace;color:#9a9ca6;padding-left:14px;border-left:2px solid var(--brand)}.term .c b{color:#ff9a6b;font-weight:600}.js .term p{opacity:0;transform:translateY(8px)}.js .term p.say{opacity:1;transform:none;transition:opacity .35s,transform .45s var(--ease)}.ep-row{grid-column:1 / -1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.ep,.fchip{display:flex;flex-direction:column;align-items:flex-start;gap:5px;text-align:left;padding:14px 16px;border-radius:14px;border:1px solid var(--border);background:var(--surface);cursor:pointer;transition:border-color .15s,transform .25s var(--ease)}.ep:hover,.fchip:hover{border-color:var(--brand-line);transform:translateY(-2px)}.ep code,.fchip code{background:none;padding:0;font-size:13px;overflow-wrap:anywhere}.ep span,.fchip span{font-size:13px;color:var(--muted)}.chips{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.fchip code{font-size:15.5px;color:var(--text)}.fchip:hover code{color:var(--brand-text)}.dl-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.dl-card{position:relative;display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:22px;transition:border-color .25s}.dl-card.mine{grid-column:1 / -1;order:-1;border-color:var(--brand-line);padding:28px 230px 28px 28px;background:linear-gradient(100deg,var(--surface) 55%,var(--brand-soft)),var(--surface)}.dl-card.mine h3{font-size:26px}.dl-card.mine .dl-btns{flex-direction:row;flex-wrap:wrap}.dl-card.mine .dl-row .btn,.dl-card.mine .btn{flex:0 0 auto;height:44px;font-size:14.5px;border-radius:11px;padding:0 18px}.dl-peek{position:absolute;right:54px;bottom:-7px;width:142px}.dl-head{display:flex;align-items:center;gap:13px;margin-bottom:12px}.dl-os-ico{width:42px;height:42px;border-radius:12px;display:inline-flex;align-items:center;justify-content:center;background:var(--surface-2);flex-shrink:0}.mine .dl-os-ico{background:var(--brand);color:var(--brand-ink)}.dl-card h3{margin:0;font-size:19px;line-height:1.2}.dl-subtxt{font-size:13px;color:var(--muted)}.dl-card p{margin:0 0 18px;font-size:14.5px;color:var(--muted);flex:1;max-width:62ch}.dl-btns{display:flex;flex-direction:column;gap:8px}.dl-row{display:flex;flex-wrap:wrap;gap:8px}.dl-row .btn{flex:1}.btn-primary{border-color:var(--border-hi);background:var(--surface-2)}.mine .btn-primary{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}.mine .btn-primary:hover{background:var(--brand-hi)}.faq-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:48px;align-items:start}.faq-head{position:sticky;top:100px}.faq{interpolate-size:allow-keywords}.faq details{border-bottom:1px solid var(--border)}.faq details:first-child{border-top:1px solid var(--border)}.faq summary{list-style:none;cursor:pointer;padding:17px 40px 17px 0;position:relative;font:700 17px/1.35 var(--display);letter-spacing:-.01em}.faq summary::-webkit-details-marker{display:none}.faq summary::before,.faq summary::after{content:"";position:absolute;right:8px;top:50%;width:14px;height:2px;border-radius:2px;background:var(--brand);transition:transform .3s var(--ease)}.faq summary::after{transform:rotate(90deg)}.faq [open] summary::after{transform:none}.faq details::details-content{height:0;overflow:clip;transition:height .35s var(--ease),content-visibility .35s allow-discrete}.faq details[open]::details-content{height:auto}.faq details p{margin:0;padding:0 40px 20px 0;color:var(--muted);text-wrap:pretty}.closing{padding:20px 0 0;overflow:hidden}blockquote.studio-note{margin:0 0 90px;max-width:760px}blockquote.studio-note p{margin:0 0 8px;font-size:18px;line-height:1.5;text-wrap:pretty}blockquote.studio-note cite{font-style:normal;font-size:13.5px;color:var(--muted)}.last{text-align:center}.last h2{font-size:clamp(34px,6vw,68px);margin-bottom:22px}.last-peek{width:210px;height:128px;margin:34px auto 0;overflow:hidden;position:relative}.last-peek .peek{position:absolute;top:0;left:0;transition:transform .9s .25s var(--spring)}.js .last-peek:not(.up) .peek{transform:translateY(100%)}.last-peek .pk-legs{display:none}footer{position:relative;z-index:1;border-top:1px solid var(--border);background:var(--band);padding:28px 0;color:var(--muted);font-size:13.5px}.foot{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px}.foot-links{display:flex;flex-wrap:wrap;gap:8px 18px}.foot-links a{transition:color .15s}.foot-links a:hover{color:var(--brand-text)}.js [data-reveal]{opacity:0;transform:translateY(22px)}.js [data-reveal].in{opacity:1;transform:none;transition:opacity .6s calc(var(--n,0) * 70ms) ease-out,transform .8s calc(var(--n,0) * 70ms) var(--ease),border-color .25s}@media (max-width:1000px){.bento{grid-template-columns:repeat(2,minmax(0,1fr))}.tile{grid-column:span 1}.t-launch{grid-column:1 / -1}.js .race{grid-template-columns:1fr}.race-tabs{flex-direction:row;overflow-x:auto;scrollbar-width:none;margin:0 -24px;padding:0 24px}.race-tab{flex-direction:column;flex-shrink:0;gap:0;max-width:200px}.js .race-peek{display:none}.api-grid,.faq-grid{grid-template-columns:1fr;gap:30px}.faq-head{position:static}.ep-row,.chips{grid-template-columns:repeat(2,minmax(0,1fr))}.dl-grid{grid-template-columns:1fr}.nav-links{display:none}}@media (max-width:720px){.wrap{padding:0 16px}.nav{height:56px;gap:8px}.nav-actions{gap:4px}@media (max-width:520px){header .nav-actions a.icon-btn{display:none}.brand{font-size:15px;gap:7px}#navCta{padding:0 10px;font-size:12.5px}}section{padding:60px 0}.hero{padding:56px 0 0;margin-top:-57px}.hero-in{grid-template-columns:1fr;gap:0}.hero-copy{padding:34px 0 6px}#field{-webkit-mask-image:linear-gradient(transparent 45%,#000 75%,transparent);mask-image:linear-gradient(transparent 45%,#000 75%,transparent)}.sub{font-size:16.5px;margin-bottom:22px}.cta-row{flex-direction:column}#heroPhone{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}#heroDl{background:var(--surface);border-color:var(--border-hi);color:var(--text)}#heroPhone{order:-1}.hero-peek{width:168px;margin-top:4px;margin-bottom:-5px;justify-self:end;margin-right:14px}.hero .os-row,#liveStatusPill,.frame-hint{display:none}.frame-slot{height:480px}.tabs{overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:0 16px}.metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.bento{grid-template-columns:1fr}.tile{padding:0 18px 20px}.scene{margin:0 -18px}.js .bench-card{padding:20px 18px 10px}.js .bench-card h3{font-size:20px}.bar-lbl{font-size:13px}.race-tabs{margin:0 -16px;padding:0 16px}.cmp-scroll-hint{display:block;font-size:13px;color:var(--muted);margin:0 0 8px}.ep-row{grid-template-columns:1fr}.fchip{padding:12px}.fchip code{font-size:13.5px}.dl-card.mine{padding:22px 20px 118px}.dl-card.mine .dl-btns .btn{flex:1 1 auto}.dl-card.mine .dl-row{width:100%}.dl-peek{width:96px;right:22px}.last-peek{width:170px;height:104px}blockquote.studio-note{margin-bottom:60px}}@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none !important;transition-duration:.01ms !important;transition-delay:0s !important}.js [data-reveal],.js .term p{opacity:1;transform:none}.s-map i:nth-child(1){inset:14px 52% 14px 14px}.s-map i:nth-child(2){inset:14px 14px 104px 50%}.s-map i:nth-child(3){inset:96px 28% 14px 50%}.s-map i:nth-child(4){inset:96px 14px 62px 74%}.s-map i:nth-child(5){inset:138px 14px 14px 74%}.s-storm i{display:none}.lk-file{opacity:0}.s-clut .x{display:none}.cl-sw i{background:var(--brand)}.cl-sw i::after{transform:translateX(14px)}}</style>
 </head>
 <body>
-<header>
+<div class="progress" aria-hidden="true"></div>
+<header id="top">
   <div class="wrap nav">
     <a class="brand" href="/">
       <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
-        <rect x="2" y="2" width="60" height="60" rx="14" fill="#141417" stroke="#2e2e36" stroke-width="3"/>
-        <circle cx="28" cy="27" r="13.5" stroke="#4a90f5" stroke-width="5.5"/>
-        <path d="M38.2 37.8L49.5 49.1" stroke="#4a90f5" stroke-width="5.5" stroke-linecap="round"/>
+        <rect width="64" height="64" rx="15" fill="#1b1d25"/>
+        <path d="M18.92 7H31.4V56.92H17.36V24.16L8 28.84V16.36Z" fill="#fff"/>
+        <path d="M47 46l6 6" stroke="#1b1d25" stroke-width="13.5" stroke-linecap="round"/>
+        <circle cx="39.5" cy="39" r="18.5" fill="#1b1d25"/>
+        <path d="M48 47.5l6.5 6.5" stroke="#ff5a1f" stroke-width="8.5" stroke-linecap="round"/>
+        <circle cx="39.5" cy="39" r="11.5" stroke="#ff5a1f" stroke-width="7.5"/>
+        <rect x="1.25" y="1.25" width="61.5" height="61.5" rx="13.8" stroke="#4a4f60" stroke-width="2.5"/>
       </svg>
       ThatOneFile
     </a>
-    <nav class="nav-links">
-      <a href="#compare">Compare</a>
+    <nav class="nav-links" id="navLinks">
       <a href="#features">Features</a>
-      <a href="#api">API &amp; MCP</a>
-      <a href="#syntax">Syntax</a>
+      <a href="#versus">Compare</a>
+      <a href="#api">AI &amp; API</a>
       <a href="#download">Downloads</a>
+      <i class="nav-ink" aria-hidden="true"></i>
     </nav>
     <div class="nav-actions">
-      <a class="icon-btn" href="https://github.com/LunarWerxs/ThatOneFile" target="_blank" rel="noopener" title="GitHub" aria-label="GitHub">
+      <a class="icon-btn" href="https://github.com/LunarWerxs/ThatOneFile" target="_blank" rel="noopener" title="Source" aria-label="Source">
         <svg class="ico" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55 0-.27-.01-1.17-.02-2.12-3.2.69-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.11 3.04.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.79-.01 3.17 0 .31.21.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
       </a>
       <button class="icon-btn" id="themeBtn" title="Toggle Dark/Light" aria-label="Toggle theme">
-        <svg class="ico" id="themeIco" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        <svg class="ico" id="themeIco" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/></svg>
       </button>
-      <a class="btn btn-primary btn-sm" id="navCta" href="#download">Download</a>
+      <a class="btn btn-brand btn-sm" id="navCta" href="#download">Download</a>
+      <span style="display:inline-flex;align-items:center;gap:2px;flex-shrink:0"><lunarwerx-apps current="thatonefile"></lunarwerx-apps><lunarwerx-signin></lunarwerx-signin></span>
     </div>
   </div>
 </header>
 
 <main>
-  <section class="hero" style="border-top:0">
-    <div class="wrap">
-      <div class="kicker"><span class="kicker-dot"></span>v1.1.0 &middot; Windows, macOS, Linux &amp; Mobile &middot; Free</div>
-      <h1>Find any file. Instantly.</h1>
-      <p class="sub">Native Rust file search, built-in Spotlight launcher, disk analyzer, and Spacebar QuickLook in 2.91 MB. Fast to index, quiet during heavy builds.</p>
-      <div class="cta-row">
-        <a class="btn btn-primary btn-lg" id="heroDl" href="https://github.com/LunarWerxs/ThatOneFile/releases/download/v1.1.0/ThatOneFile-Setup-1.1.0.exe">
-          <svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.5l7.5-1.1v7.2H3V5.5zm8.7-1.3L21 2.8v8.8h-9.3V4.2zM3 12.8h7.5v7.1L3 18.8v-6zm8.7 0H21v8.4l-9.3-1.3v-7.1z"/></svg>
-          Download for Windows (v1.1.0)
-        </a>
-        <a class="btn btn-lg" id="heroPhone" href="/search/">Try Live in Browser</a>
-      </div>
-      <div class="os-row">
+  <section class="hero" id="hero">
+    <canvas id="field" aria-hidden="true"></canvas>
+    <div class="wrap hero-in">
+      <div class="hero-copy">
+        <p class="kicker"><span class="kicker-dot"></span>v1.2.4 &middot; Free for personal use</p>
+        <h1>Find <span class="one">that one<svg viewBox="0 0 300 18" preserveAspectRatio="none" aria-hidden="true"><path d="M4 12C70 4 180 3 296 9" pathLength="1"/></svg></span> file.</h1>
+        <p class="sub">Every file on every drive, searched as you type. Plus a launcher, a disk map and instant previews, all in one 3.45 MB app.</p>
+        <div class="cta-row">
+          <a class="btn btn-brand btn-lg" id="heroDl" href="https://github.com/LunarWerxs/ThatOneFile/releases/download/v1.2.4/ThatOneFile-Setup-1.2.4.exe">
+            <svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.5l7.5-1.1v7.2H3V5.5zm8.7-1.3L21 2.8v8.8h-9.3V4.2zM3 12.8h7.5v7.1L3 18.8v-6zm8.7 0H21v8.4l-9.3-1.3v-7.1z"/></svg>
+            <span>Download for Windows</span>
+          </a>
+          <a class="btn btn-lg" id="heroPhone" href="/search/">Try It Live</a>
+        </div>
+        <div class="os-row">
         <a class="os-pill" data-os="win" href="#download-win">
           <svg class="ico-sm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.5l7.5-1.1v7.2H3V5.5zm8.7-1.3L21 2.8v8.8h-9.3V4.2zM3 12.8h7.5v7.1L3 18.8v-6zm8.7 0H21v8.4l-9.3-1.3v-7.1z"/></svg>
           Windows
@@ -401,106 +119,198 @@
           Linux
         </a>
       </div>
-      <div class="metrics">
-        <div class="metric"><strong>18.7M+</strong><span>Files indexed live</span></div>
-        <div class="metric"><strong>0.55 s</strong><span>Warm boot + USN delta</span></div>
-        <div class="metric"><strong>2.91 MB</strong><span>Release binary</span></div>
-        <div class="metric"><strong>0.52 s</strong><span>47.4 TB treemap</span></div>
       </div>
+      <div class="hero-peek" id="heroPeek"><svg class="peek" viewBox="0 0 200 212" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<ellipse class="pk-shadow" cx="98" cy="205" rx="46" ry="5" fill="#000" opacity=".28"/>
+<g class="pk-all">
+<g class="pk-legs"><path d="M80 160v35h-9" stroke="#15171e" stroke-width="17"/><path d="M80 160v35h-9" stroke="#ff6a2b" stroke-width="8.5"/><path d="M116 160v35h9" stroke="#15171e" stroke-width="17"/><path d="M116 160v35h9" stroke="#ff6a2b" stroke-width="8.5"/></g>
+<g class="pk-wave"><path d="M46 116C30 114 20 100 19 80" stroke="#15171e" stroke-width="17"/><path d="M46 116C30 114 20 100 19 80" stroke="#ff6a2b" stroke-width="8.5"/></g>
+<path d="M60 16h52l38 38v98a14 14 0 0 1-14 14H60a14 14 0 0 1-14-14V30a14 14 0 0 1 14-14Z" fill="#fffaf4" stroke="#15171e" stroke-width="6.5"/>
+<path d="M112 16l38 38h-26a12 12 0 0 1-12-12Z" fill="#ffb48f" stroke="#15171e" stroke-width="6.5"/>
+<path d="M62 137h44M62 149h26" stroke="#dcd6d0" stroke-width="5"/>
+<g class="pk-eye"><ellipse cx="69" cy="84" rx="8.5" ry="12" fill="#15171e"/><circle class="pk-look" cx="71.5" cy="79.5" r="3.2" fill="#fff"/></g>
+<path class="pk-mouth" d="M73 112q8 8 16 1" stroke="#15171e" stroke-width="4.5"/>
+<ellipse cx="60" cy="105" rx="6.5" ry="4" fill="#ff6a2b" opacity=".32"/>
+<g class="pk-glass">
+<path d="M148 146C160 150 168 146 165 137" stroke="#15171e" stroke-width="17"/><path d="M148 146C160 150 168 146 165 137" stroke="#ff6a2b" stroke-width="8.5"/>
+<path d="M139 107l25 25" stroke="#15171e" stroke-width="21"/><path d="M139 107l25 25" stroke="#ff5a1f" stroke-width="12"/>
+<circle cx="160" cy="132" r="9.5" fill="#ff8a55" stroke="#15171e" stroke-width="4.5"/>
+<circle cx="118" cy="86" r="29" fill="#fff" stroke="#15171e" stroke-width="18"/>
+<circle cx="118" cy="86" r="29" fill="#fff" stroke="#ff5a1f" stroke-width="9.5"/>
+<g class="pk-eye"><g class="pk-look"><ellipse cx="118" cy="86" rx="13" ry="17.5" fill="#15171e"/><circle cx="122.5" cy="79" r="5" fill="#fff"/><circle cx="114" cy="93" r="2.4" fill="#fff"/></g></g>
+<path d="M98 74a23 23 0 0 1 9-9" stroke="#ffd9c7" stroke-width="4"/>
+</g>
+</g>
+</svg></div>
     </div>
   </section>
 
-  <!-- Live Interactive Showcase (single Fullscreen button inside frame bar) -->
-  <div class="wrap showcase">
+  <div class="wrap showcase" id="demo">
+    <div class="frame-slot" id="frameSlot">
+    <div class="app-frame" id="appFrame">
+      <div class="frame-bar">
+        <div class="frame-title">
+          <svg width="15" height="15" viewBox="0 0 64 64" fill="none"><rect width="64" height="64" rx="15" fill="#1b1d25"/><path d="M18.92 7H31.4V56.92H17.36V24.16L8 28.84V16.36Z" fill="#fff"/><path d="M47 46l6 6" stroke="#1b1d25" stroke-width="13.5" stroke-linecap="round"/><circle cx="39.5" cy="39" r="18.5" fill="#1b1d25"/><path d="M48 47.5l6.5 6.5" stroke="#ff5a1f" stroke-width="8.5" stroke-linecap="round"/><circle cx="39.5" cy="39" r="11.5" stroke="#ff5a1f" stroke-width="7.5"/><rect x="1.25" y="1.25" width="61.5" height="61.5" rx="13.8" stroke="#4a4f60" stroke-width="2.5"/></svg>
+          <span>ThatOneFile</span>
+          <span class="frame-hint" id="frameHint">live demo</span>
+        </div>
+        <div class="frame-acts">
+          <button class="frame-btn" id="btnPickFolder" type="button" title="Scan files directly in your browser">Scan My Files</button>
+          <button class="frame-btn frame-full" id="btnFrameFull" type="button" aria-expanded="false"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="ff-a" d="M9.5 6.5L13.5 2.5M10 2.5h3.5V6"/><path class="ff-b" d="M6.5 9.5L2.5 13.5M6 13.5H2.5V10"/></svg><span>Full Screen</span></button>
+        </div>
+      </div>
+      <iframe id="liveApp" src="search/?embed=1&theme=dark&preview=1" title="ThatOneFile Live Interactive Search" allow="clipboard-write"></iframe>
+    </div>
+    </div>
     <div class="sc-toolbar">
-      <div class="tabs" role="tablist" aria-label="Interactive preview modes">
+      <div class="tabs" role="group" aria-label="Interactive preview modes">
+        <i class="tab-ink" aria-hidden="true"></i>
         <button class="tab active" data-mode="dark">Dark Mode</button>
         <button class="tab" data-mode="light">Light Mode</button>
         <button class="tab" data-mode="oled">OLED</button>
         <button class="tab" data-mode="grid">Grid View</button>
         <button class="tab" data-mode="split">Disk Usage</button>
         <button class="tab" data-mode="wiztree">Space Map</button>
+        <button class="tab" data-mode="settings">Settings</button>
       </div>
-      <span id="liveStatusPill" class="os-pill" title="If ThatOneFile is running locally on 127.0.0.1:17420 it connects automatically; otherwise browsers sandbox full drives so you can pick a folder below.">Demo Dataset</span>
-    </div>
-
-    <div class="app-frame" id="appFrame">
-      <div class="frame-bar">
-        <div class="frame-title">
-          <svg width="15" height="15" viewBox="0 0 64 64" fill="none"><rect x="2" y="2" width="60" height="60" rx="14" fill="#141417" stroke="#2e2e36" stroke-width="3"/><circle cx="28" cy="27" r="13.5" stroke="#4a90f5" stroke-width="5.5"/><path d="M38.2 37.8L49.5 49.1" stroke="#4a90f5" stroke-width="5.5" stroke-linecap="round"/></svg>
-          <span>ThatOneFile</span>
-          <span class="frame-hint" id="frameHint">- live demo (auto-connects locally, or scan files in browser)</span>
-        </div>
-        <div style="display:flex;align-items:center;gap:6px">
-          <a class="frame-btn mob-open-app" href="/search/">Open Full App →</a>
-          <button class="frame-btn" id="btnPickFolder" type="button" title="Scan files directly in your browser">Scan Files</button>
-          <button class="frame-btn" id="btnFrameFull" type="button">⤢ Fullscreen</button>
-        </div>
-      </div>
-      <iframe id="liveApp" src="search/?embed=1&theme=dark&preview=1" title="ThatOneFile Live Interactive Search" allow="clipboard-write"></iframe>
+      <span id="liveStatusPill" class="os-pill" title="If ThatOneFile is running on this PC, the demo connects to it automatically.">Sample files</span>
     </div>
   </div>
 
-  <!-- Benchmarks & Expanded Competitor Comparison -->
-  <section id="compare">
-    <div class="wrap">
-      <div class="eyebrow">Benchmarks &amp; Comparison</div>
-      <h2>Where it actually beats the field.</h2>
-      <p class="sec-sub">Measured live on <strong>MPC-HELL</strong> (Windows 11, <strong>18,713,054 files</strong>, <strong>47.4 TB</strong> across 5 local NTFS + 3 network drives). Competitor binary sizes were measured directly from installed EXEs; non-measured speeds are labeled by architecture instead of guessed.</p>
+  <div class="wrap metrics" data-reveal>
+    <div class="metric"><strong data-count="18.7" data-dec="1" data-suf="M+">18.7M+</strong><span>files indexed live</span></div>
+    <div class="metric"><strong data-count="0.55" data-dec="2" data-suf=" s">0.55 s</strong><span>from restart to searchable</span></div>
+    <div class="metric"><strong data-count="0.52" data-dec="2" data-suf=" s">0.52 s</strong><span>to map 47.4 TB of disks</span></div>
+    <div class="metric"><strong data-count="3.45" data-dec="2" data-suf=" MB">3.45 MB</strong><span>for the whole app</span></div>
+  </div>
 
-      <div class="bench-grid">
+  <section id="features">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <h2>One small app instead of five.</h2>
+        <p class="sec-sub">Search, launch, preview and clean up from the same index, so nothing has to scan your disk twice.</p>
+      </div>
+      <div class="bento">
+        <article class="tile t-launch" data-reveal data-live>
+          <div class="scene s-launch" id="sLaunch" aria-hidden="true">
+            <div class="ln-bar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><b></b><i></i><kbd>Alt</kbd><kbd>Space</kbd></div>
+            <div class="ln-rows"></div>
+          </div>
+          <h3>A launcher on Alt+Space</h3>
+          <p>Files, installed apps, open windows, Windows Settings (<code>$</code>), a calculator and unit conversion. In Open and Save dialogs it jumps straight to the folder you want.</p>
+        </article>
+        <article class="tile t-map" data-reveal data-live>
+          <div class="scene s-map" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <h3>See what fills the disk</h3>
+          <p>A full Space Map treemap, plus charts by folder, extension, age and biggest files.</p>
+        </article>
+        <article class="tile" data-reveal data-live>
+          <div class="scene s-look" aria-hidden="true"><div class="lk-file"><u></u><u></u><u></u></div><div class="lk-card"><svg viewBox="0 0 120 74" preserveAspectRatio="none"><path fill="#24304a" d="M0 0h120v74H0z"/><circle cx="88" cy="22" r="9" fill="#ff8a55"/><path fill="#3b5486" d="M0 58l34-28 26 22 20-14 40 26v10H0z"/><path fill="#16203a" d="M0 66l28-12 34 14 30-12 28 10v8H0z"/></svg></div><kbd>Space</kbd></div>
+          <h3>Press Space to look inside</h3>
+          <p>Images, video, code and text open on the spot. The side pane zooms, pans and shows every detail.</p>
+        </article>
+        <article class="tile" data-reveal data-live>
+          <div class="scene s-storm" id="sStorm" aria-hidden="true"></div>
+          <h3>Calm during heavy builds</h3>
+          <p>It reads the NTFS file table directly and batches live changes, so thousands of writes land as one small update.</p>
+        </article>
+        <article class="tile" data-reveal data-live>
+          <div class="scene s-clut" aria-hidden="true"><div class="cl-sw"><i></i>Hide Clutter</div><ul><li>Projects</li><li class="x">node_modules</li><li>Invoices</li><li class="x">target</li><li>Photos</li></ul></div>
+          <h3>Your files, not the junk</h3>
+          <p>Real projects and apps rank first. One switch hides <code>node_modules</code>, <code>target</code> and temp folders.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="compare" class="band">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <h2>Where it actually beats the field.</h2>
+        <p class="sec-sub">Measured live on <strong>MPC-HELL</strong> (Windows 11, <strong>18,713,054 files</strong>, <strong>47.4 TB</strong> across 5 local NTFS and 3 network drives). Tools we did not time are labeled by how they work instead of guessed.</p>
+      </div>
+      <div class="race" id="race" data-reveal>
+        <div class="race-tabs" id="raceTabs" role="tablist" aria-label="Benchmarks"></div>
+        <div class="bench-grid" id="racePanels">
         <div class="bench-card">
           <h3>Warm boot + live USN delta</h3>
           <p class="bench-note">Time until all 18.7M files are searchable after restart (measured)</p>
-          <div class="bar-row"><div class="bar-lbl"><strong>ThatOneFile (per-drive snap + USN)</strong><span>0.55 s</span></div><div class="bar-track"><div class="bar-fill t1f" style="width:14%"></div></div></div>
-          <div class="bar-row"><div class="bar-lbl"><strong>Everything 1.5 (578 MB single .db)</strong><span>Reloads full DB</span></div><div class="bar-track"><div class="bar-fill warn" style="width:58%"></div></div></div>
-          <div class="bar-row"><div class="bar-lbl"><strong>Windows Search</strong><span>Service + re-crawl</span></div><div class="bar-track"><div class="bar-fill bad" style="width:94%"></div></div></div>
+          <div class="bar-row"><div class="bar-lbl"><strong>ThatOneFile (per-drive snap + USN)</strong><span>0.55 s</span></div><div class="bar-track"><div class="bar-fill t1f" style="--w:14%"></div></div></div>
+          <div class="bar-row"><div class="bar-lbl"><strong>Everything 1.5 (578 MB single .db)</strong><span>Reloads full DB</span></div><div class="bar-track"><div class="bar-fill warn" style="--w:58%"></div></div></div>
+          <div class="bar-row"><div class="bar-lbl"><strong>Windows Search</strong><span>Service + re-crawl</span></div><div class="bar-track"><div class="bar-fill bad" style="--w:94%"></div></div></div>
         </div>
-
         <div class="bench-card">
           <h3>All-drives treemap (47.4 TB, 8 drives)</h3>
           <p class="bench-note">Full disk usage breakdown across every drive (measured)</p>
-          <div class="bar-row"><div class="bar-lbl"><strong>ThatOneFile (from live RAM)</strong><span>0.52 s</span></div><div class="bar-track"><div class="bar-fill t1f" style="width:12%"></div></div></div>
-          <div class="bar-row"><div class="bar-lbl"><strong>WizTree / TreeSize</strong><span>Rescans from disk</span></div><div class="bar-track"><div class="bar-fill warn" style="width:62%"></div></div></div>
-          <div class="bar-row"><div class="bar-lbl"><strong>Everything 1.5</strong><span>No treemap view</span></div><div class="bar-track"><div class="bar-fill bad" style="width:100%"></div></div></div>
+          <div class="bar-row"><div class="bar-lbl"><strong>ThatOneFile (from live RAM)</strong><span>0.52 s</span></div><div class="bar-track"><div class="bar-fill t1f" style="--w:12%"></div></div></div>
+          <div class="bar-row"><div class="bar-lbl"><strong>WizTree / TreeSize</strong><span>Rescans from disk</span></div><div class="bar-track"><div class="bar-fill warn" style="--w:62%"></div></div></div>
+          <div class="bar-row"><div class="bar-lbl"><strong>Everything 1.5</strong><span>No treemap view</span></div><div class="bar-track"><div class="bar-fill bad" style="--w:100%"></div></div></div>
         </div>
-
         <div class="bench-card">
           <h3>Build cache &amp; junk audit (18.7M files)</h3>
           <p class="bench-note">241 GB safe caches + 27 GB junk found across all drives (measured)</p>
-          <div class="bar-row"><div class="bar-lbl"><strong>ThatOneFile (safe caches)</strong><span>0.17 s</span></div><div class="bar-track"><div class="bar-fill t1f" style="width:8%"></div></div></div>
-          <div class="bar-row"><div class="bar-lbl"><strong>ThatOneFile (junk files)</strong><span>0.36 s</span></div><div class="bar-track"><div class="bar-fill t1f" style="width:14%"></div></div></div>
-          <div class="bar-row"><div class="bar-lbl"><strong>Disk-walking cleaners (kondo/BleachBit)</strong><span>Walks filesystem</span></div><div class="bar-track"><div class="bar-fill bad" style="width:92%"></div></div></div>
+          <div class="bar-row"><div class="bar-lbl"><strong>ThatOneFile (safe caches)</strong><span>0.17 s</span></div><div class="bar-track"><div class="bar-fill t1f" style="--w:8%"></div></div></div>
+          <div class="bar-row"><div class="bar-lbl"><strong>ThatOneFile (junk files)</strong><span>0.36 s</span></div><div class="bar-track"><div class="bar-fill t1f" style="--w:14%"></div></div></div>
+          <div class="bar-row"><div class="bar-lbl"><strong>Disk-walking cleaners (kondo/BleachBit)</strong><span>Walks filesystem</span></div><div class="bar-track"><div class="bar-fill bad" style="--w:92%"></div></div></div>
         </div>
-
         <div class="bench-card">
           <h3>Content-hash duplicate finder</h3>
           <p class="bench-note">3-spot SHA-256 + cached fingerprints (217 GB verified, measured)</p>
-          <div class="bar-row"><div class="bar-lbl"><strong>ThatOneFile (warm fp_cache)</strong><span>3.5 s</span></div><div class="bar-track"><div class="bar-fill t1f" style="width:18%"></div></div></div>
-          <div class="bar-row"><div class="bar-lbl"><strong>ThatOneFile (cold 4-thread hash)</strong><span>11.5 s</span></div><div class="bar-track"><div class="bar-fill t1f" style="width:36%"></div></div></div>
-          <div class="bar-row"><div class="bar-lbl"><strong>Czkawka / dupeGuru / AllDup</strong><span>Full disk walk</span></div><div class="bar-track"><div class="bar-fill warn" style="width:88%"></div></div></div>
+          <div class="bar-row"><div class="bar-lbl"><strong>ThatOneFile (warm fp_cache)</strong><span>3.5 s</span></div><div class="bar-track"><div class="bar-fill t1f" style="--w:18%"></div></div></div>
+          <div class="bar-row"><div class="bar-lbl"><strong>ThatOneFile (cold 4-thread hash)</strong><span>11.5 s</span></div><div class="bar-track"><div class="bar-fill t1f" style="--w:36%"></div></div></div>
+          <div class="bar-row"><div class="bar-lbl"><strong>Czkawka / dupeGuru / AllDup</strong><span>Full disk walk</span></div><div class="bar-track"><div class="bar-fill warn" style="--w:88%"></div></div></div>
         </div>
-
         <div class="bench-card">
           <h3>Live search latency (18.7M files)</h3>
           <p class="bench-note">Measured directly against the live HTTP API on MPC-HELL</p>
-          <div class="bar-row"><div class="bar-lbl"><strong>size:&gt;1gb (9,459 hits)</strong><span>13.8 ms</span></div><div class="bar-track"><div class="bar-fill t1f" style="width:12%"></div></div></div>
-          <div class="bar-row"><div class="bar-lbl"><strong>dm:today (571,650 hits)</strong><span>14.1 ms</span></div><div class="bar-track"><div class="bar-fill t1f" style="width:14%"></div></div></div>
-          <div class="bar-row"><div class="bar-lbl"><strong>cargo.toml (6,093 hits)</strong><span>19.1 ms</span></div><div class="bar-track"><div class="bar-fill t1f" style="width:19%"></div></div></div>
-          <div class="bar-row"><div class="bar-lbl"><strong>ext:rs;toml (192,146 hits)</strong><span>187.1 ms</span></div><div class="bar-track"><div class="bar-fill" style="width:52%"></div></div></div>
+          <div class="bar-row"><div class="bar-lbl"><strong>size:&gt;1gb (9,459 hits)</strong><span>13.8 ms</span></div><div class="bar-track"><div class="bar-fill t1f" style="--w:12%"></div></div></div>
+          <div class="bar-row"><div class="bar-lbl"><strong>dm:today (571,650 hits)</strong><span>14.1 ms</span></div><div class="bar-track"><div class="bar-fill t1f" style="--w:14%"></div></div></div>
+          <div class="bar-row"><div class="bar-lbl"><strong>cargo.toml (6,093 hits)</strong><span>19.1 ms</span></div><div class="bar-track"><div class="bar-fill t1f" style="--w:19%"></div></div></div>
+          <div class="bar-row"><div class="bar-lbl"><strong>ext:rs;toml (192,146 hits)</strong><span>187.1 ms</span></div><div class="bar-track"><div class="bar-fill" style="--w:52%"></div></div></div>
         </div>
-
         <div class="bench-card">
           <h3>Installed binary footprint</h3>
           <p class="bench-note">Exact EXE size on disk (log scale · lower is better)</p>
-          <div class="bar-row"><div class="bar-lbl"><strong>ThatOneFile (all-in-one)</strong><span>2.91 MB</span></div><div class="bar-track"><div class="bar-fill t1f" style="width:20%"></div></div></div>
-          <div class="bar-row"><div class="bar-lbl"><strong>Everything 1.5 (search only)</strong><span>4.89 MB</span></div><div class="bar-track"><div class="bar-fill" style="width:30%"></div></div></div>
-          <div class="bar-row"><div class="bar-lbl"><strong>WizTree 4.32</strong><span>10.46 MB</span></div><div class="bar-track"><div class="bar-fill" style="width:45%"></div></div></div>
-          <div class="bar-row"><div class="bar-lbl"><strong>TreeSize 9.9.1</strong><span>73.69 MB</span></div><div class="bar-track"><div class="bar-fill warn" style="width:76%"></div></div></div>
-          <div class="bar-row"><div class="bar-lbl"><strong>PowerToys Suite (approx.)</strong><span>~290 MB</span></div><div class="bar-track"><div class="bar-fill bad" style="width:100%"></div></div></div>
+          <div class="bar-row"><div class="bar-lbl"><strong>ThatOneFile (all-in-one)</strong><span>3.45 MB</span></div><div class="bar-track"><div class="bar-fill t1f" style="--w:20%"></div></div></div>
+          <div class="bar-row"><div class="bar-lbl"><strong>Everything 1.5 (search only)</strong><span>4.89 MB</span></div><div class="bar-track"><div class="bar-fill" style="--w:30%"></div></div></div>
+          <div class="bar-row"><div class="bar-lbl"><strong>WizTree 4.32</strong><span>10.46 MB</span></div><div class="bar-track"><div class="bar-fill" style="--w:45%"></div></div></div>
+          <div class="bar-row"><div class="bar-lbl"><strong>TreeSize 9.9.1</strong><span>73.69 MB</span></div><div class="bar-track"><div class="bar-fill warn" style="--w:76%"></div></div></div>
+          <div class="bar-row"><div class="bar-lbl"><strong>PowerToys Suite (approx.)</strong><span>~290 MB</span></div><div class="bar-track"><div class="bar-fill bad" style="--w:100%"></div></div></div>
+        </div>
+          <div class="race-peek" aria-hidden="true"><svg class="peek" viewBox="0 0 200 212" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<ellipse class="pk-shadow" cx="98" cy="205" rx="46" ry="5" fill="#000" opacity=".28"/>
+<g class="pk-all">
+<g class="pk-legs"><path d="M80 160v35h-9" stroke="#15171e" stroke-width="17"/><path d="M80 160v35h-9" stroke="#ff6a2b" stroke-width="8.5"/><path d="M116 160v35h9" stroke="#15171e" stroke-width="17"/><path d="M116 160v35h9" stroke="#ff6a2b" stroke-width="8.5"/></g>
+<g class="pk-wave"><path d="M46 116C30 114 20 100 19 80" stroke="#15171e" stroke-width="17"/><path d="M46 116C30 114 20 100 19 80" stroke="#ff6a2b" stroke-width="8.5"/></g>
+<path d="M60 16h52l38 38v98a14 14 0 0 1-14 14H60a14 14 0 0 1-14-14V30a14 14 0 0 1 14-14Z" fill="#fffaf4" stroke="#15171e" stroke-width="6.5"/>
+<path d="M112 16l38 38h-26a12 12 0 0 1-12-12Z" fill="#ffb48f" stroke="#15171e" stroke-width="6.5"/>
+<path d="M62 137h44M62 149h26" stroke="#dcd6d0" stroke-width="5"/>
+<g class="pk-eye"><ellipse cx="69" cy="84" rx="8.5" ry="12" fill="#15171e"/><circle class="pk-look" cx="71.5" cy="79.5" r="3.2" fill="#fff"/></g>
+<path class="pk-mouth" d="M73 112q8 8 16 1" stroke="#15171e" stroke-width="4.5"/>
+<ellipse cx="60" cy="105" rx="6.5" ry="4" fill="#ff6a2b" opacity=".32"/>
+<g class="pk-glass">
+<path d="M148 146C160 150 168 146 165 137" stroke="#15171e" stroke-width="17"/><path d="M148 146C160 150 168 146 165 137" stroke="#ff6a2b" stroke-width="8.5"/>
+<path d="M139 107l25 25" stroke="#15171e" stroke-width="21"/><path d="M139 107l25 25" stroke="#ff5a1f" stroke-width="12"/>
+<circle cx="160" cy="132" r="9.5" fill="#ff8a55" stroke="#15171e" stroke-width="4.5"/>
+<circle cx="118" cy="86" r="29" fill="#fff" stroke="#15171e" stroke-width="18"/>
+<circle cx="118" cy="86" r="29" fill="#fff" stroke="#ff5a1f" stroke-width="9.5"/>
+<g class="pk-eye"><g class="pk-look"><ellipse cx="118" cy="86" rx="13" ry="17.5" fill="#15171e"/><circle cx="122.5" cy="79" r="5" fill="#fff"/><circle cx="114" cy="93" r="2.4" fill="#fff"/></g></g>
+<path d="M98 74a23 23 0 0 1 9-9" stroke="#ffd9c7" stroke-width="4"/>
+</g>
+</g>
+</svg></div>
         </div>
       </div>
+    </div>
+  </section>
 
+  <section id="versus">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <h2>Feature by feature.</h2>
+        <p class="sec-sub">What each tool does out of the box.</p>
+      </div>
+      <div data-reveal>
       <div class="cmp-scroll-hint">Swipe table horizontally to compare all tools →</div>
       <div class="cmp-wrap">
         <table class="cmp">
@@ -518,97 +328,83 @@
             </tr>
           </thead>
           <tbody>
-            <tr><td>Direct NTFS MFT indexing</td><td class="t1f-col"><span class="mk-yes">✓</span></td><td><span class="mk-yes">✓</span></td><td><span class="mk-mid">Via engine</span></td><td><span class="mk-mid">Needs Everything</span></td><td><span class="mk-no">-</span></td><td><span class="mk-no">-</span></td><td><span class="mk-yes">✓</span></td><td><span class="mk-no">-</span></td></tr>
-            <tr><td>Storm-proof USN batching</td><td class="t1f-col"><span class="mk-yes">✓</span></td><td><span class="mk-mid">Partial</span></td><td><span class="mk-mid">Partial</span></td><td><span class="mk-no">-</span></td><td><span class="mk-no">-</span></td><td><span class="mk-no">-</span></td><td><span class="mk-no">-</span></td><td><span class="mk-no">-</span></td></tr>
-            <tr><td>Spotlight launcher (hotkey)</td><td class="t1f-col"><span class="mk-yes">✓</span></td><td><span class="mk-no">-</span></td><td><span class="mk-yes">✓</span></td><td><span class="mk-yes">✓</span></td><td><span class="mk-yes">✓</span></td><td><span class="mk-yes">✓</span></td><td><span class="mk-no">-</span></td><td><span class="mk-mid">Start Menu</span></td></tr>
-            <tr><td>Open/Save Dialog Jump</td><td class="t1f-col"><span class="mk-yes">✓</span></td><td><span class="mk-no">-</span></td><td><span class="mk-yes">✓</span></td><td><span class="mk-mid">v2.0+</span></td><td><span class="mk-no">-</span></td><td><span class="mk-no">-</span></td><td><span class="mk-no">-</span></td><td><span class="mk-no">-</span></td></tr>
-            <tr><td>Disk analyzer (Split + Treemap)</td><td class="t1f-col"><span class="mk-yes">✓</span></td><td><span class="mk-no">-</span></td><td><span class="mk-no">-</span></td><td><span class="mk-no">-</span></td><td><span class="mk-no">-</span></td><td><span class="mk-no">-</span></td><td><span class="mk-yes">✓</span></td><td><span class="mk-no">-</span></td></tr>
-            <tr><td>Spacebar QuickLook preview</td><td class="t1f-col"><span class="mk-yes">✓</span></td><td><span class="mk-mid">Plugin</span></td><td><span class="mk-mid">Plugin</span></td><td><span class="mk-mid">Plugin</span></td><td><span class="mk-mid">Basic</span></td><td><span class="mk-mid">Peek</span></td><td><span class="mk-no">-</span></td><td><span class="mk-no">-</span></td></tr>
-            <tr><td>Thumbnail Grid + Masonry</td><td class="t1f-col"><span class="mk-yes">✓</span></td><td><span class="mk-mid">Basic</span></td><td><span class="mk-no">-</span></td><td><span class="mk-no">-</span></td><td><span class="mk-no">-</span></td><td><span class="mk-no">-</span></td><td><span class="mk-no">-</span></td><td><span class="mk-mid">Explorer</span></td></tr>
-            <tr><td>Zoomable Preview Pane + Details</td><td class="t1f-col"><span class="mk-yes">✓</span></td><td><span class="mk-mid">Basic</span></td><td><span class="mk-no">-</span></td><td><span class="mk-no">-</span></td><td><span class="mk-mid">Basic</span></td><td><span class="mk-no">-</span></td><td><span class="mk-no">-</span></td><td><span class="mk-mid">Basic</span></td></tr>
-            <tr><td>Smart Top Picks + Hide Clutter</td><td class="t1f-col"><span class="mk-yes">✓</span></td><td><span class="mk-no">-</span></td><td><span class="mk-mid">Ranking</span></td><td><span class="mk-no">-</span></td><td><span class="mk-no">-</span></td><td><span class="mk-no">-</span></td><td><span class="mk-no">-</span></td><td><span class="mk-no">-</span></td></tr>
-            <tr><td>Built-in Image OCR</td><td class="t1f-col"><span class="mk-yes">✓</span></td><td><span class="mk-no">-</span></td><td><span class="mk-no">-</span></td><td><span class="mk-no">-</span></td><td><span class="mk-no">-</span></td><td><span class="mk-mid">Add-on</span></td><td><span class="mk-no">-</span></td><td><span class="mk-no">-</span></td></tr>
-            <tr><td>CLI + HTTP API + MCP</td><td class="t1f-col"><span class="mk-yes">✓</span></td><td><span class="mk-mid">CLI/SDK</span></td><td><span class="mk-no">-</span></td><td><span class="mk-no">-</span></td><td><span class="mk-no">-</span></td><td><span class="mk-no">-</span></td><td><span class="mk-mid">CLI</span></td><td><span class="mk-no">-</span></td></tr>
-            <tr><td>Windows, macOS &amp; Linux</td><td class="t1f-col"><span class="mk-yes">✓</span></td><td><span class="mk-no">Win only</span></td><td><span class="mk-no">Win only</span></td><td><span class="mk-no">Win only</span></td><td><span class="mk-no">Win only</span></td><td><span class="mk-no">Win only</span></td><td><span class="mk-no">Win only</span></td><td><span class="mk-no">Win only</span></td></tr>
-            <tr><td>Free for personal use</td><td class="t1f-col"><span class="mk-yes">✓</span></td><td><span class="mk-yes">✓</span></td><td><span class="mk-mid">Pro $20</span></td><td><span class="mk-yes">✓</span></td><td><span class="mk-mid">Pro $15</span></td><td><span class="mk-yes">✓</span></td><td><span class="mk-mid">Free</span></td><td><span class="mk-yes">✓</span></td></tr>
+            <tr><td>Direct NTFS MFT indexing</td><td class="t1f-col"><span class="mk-yes"><svg class="mk" viewBox="0 0 16 16" aria-label="Yes" role="img"><path d="M3 8.5l3.400 3.400L13 4.800" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></td><td><span class="mk-yes"><svg class="mk" viewBox="0 0 16 16" aria-label="Yes" role="img"><path d="M3 8.5l3.400 3.400L13 4.800" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></td><td><span class="mk-mid">Via engine</span></td><td><span class="mk-mid">Needs Everything</span></td><td><span class="mk-no">-</span></td><td><span class="mk-no">-</span></td><td><span class="mk-yes"><svg class="mk" viewBox="0 0 16 16" aria-label="Yes" role="img"><path d="M3 8.5l3.400 3.400L13 4.800" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></td><td><span class="mk-no">-</span></td></tr>
+            <tr><td>Storm-proof USN batching</td><td class="t1f-col"><span class="mk-yes"><svg class="mk" viewBox="0 0 16 16" aria-label="Yes" role="img"><path d="M3 8.5l3.400 3.400L13 4.800" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></td><td><span class="mk-mid">Partial</span></td><td><span class="mk-mid">Partial</span></td><td><span class="mk-no">-</span></td><td><span class="mk-no">-</span></td><td><span class="mk-no">-</span></td><td><span class="mk-no">-</span></td><td><span class="mk-no">-</span></td></tr>
+            <tr><td>Spotlight launcher (hotkey)</td><td class="t1f-col"><span class="mk-yes"><svg class="mk" viewBox="0 0 16 16" aria-label="Yes" role="img"><path d="M3 8.5l3.400 3.400L13 4.800" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></td><td><span class="mk-no">-</span></td><td><span class="mk-yes"><svg class="mk" viewBox="0 0 16 16" aria-label="Yes" role="img"><path d="M3 8.5l3.400 3.400L13 4.800" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></td><td><span class="mk-yes"><svg class="mk" viewBox="0 0 16 16" aria-label="Yes" role="img"><path d="M3 8.5l3.400 3.400L13 4.800" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></td><td><span class="mk-yes"><svg class="mk" viewBox="0 0 16 16" aria-label="Yes" role="img"><path d="M3 8.5l3.400 3.400L13 4.800" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></td><td><span class="mk-yes"><svg class="mk" viewBox="0 0 16 16" aria-label="Yes" role="img"><path d="M3 8.5l3.400 3.400L13 4.800" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></td><td><span class="mk-no">-</span></td><td><span class="mk-mid">Start Menu</span></td></tr>
+            <tr><td>Open/Save Dialog Jump</td><td class="t1f-col"><span class="mk-yes"><svg class="mk" viewBox="0 0 16 16" aria-label="Yes" role="img"><path d="M3 8.5l3.400 3.400L13 4.800" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></td><td><span class="mk-no">-</span></td><td><span class="mk-yes"><svg class="mk" viewBox="0 0 16 16" aria-label="Yes" role="img"><path d="M3 8.5l3.400 3.400L13 4.800" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></td><td><span class="mk-mid">v2.0+</span></td><td><span class="mk-no">-</span></td><td><span class="mk-no">-</span></td><td><span class="mk-no">-</span></td><td><span class="mk-no">-</span></td></tr>
+            <tr><td>Disk analyzer (Split + Treemap)</td><td class="t1f-col"><span class="mk-yes"><svg class="mk" viewBox="0 0 16 16" aria-label="Yes" role="img"><path d="M3 8.5l3.400 3.400L13 4.800" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></td><td><span class="mk-no">-</span></td><td><span class="mk-no">-</span></td><td><span class="mk-no">-</span></td><td><span class="mk-no">-</span></td><td><span class="mk-no">-</span></td><td><span class="mk-yes"><svg class="mk" viewBox="0 0 16 16" aria-label="Yes" role="img"><path d="M3 8.5l3.400 3.400L13 4.800" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></td><td><span class="mk-no">-</span></td></tr>
+            <tr><td>Spacebar QuickLook preview</td><td class="t1f-col"><span class="mk-yes"><svg class="mk" viewBox="0 0 16 16" aria-label="Yes" role="img"><path d="M3 8.5l3.400 3.400L13 4.800" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></td><td><span class="mk-mid">Plugin</span></td><td><span class="mk-mid">Plugin</span></td><td><span class="mk-mid">Plugin</span></td><td><span class="mk-mid">Basic</span></td><td><span class="mk-mid">Peek</span></td><td><span class="mk-no">-</span></td><td><span class="mk-no">-</span></td></tr>
+            <tr><td>Thumbnail Grid + Masonry</td><td class="t1f-col"><span class="mk-yes"><svg class="mk" viewBox="0 0 16 16" aria-label="Yes" role="img"><path d="M3 8.5l3.400 3.400L13 4.800" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></td><td><span class="mk-mid">Basic</span></td><td><span class="mk-no">-</span></td><td><span class="mk-no">-</span></td><td><span class="mk-no">-</span></td><td><span class="mk-no">-</span></td><td><span class="mk-no">-</span></td><td><span class="mk-mid">Explorer</span></td></tr>
+            <tr><td>Zoomable Preview Pane + Details</td><td class="t1f-col"><span class="mk-yes"><svg class="mk" viewBox="0 0 16 16" aria-label="Yes" role="img"><path d="M3 8.5l3.400 3.400L13 4.800" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></td><td><span class="mk-mid">Basic</span></td><td><span class="mk-no">-</span></td><td><span class="mk-no">-</span></td><td><span class="mk-mid">Basic</span></td><td><span class="mk-no">-</span></td><td><span class="mk-no">-</span></td><td><span class="mk-mid">Basic</span></td></tr>
+            <tr><td>Smart Top Picks + Hide Clutter</td><td class="t1f-col"><span class="mk-yes"><svg class="mk" viewBox="0 0 16 16" aria-label="Yes" role="img"><path d="M3 8.5l3.400 3.400L13 4.800" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></td><td><span class="mk-no">-</span></td><td><span class="mk-mid">Ranking</span></td><td><span class="mk-no">-</span></td><td><span class="mk-no">-</span></td><td><span class="mk-no">-</span></td><td><span class="mk-no">-</span></td><td><span class="mk-no">-</span></td></tr>
+            <tr><td>Built-in Image OCR</td><td class="t1f-col"><span class="mk-yes"><svg class="mk" viewBox="0 0 16 16" aria-label="Yes" role="img"><path d="M3 8.5l3.400 3.400L13 4.800" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></td><td><span class="mk-no">-</span></td><td><span class="mk-no">-</span></td><td><span class="mk-no">-</span></td><td><span class="mk-no">-</span></td><td><span class="mk-mid">Add-on</span></td><td><span class="mk-no">-</span></td><td><span class="mk-no">-</span></td></tr>
+            <tr><td>CLI + HTTP API + MCP</td><td class="t1f-col"><span class="mk-yes"><svg class="mk" viewBox="0 0 16 16" aria-label="Yes" role="img"><path d="M3 8.5l3.400 3.400L13 4.800" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></td><td><span class="mk-mid">CLI/SDK</span></td><td><span class="mk-no">-</span></td><td><span class="mk-no">-</span></td><td><span class="mk-no">-</span></td><td><span class="mk-no">-</span></td><td><span class="mk-mid">CLI</span></td><td><span class="mk-no">-</span></td></tr>
+            <tr><td>Windows, macOS &amp; Linux</td><td class="t1f-col"><span class="mk-yes"><svg class="mk" viewBox="0 0 16 16" aria-label="Yes" role="img"><path d="M3 8.5l3.400 3.400L13 4.800" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></td><td><span class="mk-no">Win only</span></td><td><span class="mk-no">Win only</span></td><td><span class="mk-no">Win only</span></td><td><span class="mk-no">Win only</span></td><td><span class="mk-no">Win only</span></td><td><span class="mk-no">Win only</span></td><td><span class="mk-no">Win only</span></td></tr>
+            <tr><td>Free for personal use</td><td class="t1f-col"><span class="mk-yes"><svg class="mk" viewBox="0 0 16 16" aria-label="Yes" role="img"><path d="M3 8.5l3.400 3.400L13 4.800" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></td><td><span class="mk-yes"><svg class="mk" viewBox="0 0 16 16" aria-label="Yes" role="img"><path d="M3 8.5l3.400 3.400L13 4.800" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></td><td><span class="mk-mid">Pro $20</span></td><td><span class="mk-yes"><svg class="mk" viewBox="0 0 16 16" aria-label="Yes" role="img"><path d="M3 8.5l3.400 3.400L13 4.800" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></td><td><span class="mk-mid">Pro $15</span></td><td><span class="mk-yes"><svg class="mk" viewBox="0 0 16 16" aria-label="Yes" role="img"><path d="M3 8.5l3.400 3.400L13 4.800" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></td><td><span class="mk-mid">Free</span></td><td><span class="mk-yes"><svg class="mk" viewBox="0 0 16 16" aria-label="Yes" role="img"><path d="M3 8.5l3.400 3.400L13 4.800" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></td></tr>
           </tbody>
         </table>
       </div>
+      </div>
       <p class="cmp-foot">Also compared: <strong>FSearch</strong> (fast Linux-only GTK clone of Everything, no Windows/macOS), <strong>DocFetcher</strong> (Java document content indexer: slow cold index, high RAM), <strong>UltraSearch</strong> (Windows MFT-only, no launcher or disk treemap), and <strong>Raycast for Windows</strong> (polished cloud-leaning launcher without native NTFS MFT or built-in disk analyzer). Benchmark bars use log scale where noted for readability.</p>
-    </div>
-  </section>
-
-  <!-- Concise Feature Highlights -->
-  <section id="features">
-    <div class="wrap">
-      <div class="eyebrow">Highlights</div>
-      <h2>One small app instead of five.</h2>
-      <div class="grid">
-        <div class="card"><h3>Toggleable Spotlight Launcher</h3><p>Press <code>Alt+Space</code> for instant files, installed apps, open windows, Windows Settings (<code>$</code>), calculator, unit conversion, and Dialog Jump.</p></div>
-        <div class="card"><h3>Storm-proof indexing</h3><p>Direct NTFS MFT reads on Windows, parallel walkers on macOS/Linux, and batched live updates so heavy builds stay smooth.</p></div>
-        <div class="card"><h3>Spacebar QuickLook &amp; Preview</h3><p>Press Space to preview images, video, code, or text. Use the side pane to zoom, pan, copy paths, and check full details.</p></div>
-        <div class="card"><h3>Built-in Disk Usage</h3><p>Switch between Split View charts (Pie, Bar, Details, Extensions, Age of Files, Top Files) and a full Space Map treemap.</p></div>
-        <div class="card"><h3>Smart Top Picks &amp; Clutter filter</h3><p>Promotes real project folders and apps over build junk. One toggle hides <code>node_modules</code>, <code>target</code>, and temp folders.</p></div>
-        <div class="card"><h3>Service, CLI, API &amp; MCP</h3><p>Run headless at boot with zero tray icon, query with <code>t1f</code>, or wire AI tools straight to your index via <code>--mcp</code>.</p></div>
+      <div class="vs-links">
+        <a href="/vs/everything/">vs Everything 1.5</a><a href="/vs/wiztree/">vs WizTree &amp; TreeSize</a><a href="/vs/listary/">vs Listary</a><a href="/vs/flow-launcher-powertoys/">vs Flow &amp; PowerToys</a><a href="/vs/czkawka-dupeguru/">vs Czkawka &amp; dupeGuru</a><a href="/vs/">All Comparisons</a>
       </div>
     </div>
   </section>
 
-  <!-- AI, MCP & Local HTTP API -->
-  <section id="api">
-    <div class="wrap">
-      <div class="eyebrow">AI, MCP &amp; Local API</div>
-      <h2>Built for AI agents and scripts out of the box.</h2>
-      <p class="sec-sub">ThatOneFile ships a built-in <strong>29-tool MCP server</strong> (stdio and Streamable HTTP) plus an <strong>OpenAPI 3.1</strong> REST API on <code>127.0.0.1:17420</code>. Give Claude, Cursor, or Antigravity instant visibility into every file, duplicate, bloated folder, and drive health metric on your PC.</p>
-      <div class="grid" style="margin-bottom:18px">
-        <div class="card">
-          <h3>One-Command MCP Setup</h3>
-          <p>Auto-wire into your AI tool in seconds:<br><code>ThatOneFile.exe --install-mcp antigravity</code><br><code>ThatOneFile.exe --install-mcp claude</code><br><code>ThatOneFile.exe --install-mcp cursor</code></p>
+  <section id="api" class="band">
+    <div class="wrap api-grid">
+      <div data-reveal>
+        <h2>Let your AI find it too.</h2>
+        <p class="sec-sub">A built-in <strong>29-tool MCP server</strong> and an <strong>OpenAPI 3.1</strong> API on <code>127.0.0.1:17420</code> let Claude, Cursor or Antigravity ask your index about files, duplicates, bloated folders and drive health.</p>
+        <div class="setup">
+          <div class="setup-tabs" id="setupTabs"><button class="on" data-t="claude">Claude</button><button data-t="cursor">Cursor</button><button data-t="antigravity">Antigravity</button></div>
+          <button class="cmd" id="setupCmd" data-copy="ThatOneFile.exe --install-mcp claude"><code>ThatOneFile.exe --install-mcp <b>claude</b></code><span class="cp"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.6"/><path d="M10.5 3.5v-.4a1.1 1.1 0 0 0-1.1-1.1H3.600a1.1 1.1 0 0 0-1.1 1.1v5.800a1.1 1.1 0 0 0 1.1 1.1h.4"/></svg><em>Copy</em></span></button>
         </div>
-        <div class="card">
-          <h3>Dual Transport: Stdio &amp; HTTP</h3>
-          <p>Connect over stdio with <code>ThatOneFile.exe --mcp</code> or Streamable HTTP at <code>http://127.0.0.1:17420/mcp</code>. Full schema published at <code>/openapi.json</code>.</p>
-        </div>
-        <div class="card">
-          <h3>Safe Diagnostics for AI</h3>
-          <p>Ask your AI to find duplicate folders, Reference&rarr;Target dupes, bloated caches, crash dumps, corrupt file headers, and S.M.A.R.T. drive health - without permanent deletes.</p>
+        <ul class="facts">
+          <li>Works over stdio (<code>--mcp</code>) or Streamable HTTP (<code>/mcp</code>), with the full schema at <code>/openapi.json</code>.</li>
+          <li>Finds duplicates, bloated caches, crash dumps and failing drives without permanent deletes.</li>
+          <li>Runs headless at boot with no tray icon, or from the command line with <code>t1f</code>.</li>
+        </ul>
+      </div>
+      <div class="term" id="term" data-reveal data-live aria-label="Example conversation">
+        <div class="term-bar"><i></i><i></i><i></i><span>example</span></div>
+        <div class="term-body">
+          <p class="u">What is eating my D: drive?</p>
+          <p class="c"><b>t1f_disk_usage</b> path: "D:\"</p>
+          <p class="c"><b>t1f_find_anomalies</b> limit: 5</p>
+          <p class="a">Mostly old build output: 38 GB in three <code>target</code> folders nobody has touched since October. They are safe to rebuild. Want the list?</p>
+          <p class="u">Yes, and check that drive&rsquo;s health.</p>
+          <p class="c"><b>t1f_cleanup_candidates</b> drive: "D"</p>
+          <p class="c"><b>t1f_drive_health</b></p>
         </div>
       </div>
-      <div class="code-grid">
-        <button class="qrow" data-copy="GET http://127.0.0.1:17420/search?q=ext:rs;toml&amp;limit=20"><code>GET /search?q=ext:rs</code><span>Instant search</span></button>
-        <button class="qrow" data-copy="GET http://127.0.0.1:17420/disk/anomalies?limit=25"><code>GET /disk/anomalies</code><span>Find bloat &amp; messes</span></button>
-        <button class="qrow" data-copy="GET http://127.0.0.1:17420/disk/duplicates?min_mb=50&amp;verify=1"><code>GET /disk/duplicates</code><span>Verified dupes</span></button>
-        <button class="qrow" data-copy="GET http://127.0.0.1:17420/disk/drive-health"><code>GET /disk/drive-health</code><span>S.M.A.R.T. health</span></button>
+      <div class="ep-row" data-reveal>
+        <button class="ep" data-copy="GET http://127.0.0.1:17420/search?q=ext:rs;toml&amp;limit=20"><code>GET /search?q=ext:rs</code><span>Instant search</span></button><button class="ep" data-copy="GET http://127.0.0.1:17420/disk/anomalies?limit=25"><code>GET /disk/anomalies</code><span>Find bloat &amp; messes</span></button><button class="ep" data-copy="GET http://127.0.0.1:17420/disk/duplicates?min_mb=50&amp;verify=1"><code>GET /disk/duplicates</code><span>Verified dupes</span></button><button class="ep" data-copy="GET http://127.0.0.1:17420/disk/drive-health"><code>GET /disk/drive-health</code><span>S.M.A.R.T. health</span></button>
       </div>
     </div>
   </section>
 
-  <!-- Query Syntax -->
   <section id="syntax">
     <div class="wrap">
-      <div class="eyebrow">Query Syntax</div>
-      <h2>Click any filter to copy.</h2>
-      <div class="code-grid">
-        <button class="qrow" data-copy="ext:rs;toml"><code>ext:rs;toml</code><span>Extensions</span></button>
-        <button class="qrow" data-copy="size:>100mb"><code>size:&gt;100mb</code><span>Over 100 MB</span></button>
-        <button class="qrow" data-copy="dm:today"><code>dm:today</code><span>Modified today</span></button>
-        <button class="qrow" data-copy="dm:>now-1h"><code>dm:&gt;now-1h</code><span>Last hour</span></button>
-        <button class="qrow" data-copy="folder:"><code>folder:</code><span>Folders only</span></button>
-        <button class="qrow" data-copy="file:"><code>file:</code><span>Files only</span></button>
-        <button class="qrow" data-copy="path:projects\"><code>path:projects\</code><span>Inside path</span></button>
-        <button class="qrow" data-copy="regex:^log_\d+$"><code>regex:^log_\d+$</code><span>Regex</span></button>
+      <div class="sec-head" data-reveal>
+        <h2>Type less, find more.</h2>
+        <p class="sec-sub">Click a filter to watch it run in the demo. It&rsquo;s copied for you as well.</p>
+      </div>
+      <div class="chips" data-reveal>
+        <button class="fchip" data-copy="ext:rs;toml"><code>ext:rs;toml</code><span>Extensions</span></button><button class="fchip" data-copy="size:>100mb"><code>size:&gt;100mb</code><span>Over 100 MB</span></button><button class="fchip" data-copy="dm:today"><code>dm:today</code><span>Modified today</span></button><button class="fchip" data-copy="dm:>now-1h"><code>dm:&gt;now-1h</code><span>Last hour</span></button><button class="fchip" data-copy="folder:"><code>folder:</code><span>Folders only</span></button><button class="fchip" data-copy="file:"><code>file:</code><span>Files only</span></button><button class="fchip" data-copy="path:projects\"><code>path:projects\</code><span>Inside path</span></button><button class="fchip" data-copy="regex:^log_\d+$"><code>regex:^log_\d+$</code><span>Regex</span></button>
       </div>
     </div>
   </section>
 
-  <!-- Downloads with OS Icons -->
-  <section id="download">
+  <section id="download" class="band">
     <div class="wrap">
-      <div class="eyebrow">Downloads</div>
-      <h2>Get ThatOneFile v1.1.0</h2>
-      <p class="sec-sub">Free for personal use. Optional commercial seat licenses for teams and enterprise rollouts.</p>
+      <div class="sec-head" data-reveal>
+        <h2>Get ThatOneFile v1.2.4</h2>
+        <p class="sec-sub">Free for personal use. Plus adds extra tools for $2 a month or $20 a year. For work, a commercial license is $5 a month or $50 a year.</p>
+      </div>
       <div class="dl-grid">
-        <div class="dl-card featured" id="download-win">
+        <div class="dl-card" data-reveal id="download-win">
           <div class="dl-head">
             <div class="dl-os-ico">
               <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.5l7.5-1.1v7.2H3V5.5zm8.7-1.3L21 2.8v8.8h-9.3V4.2zM3 12.8h7.5v7.1L3 18.8v-6zm8.7 0H21v8.4l-9.3-1.3v-7.1z"/></svg>
@@ -617,17 +413,17 @@
           </div>
           <p>Full desktop UI, Spotlight launcher, NTFS MFT engine, USN storm control, QuickLook, Service, CLI, and MCP.</p>
           <div class="dl-btns">
-            <a class="btn btn-primary" href="https://github.com/LunarWerxs/ThatOneFile/releases/download/v1.1.0/ThatOneFile-Setup-1.1.0.exe">
+            <a class="btn btn-primary" href="https://github.com/LunarWerxs/ThatOneFile/releases/download/v1.2.4/ThatOneFile-Setup-1.2.4.exe">
               <svg class="ico-sm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.5l7.5-1.1v7.2H3V5.5zm8.7-1.3L21 2.8v8.8h-9.3V4.2zM3 12.8h7.5v7.1L3 18.8v-6zm8.7 0H21v8.4l-9.3-1.3v-7.1z"/></svg>
               Installer x64 (.exe)
             </a>
             <div class="dl-row">
-              <a class="btn btn-sm" href="https://github.com/LunarWerxs/ThatOneFile/releases/download/v1.1.0/ThatOneFile-Portable-1.1.0.zip">Portable x64</a>
-              <a class="btn btn-sm" href="https://github.com/LunarWerxs/ThatOneFile/releases/download/v1.1.0/ThatOneFile-win-arm64-1.1.0.exe">ARM64</a>
+              <a class="btn btn-sm" href="https://github.com/LunarWerxs/ThatOneFile/releases/download/v1.2.4/ThatOneFile-Portable-1.2.4.zip">Portable x64</a>
+              <a class="btn btn-sm" href="https://github.com/LunarWerxs/ThatOneFile/releases/download/v1.2.4/ThatOneFile-win-arm64-1.2.4.exe">ARM64</a>
             </div>
           </div>
         </div>
-        <div class="dl-card" id="download-mac">
+        <div class="dl-card" data-reveal id="download-mac">
           <div class="dl-head">
             <div class="dl-os-ico">
               <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83zM15.97 6.33c.64-.78 1.08-1.86.96-2.94-.93.04-2.06.62-2.72 1.4-.59.68-1.11 1.79-.97 2.84 1.04.08 2.09-.52 2.73-1.3z"/></svg>
@@ -636,14 +432,13 @@
           </div>
           <p>Parallel walker, FSEvents live watcher, <code>launchd</code> service, CLI, MCP, and browser UI.</p>
           <div class="dl-btns">
-            <a class="btn" href="https://github.com/LunarWerxs/ThatOneFile/releases/download/v1.1.0/ThatOneFile-macos-arm64-1.1.0.tar.gz">
+            <a class="btn" href="https://github.com/LunarWerxs/ThatOneFile/releases/download/v1.2.4/ThatOneFile-macos-1.2.4.dmg">
               <svg class="ico-sm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83zM15.97 6.33c.64-.78 1.08-1.86.96-2.94-.93.04-2.06.62-2.72 1.4-.59.68-1.11 1.79-.97 2.84 1.04.08 2.09-.52 2.73-1.3z"/></svg>
-              Apple Silicon (arm64)
+              Download for Mac
             </a>
-            <a class="btn btn-sm" href="https://github.com/LunarWerxs/ThatOneFile/releases/download/v1.1.0/ThatOneFile-macos-x64-1.1.0.tar.gz">Intel (x86_64)</a>
           </div>
         </div>
-        <div class="dl-card" id="download-linux">
+        <div class="dl-card" data-reveal id="download-linux">
           <div class="dl-head">
             <div class="dl-os-ico">
               <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c-2.2 0-3.5 1.8-3.5 4.2 0 1.3.2 2.3-.5 3.2-.9 1.2-2.1 2.7-2.4 4.8-.2 1.5.1 2.8.8 3.6-.5.3-1.2.6-1.4 1.3-.2.7.5 1.3 1.5 1.4 1 .1 1.9-.2 2.5-.6.9.4 1.9.6 3 .6s2.1-.2 3-.6c.6.4 1.5.7 2.5.6 1-.1 1.7-.7 1.5-1.4-.2-.7-.9-1-1.4-1.3.7-.8 1-2.1.8-3.6-.3-2.1-1.5-3.6-2.4-4.8-.7-.9-.5-1.9-.5-3.2C15.5 3.8 14.2 2 12 2zm-1.4 4.2c.4 0 .7.4.7.9s-.3.9-.7.9-.7-.4-.7-.9.3-.9.7-.9zm2.8 0c.4 0 .7.4.7.9s-.3.9-.7.9-.7-.4-.7-.9.3-.9.7-.9zM12 8.7c.9 0 1.7.4 1.7.9s-.8.9-1.7.9-1.7-.4-1.7-.9.8-.9 1.7-.9zm0 3.1c1.8 0 3.2 1.8 3.2 4.1 0 1.6-.9 2.9-3.2 2.9s-3.2-1.3-3.2-2.9c0-2.3 1.4-4.1 3.2-4.1z"/></svg>
@@ -653,29 +448,28 @@
           <p>Parallel walker, smart <code>inotify</code> watcher, <code>systemd</code> unit, CLI, MCP, and browser UI.</p>
           <div class="dl-btns">
             <div class="dl-row">
-              <a class="btn btn-sm" href="https://github.com/LunarWerxs/ThatOneFile/releases/download/v1.1.0/thatonefile_1.1.0_amd64.deb">.deb x64</a>
-              <a class="btn btn-sm" href="https://github.com/LunarWerxs/ThatOneFile/releases/download/v1.1.0/thatonefile_1.1.0_arm64.deb">.deb arm64</a>
+              <a class="btn btn-sm" href="https://github.com/LunarWerxs/ThatOneFile/releases/download/v1.2.4/thatonefile_1.2.4_amd64.deb">.deb x64</a>
+              <a class="btn btn-sm" href="https://github.com/LunarWerxs/ThatOneFile/releases/download/v1.2.4/thatonefile_1.2.4_arm64.deb">.deb arm64</a>
             </div>
             <div class="dl-row">
-              <a class="btn btn-sm" href="https://github.com/LunarWerxs/ThatOneFile/releases/download/v1.1.0/ThatOneFile-linux-x64-1.1.0.tar.gz">.tar.gz x64</a>
-              <a class="btn btn-sm" href="https://github.com/LunarWerxs/ThatOneFile/releases/download/v1.1.0/ThatOneFile-linux-arm64-1.1.0.tar.gz">.tar.gz arm64</a>
+              <a class="btn btn-sm" href="https://github.com/LunarWerxs/ThatOneFile/releases/download/v1.2.4/ThatOneFile-linux-x64-1.2.4.tar.gz">.tar.gz x64</a>
+              <a class="btn btn-sm" href="https://github.com/LunarWerxs/ThatOneFile/releases/download/v1.2.4/ThatOneFile-linux-arm64-1.2.4.tar.gz">.tar.gz arm64</a>
             </div>
           </div>
         </div>
-        <div class="dl-card" id="download-mobile">
+        <div class="dl-card" data-reveal id="download-mobile">
           <div class="dl-head">
             <div class="dl-os-ico">
               <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg>
             </div>
-            <div><h3>Mobile</h3><div class="dl-subtxt">Android APK &amp; iOS IPA (arm64)</div></div>
+            <div><h3>Mobile</h3><div class="dl-subtxt">Android APK &amp; Web App</div></div>
           </div>
-          <p>Android auto-discovers every folder and file on your phone after one permission prompt. iOS ships as an unsigned <code>.ipa</code> for AltStore or Sideloadly.</p>
+          <p>Android auto-discovers every folder and file on your phone after one permission prompt, or open the mobile web app directly in any browser.</p>
           <div class="dl-btns">
-            <a class="btn btn-primary" href="https://github.com/LunarWerxs/ThatOneFile/releases/download/v1.1.0/ThatOneFile-android-arm64-1.1.0.apk">
+            <a class="btn btn-primary" href="https://github.com/LunarWerxs/ThatOneFile/releases/download/v1.2.4/ThatOneFile-android-arm64-1.2.4.apk">
               Android APK — auto-scans all files
             </a>
             <div class="dl-row">
-              <a class="btn btn-sm" href="https://github.com/LunarWerxs/ThatOneFile/releases/download/v1.1.0/ThatOneFile-ios-arm64-unsigned-1.1.0.ipa">iOS .ipa (AltStore / Sideloadly)</a>
               <a class="btn btn-sm" href="/search/">Open Web App</a>
             </div>
           </div>
@@ -684,29 +478,74 @@
     </div>
   </section>
 
-  <section id="studio-note">
+  <section id="faq">
+    <div class="wrap faq-grid">
+      <div class="faq-head" data-reveal><h2>Questions, answered directly.</h2></div>
+      <div class="faq" data-reveal>
+        <details open><summary>How does ThatOneFile index files so quickly?</summary><p>On Windows it reads the NTFS Master File Table directly and batches live USN journal changes. On macOS and Linux it uses parallel walkers paired with FSEvents and inotify.</p></details>
+        <details><summary>Does ThatOneFile include an MCP server and CLI?</summary><p>Yes. It ships a compact CLI (<code>t1f</code>), an OpenAPI 3.1 HTTP API on <code>127.0.0.1:17420</code>, and a 29-tool MCP server supporting stdio (<code>--mcp</code>) and Streamable HTTP.</p></details>
+        <details><summary>Is ThatOneFile free?</summary><p>ThatOneFile is free for personal use. Plus ($2 a month or $20 a year) adds reading text in images, bulk duplicate cleanup and app leftover cleanup. Using it for work takes a commercial license: $5 a month or $50 a year for each computer.</p></details>
+        <details><summary>How does ThatOneFile compare to Everything 1.5?</summary><p>Both read the Windows NTFS MFT directly. Everything 1.5 is Windows-only and focuses on filename search. ThatOneFile adds a 0.52 s all-drives treemap, SHA-256 duplicate finder, Spacebar QuickLook, and a 29-tool MCP server across Windows, macOS, and Linux, plus a Spotlight launcher and Image OCR on Windows, in a 3.45 MB binary.</p></details>
+        <details><summary>How does ThatOneFile compare to WizTree?</summary><p>WizTree is a dedicated Windows disk space analyzer that rescans drives on launch. ThatOneFile computes its 47.4 TB Space Map treemap directly from live RAM in 0.52 s alongside instant file search, duplicate detection, and build-cache auditing.</p></details>
+        <details><summary>Does ThatOneFile send file lists or data to the cloud?</summary><p>No. Indexing, previews, OCR, duplicate hashing, the HTTP API, and the MCP server run strictly locally on your machine with no account required.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="closing">
     <div class="wrap">
-      <blockquote class="studio-note">
+      <blockquote data-reveal class="studio-note">
         <p>ThatOneFile is built by LunarWerx Studios in Rust across Windows NTFS MFT, macOS FSEvents, and Linux inotify, with benchmark timings recorded directly on our workstation.</p>
-        <cite>LunarWerx Studios, <time datetime="2026-12-19">2026-12-19</time></cite>
+        <cite>LunarWerx Studios, <time datetime="2026-12-20">2026-12-20</time></cite>
       </blockquote>
+      <div class="last" data-reveal data-live>
+        <h2>It&rsquo;s in there somewhere.</h2>
+        <a class="btn btn-brand btn-lg" href="#download">Get the App</a>
+        <div class="last-peek" id="lastPeek"><svg class="peek" viewBox="0 0 200 212" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<ellipse class="pk-shadow" cx="98" cy="205" rx="46" ry="5" fill="#000" opacity=".28"/>
+<g class="pk-all">
+<g class="pk-legs"><path d="M80 160v35h-9" stroke="#15171e" stroke-width="17"/><path d="M80 160v35h-9" stroke="#ff6a2b" stroke-width="8.5"/><path d="M116 160v35h9" stroke="#15171e" stroke-width="17"/><path d="M116 160v35h9" stroke="#ff6a2b" stroke-width="8.5"/></g>
+<g class="pk-wave"><path d="M46 116C30 114 20 100 19 80" stroke="#15171e" stroke-width="17"/><path d="M46 116C30 114 20 100 19 80" stroke="#ff6a2b" stroke-width="8.5"/></g>
+<path d="M60 16h52l38 38v98a14 14 0 0 1-14 14H60a14 14 0 0 1-14-14V30a14 14 0 0 1 14-14Z" fill="#fffaf4" stroke="#15171e" stroke-width="6.5"/>
+<path d="M112 16l38 38h-26a12 12 0 0 1-12-12Z" fill="#ffb48f" stroke="#15171e" stroke-width="6.5"/>
+<path d="M62 137h44M62 149h26" stroke="#dcd6d0" stroke-width="5"/>
+<g class="pk-eye"><ellipse cx="69" cy="84" rx="8.5" ry="12" fill="#15171e"/><circle class="pk-look" cx="71.5" cy="79.5" r="3.2" fill="#fff"/></g>
+<path class="pk-mouth" d="M73 112q8 8 16 1" stroke="#15171e" stroke-width="4.5"/>
+<ellipse cx="60" cy="105" rx="6.5" ry="4" fill="#ff6a2b" opacity=".32"/>
+<g class="pk-glass">
+<path d="M148 146C160 150 168 146 165 137" stroke="#15171e" stroke-width="17"/><path d="M148 146C160 150 168 146 165 137" stroke="#ff6a2b" stroke-width="8.5"/>
+<path d="M139 107l25 25" stroke="#15171e" stroke-width="21"/><path d="M139 107l25 25" stroke="#ff5a1f" stroke-width="12"/>
+<circle cx="160" cy="132" r="9.5" fill="#ff8a55" stroke="#15171e" stroke-width="4.5"/>
+<circle cx="118" cy="86" r="29" fill="#fff" stroke="#15171e" stroke-width="18"/>
+<circle cx="118" cy="86" r="29" fill="#fff" stroke="#ff5a1f" stroke-width="9.5"/>
+<g class="pk-eye"><g class="pk-look"><ellipse cx="118" cy="86" rx="13" ry="17.5" fill="#15171e"/><circle cx="122.5" cy="79" r="5" fill="#fff"/><circle cx="114" cy="93" r="2.4" fill="#fff"/></g></g>
+<path d="M98 74a23 23 0 0 1 9-9" stroke="#ffd9c7" stroke-width="4"/>
+</g>
+</g>
+</svg></div>
+      </div>
     </div>
   </section>
 </main>
 
 <footer>
   <div class="wrap foot">
-    <div>&copy; 2026 LunarWerx LLC &middot; ThatOneFile &middot; Updated <time datetime="2026-12-19">2026-12-19</time></div>
+    <div>&copy; 2026 LunarWerx LLC &middot; ThatOneFile &middot; Updated <time datetime="2026-12-21">2026-12-21</time></div>
     <div class="foot-links">
-      <a href="https://lunarwerx.com/" target="_blank" rel="noopener">LunarWerx</a>
-      <a href="https://lunarwerx.com/#contact" target="_blank" rel="noopener">Contact</a>
+      <a href="/about/">About</a>
+      <a href="/contact/">Contact</a>
+      <a href="/vs/">Comparisons</a>
+      <a href="/pricing/">Pricing</a>
+      <a href="/privacy/">Privacy</a>
+      <a href="/terms/">Terms</a>
       <a href="https://github.com/LunarWerxs/ThatOneFile/releases" target="_blank" rel="noopener">Releases</a>
-      <a href="https://github.com/LunarWerxs/ThatOneFile/issues" target="_blank" rel="noopener">Issues</a>
-      <a href="https://github.com/LunarWerxs/ThatOneFile" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://github.com/LunarWerxs/ThatOneFile" target="_blank" rel="noopener">Source</a>
     </div>
   </div>
 </footer>
 
-<script>(()=>{var n=(l)=>document.getElementById(l);function M(l){let a=document.getElementById(l);if(!a)throw Error(`Missing required element #${l}`);return a}(()=>{let v=n("themeBtn"),s=n("themeIco"),E=M("liveApp"),L=n("appFrame"),d=n("btnFrameFull"),T=n("btnPickFolder"),u=n("liveStatusPill"),m=n("frameHint");function r(e){try{E?.contentWindow?.postMessage(e,"*")}catch{}}function f(){return document.documentElement.getAttribute("data-theme")==="light"?"light":"dark"}function y(e,t){document.documentElement.setAttribute("data-theme",e);try{localStorage.setItem("t1f-theme",e)}catch{}if(s)s.innerHTML=e==="light"?'<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>':'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>';if(t)r({type:"t1f:theme",theme:e})}if(s)s.innerHTML=f()==="light"?'<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>':'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>';v?.addEventListener("click",()=>{y(f()==="light"?"dark":"light",!0)});let c=(navigator.userAgent||"").toLowerCase(),g=/android|iphone|ipad|ipod|mobile/i.test(c)||window.innerWidth<=720,x=c.includes("mac")?"mac":c.includes("linux")&&!c.includes("android")?"linux":"win";if(document.querySelector(`.os-pill[data-os="${x}"]`)?.classList.add("on"),g){let e=n("heroPhone"),t=n("heroDl"),o=n("navCta");if(e)e.textContent="Try on Your Phone",e.classList.add("btn-primary");if(t)t.textContent="Desktop Downloads (v1.1.0)",t.setAttribute("href","#download"),t.classList.remove("btn-primary");if(o)o.textContent="Try Now",o.setAttribute("href","/search/")}let p=document.querySelectorAll(".tab");p.forEach((e)=>{e.addEventListener("click",()=>{p.forEach((o)=>o.classList.toggle("active",o===e));let t=e.dataset.mode;if(!t)return;if(t==="dark"||t==="light"||t==="oled")r({type:"t1f:theme",theme:t}),r({type:"t1f:view",view:"list"});else r({type:"t1f:view",view:t})})});let i=!1;function h(e){if(i=e,L?.classList.toggle("fullscreen",i),document.body.style.overflow=i?"hidden":"",d)d.textContent=i?"⤡ Minimize":"⤢ Fullscreen";if(i)r({type:"t1f:focus"})}d?.addEventListener("click",()=>h(!i)),T?.addEventListener("click",()=>{if(g){location.href="/search/";return}r({type:"t1f:pick"})}),window.addEventListener("message",(e)=>{let t=e.data;if(!t||typeof t!=="object")return;if(t.type==="t1f:agent"&&t.connected){if(u){let o=t.total_files?Number(t.total_files).toLocaleString():"live";u.textContent=`● Live PC Connected (${o} files)`,u.classList.add("on")}if(m)m.textContent="- connected to your local ThatOneFile service"}}),document.addEventListener("keydown",(e)=>{if(e.key==="Escape"&&i)h(!1)}),document.querySelectorAll(".qrow").forEach((e)=>{let t=e.querySelector("span"),o=t?.textContent??"";e.addEventListener("click",()=>{let b=e.dataset.copy??"";if(navigator.clipboard?.writeText(b).catch(()=>{}),e.classList.add("copied"),t)t.textContent="Copied!";setTimeout(()=>{if(e.classList.remove("copied"),t)t.textContent=o},1100)})})})();})();</script>
+<div class="veil" id="veil" aria-hidden="true"></div>
+<script>(()=>{var f=(e)=>document.getElementById(e),p=(e,t=document)=>[...t.querySelectorAll(e)];function M(e){let t=document.getElementById(e);if(!t)throw Error(`Missing required element #${e}`);return t}function fe(e,t){let n=e?.getContext("2d");if(!e||!n)return null;let i=44,a=50,s=0,o=0,l=0,r=0,d={c:0,r:0},c=0,x=-999,E=-999,b=!0,T=0;function ae(){let u=s>720,m=[];for(let y=0;y<l;y++)for(let h=0;h<r;h++){let g=(y+.5)*i,L=(h+.5)*a;if((u?g>s*.6&&g<s-60&&L>90&&L<o*.36:g>20&&g<s*.5&&L>o*.7&&L<o*.86)&&(y!==d.c||h!==d.r))m.push({c:y,r:h})}d=m[Math.floor(Math.random()*m.length)]??d,c=performance.now()}function ce(u,m,y){let h=9*y,g=11.5*y,L=6*y;n.beginPath(),n.moveTo(u-h,m-g),n.lineTo(u+h-L,m-g),n.lineTo(u+h,m-g+L),n.lineTo(u+h,m+g),n.lineTo(u-h,m+g),n.closePath()}function de(u){T=0,n.clearRect(0,0,s,o);let m=document.documentElement.dataset.theme==="light",y=m?"70,58,46":"205,208,220",h=(d.c+.5)*i,g=(d.r+.5)*a,L=t?9999:(u-c)*.75;n.lineWidth=1.5,n.lineJoin="round";for(let C=0;C<l;C++)for(let P=0;P<r;P++){if(C===d.c&&P===d.r)continue;let X=(C+.5)*i,Y=(P+.5)*a,qe=.5+.5*Math.sin(u/1700+C*1.7+P*2.9+C*P),_=Math.max(0,1-Math.hypot(X-x,Y-E)/130),Ae=Math.max(0,1-Math.abs(Math.hypot(X-h,Y-g)-L)/60)*Math.max(0,1-L/900);ce(X,Y-_*5,1+_*.16),n.strokeStyle=`rgba(${y},${((m?.13:.09)+qe*.08+_*.4+Ae*.4).toFixed(3)})`,n.stroke()}let ue=t?1:Math.min(1,(u-c)/420),He=1+Math.sin(ue*Math.PI)*.5;if(ce(h,g,1.12*He),n.fillStyle="#ff6a2b",n.shadowColor="rgba(255,106,43,.65)",n.shadowBlur=m?10:24,n.fill(),n.shadowBlur=0,b&&!t&&!document.hidden)T=requestAnimationFrame(de)}let N=()=>{if(!T)T=requestAnimationFrame(de)};function $e(){let u=Math.min(2,devicePixelRatio||1);s=e.clientWidth,o=e.clientHeight,e.width=s*u,e.height=o*u,n.setTransform(u,0,0,u,0,0),l=Math.ceil(s/i),r=Math.ceil(o/a),ae(),N()}return new ResizeObserver($e).observe(e),new IntersectionObserver((u)=>{if(b=u[0].isIntersecting,b)N()}).observe(e),document.addEventListener("visibilitychange",N),addEventListener("pointermove",(u)=>{let m=e.getBoundingClientRect();x=u.clientX-m.left,E=u.clientY-m.top},{passive:!0}),{find:()=>{ae(),N()},repaint:N}}function me(e){let t=p(".peek"),n=new Set,i=(o,l)=>{if(e||o.classList.contains(l))return;o.classList.add(l),setTimeout(()=>o.classList.remove(l),l==="hop"?640:1320)},a=new IntersectionObserver((o)=>{for(let l of o){let r=l.target;if(l.isIntersecting)n.add(r),setTimeout(()=>i(r,"wave"),900);else n.delete(r)}},{threshold:.5});for(let o of t)a.observe(o),o.addEventListener("click",()=>i(o,"hop"));for(let o of p(".btn-brand, .mine .btn"))o.addEventListener("pointerenter",()=>{for(let l of n)i(l,"hop")});function s(o,l){for(let r of n){let d=r.getBoundingClientRect(),c=o-(d.left+d.width*.5),x=l-(d.top+d.height*.4),E=Math.hypot(c,x)||1,b=Math.min(1,E/180);r.style.setProperty("--lx",(c/E*6*b).toFixed(1)),r.style.setProperty("--ly",(x/E*5*b).toFixed(1))}}return addEventListener("pointermove",(o)=>s(o.clientX,o.clientY),{passive:!0}),{lookAt:s}}var W=(e)=>new Promise((t)=>setTimeout(t,e));function pe(e){for(let a of p("[data-reveal]")){let s=[...a.parentElement?.children??[]].filter((o)=>o.hasAttribute("data-reveal"));a.style.setProperty("--n",String(Math.min(4,s.indexOf(a))))}p("table.cmp tbody tr").forEach((a,s)=>a.style.setProperty("--i",String(s)));let t=new IntersectionObserver((a)=>{for(let s of a){if(!s.isIntersecting)continue;if(t.unobserve(s.target),s.target.classList.add("in"),s.target.querySelectorAll("[data-count]").forEach((o)=>Ce(o,e)),s.target.id==="term")Be(s.target,e)}},{rootMargin:"0px 0px -9% 0px",threshold:.08});for(let a of p("[data-reveal]"))t.observe(a);let n=new IntersectionObserver((a)=>{for(let s of a)s.target.classList.toggle("live",s.isIntersecting)},{threshold:.2});for(let a of p("[data-live]"))n.observe(a);let i=f("lastPeek");if(i)new IntersectionObserver((a)=>i.classList.toggle("up",a[0].isIntersecting),{threshold:.6}).observe(i);Pe(),Ie(e),Fe(e)}function Ce(e,t){let n=Number(e.dataset.count),i=Number(e.dataset.dec);if(t)return;let a=performance.now(),s=(o)=>{let l=Math.min(1,Math.max(0,o-a)/1100);if(e.textContent=(n*(1-(1-l)**4)).toFixed(i)+(e.dataset.suf??""),l<1)requestAnimationFrame(s)};requestAnimationFrame(s)}function Pe(){let e=f("sStorm");if(!e)return;let t="";for(let n=0;n<34;n++){let i=6+n*37%89;t+=`<i style="--x:${i}%;--tx:${((50-i)*1.9).toFixed(0)}px;--d:${(1.5+n%5*.16).toFixed(2)}s;--w:-${(n*.29%2.4).toFixed(2)}s"></i>`}e.innerHTML=`${t}<b></b><span>many writes, one update</span>`}var O=[{q:"steam",rows:[["Steam","App","#3f6fb8"],["SteamLibrary","D:\\Games","#e2b453"],["steam-receipts.pdf","Documents","#c0504d"]]},{q:"18*24+7",rows:[["439","Enter to copy",""]],big:!0},{q:"$ bluetooth",rows:[["Bluetooth & devices","Windows Settings","#4b8f86"]]},{q:"12 ft to m",rows:[["3.6576 m","Enter to copy",""]],big:!0}];async function Ie(e){let t=f("sLaunch"),n=t?.querySelector("b"),i=t?.querySelector(".ln-rows"),a=t?.parentElement;if(!t||!n||!i||!a)return;let s=(o)=>{i.innerHTML=o.rows.map(([l,r,d],c)=>`<div class="ln-row${o.big?" big":""}" style="animation-delay:${c*50}ms${d?`;--c:${d}`:""}">${o.big?"":"<u></u>"}${l.replace("&","&amp;")}<span>${r}</span></div>`).join("")};if(e){n.textContent=O[0].q,s(O[0]);return}for(let o=0;;o=(o+1)%O.length){while(!a.classList.contains("live")||document.hidden)await W(300);let l=O[o];i.innerHTML="";for(let r=1;r<=l.q.length;r++){if(n.textContent=l.q.slice(0,r),r===3&&!l.big)s({...l,rows:l.rows.slice(0,1)});await W(75)}s(l),await W(2300);for(let r=l.q.length;r>=0;r--)n.textContent=l.q.slice(0,r),await W(22)}}function Fe(e){let t=f("race"),n=f("raceTabs"),i=p("#racePanels .bench-card");if(!t||!n||!i.length)return;let a=-1,s=i.map((r,d)=>{for(let b of r.querySelectorAll(".bar-fill"))b.style.setProperty("--t",String(parseFloat(b.style.getPropertyValue("--w"))/100));let c=document.createElement("button");c.className="race-tab",c.type="button",c.id=`race-t${d}`,r.id=`race-p${d}`,r.setAttribute("role","tabpanel"),r.setAttribute("aria-labelledby",c.id),c.setAttribute("role","tab"),c.setAttribute("aria-controls",r.id);let x=(r.querySelector("h3")?.textContent??"").replace(/ \(.*\)$/,""),E=r.querySelector(".bar-fill.t1f")?.closest(".bar-row")?.querySelector(".bar-lbl span")?.textContent??"";return c.append(document.createElement("span"),document.createElement("b")),c.children[0].textContent=x,c.children[1].textContent=E,c.addEventListener("click",()=>{t.classList.remove("auto"),o(d)}),c.addEventListener("keydown",(b)=>{let T={ArrowDown:1,ArrowRight:1,ArrowUp:-1,ArrowLeft:-1}[b.key];if(!T)return;b.preventDefault(),t.classList.remove("auto"),o((a+T+i.length)%i.length),s[a].focus()}),c.addEventListener("animationend",()=>{if(t.classList.contains("auto"))o((d+1)%i.length)}),n.append(c),c});function o(r){if(a=r,s.forEach((d,c)=>{d.setAttribute("aria-selected",String(c===r)),d.tabIndex=c===r?0:-1}),i.forEach((d,c)=>d.classList.toggle("on",c===r)),n.scrollWidth>n.clientWidth)n.scrollTo({left:s[r].offsetLeft-24,behavior:e?"auto":"smooth"})}s[0].setAttribute("aria-selected","true");let l=new IntersectionObserver((r)=>{if(!r[0].isIntersecting)return;if(l.disconnect(),!e)t.classList.add("auto");o(0)},{threshold:.35});l.observe(t)}async function Be(e,t){for(let n of e.querySelectorAll("p"))if(n.classList.add("say"),!t)await W(n.className.startsWith("a")?1500:n.className.startsWith("c")?450:750)}var k=document.documentElement,w=matchMedia("(prefers-reduced-motion: reduce)").matches,I=(e)=>new Promise((t)=>setTimeout(t,e)),H=M("liveApp"),S=M("appFrame"),R=M("frameSlot"),ye=M("veil"),D=M("btnFrameFull");function v(e){H.contentWindow?.postMessage(e,location.origin)}var Ne='<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>',We='<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>',oe=()=>k.dataset.theme==="light",J=M("themeIco"),Le=()=>{J.innerHTML=oe()?We:Ne};Le();f("themeBtn")?.addEventListener("click",()=>{let e=oe()?"dark":"light",t=()=>{k.dataset.theme=e;try{localStorage.setItem("t1f-theme",e)}catch{}Le(),re?.repaint()};if(!w&&document.startViewTransition)document.startViewTransition(t);else t();J.classList.remove("spin"),requestAnimationFrame(()=>J.classList.add("spin")),Se(e)});var G=navigator.userAgent.toLowerCase(),we=/android|iphone|ipad|ipod|mobile/.test(G)||innerWidth<=720,V=/android|iphone|ipad|ipod/.test(G)?"mobile":G.includes("mac")?"mac":G.includes("linux")?"linux":"win";document.querySelector(`.os-pill[data-os="${V}"]`)?.classList.add("on");var j=f(`download-${V}`);if(j){j.classList.add("mine");let e=document.createElement("div");e.className="dl-peek",e.innerHTML=document.querySelector("#heroPeek .peek")?.outerHTML??"",j.append(e)}var he=M("heroDl");if(V!=="win")he.href="#download",he.innerHTML=`<span>${{mac:"Download for macOS",linux:"Download for Linux",mobile:"Get the App"}[V]}</span>`;var q=!1,ge=0,be=null;function Q(e){for(let t of["left","top","width","height"])S.style[t]=`${e[t]}px`}function Ee(){let e=innerWidth<=720?0:12;return{left:e,top:e,width:innerWidth-2*e,height:innerHeight-2*e}}function ie(e,t){if(q===e)return;q=e,clearTimeout(ge),B();let n=S.getBoundingClientRect();if(e){be=t??D;let i=innerWidth-k.clientWidth;if(k.style.overflow="hidden",i>0)document.body.style.paddingRight=`${i}px`}Q(n),S.classList.add("moving"),R.classList.add("empty"),S.getBoundingClientRect(),ye.classList.toggle("on",e),S.classList.toggle("full",e),D.setAttribute("aria-expanded",String(e)),D.querySelector("span").textContent=e?"Minimize":"Full Screen",Q(e?Ee():R.getBoundingClientRect()),ge=window.setTimeout(()=>{if(S.classList.remove("moving"),q){if(!we)v({type:"t1f:focus"});return}R.classList.remove("empty"),S.removeAttribute("style"),k.style.overflow="",document.body.style.paddingRight="",be?.focus({preventScroll:!0})},w?20:580)}function Me(e){if(q)return;history.pushState({live:1},"","#live"),ie(!0,e)}function z(){if(!q)return;if(ie(!1),history.state?.live)history.back()}addEventListener("popstate",()=>ie(!!history.state?.live));addEventListener("resize",()=>{if(q)Q(Ee())});if(history.state?.live)history.replaceState(null,"",location.pathname);D.addEventListener("click",()=>q?z():Me(D));ye.addEventListener("click",z);document.addEventListener("keydown",(e)=>{if(e.key==="Escape")z()});f("heroPhone")?.addEventListener("click",(e)=>{if(e.ctrlKey||e.metaKey||e.shiftKey||e.button)return;e.preventDefault(),Me(e.currentTarget)});f("btnPickFolder")?.addEventListener("click",()=>{if(B(),we)location.href="/search/";else v({type:"t1f:pick"})});var re=fe(f("field"),w),Z=!w,A=0;function B(){if(!Z)return;Z=!1,A++,v({type:"t1f:query",q:""})}async function xe(e,t){for(let n=1;n<=e.length;n++){if(t!==A)return!1;v({type:"t1f:query",q:e.slice(0,n)}),await I(70+Math.random()*70)}return t===A}async function Re(){let e=A;await I(1500);for(let t=0;e===A;t++){let n=R.getBoundingClientRect();if(document.hidden||n.top>innerHeight-120||n.bottom<120){await I(600),t--;continue}let i=["trailer","ext:rs","size:>1gb","checklist"][t%4];if(!await xe(i,e))return;if(re?.find(),await I(3e3),e!==A)return;v({type:"t1f:query",q:""}),await I(900)}}var De=me(w);function ve(){let e=H.contentWindow;if(!e)return;for(let t of["pointerdown","keydown","touchstart"])e.addEventListener(t,B,{passive:!0});if(e.addEventListener("pointermove",(t)=>{let n=H.getBoundingClientRect();De.lookAt(n.left+t.clientX,n.top+t.clientY)},{passive:!0}),oe())Se("light");if(Z)Re()}addEventListener("message",(e)=>{let t=e.data;if(e.source!==H.contentWindow||!t||typeof t!=="object")return;if(t.type==="t1f:esc")z();if(t.type==="t1f:agent"&&t.connected){B();let n=f("liveStatusPill");if(n)n.textContent=t.total_files?`Connected to this PC, ${Number(t.total_files).toLocaleString()} files`:"Connected to this PC",n.classList.add("on");let i=f("frameHint");if(i)i.textContent="your own files"}});var ee=p(".tab"),Te=document.querySelector(".tab-ink");function se(e,t,n=!0){if(!e||!t)return;if(e.style.transform=`translateX(${t.offsetLeft}px)${n?"":` scaleX(${t.offsetWidth/10})`}`,n)e.style.width=`${t.offsetWidth}px`}function Se(e){if(v({type:"t1f:theme",theme:e}),!["dark","light","oled"].includes(document.querySelector(".tab.active")?.dataset.mode??""))return;for(let t of ee)t.classList.toggle("active",t.dataset.mode===e);U()}for(let e of ee)e.addEventListener("click",()=>{B();for(let n of ee)n.classList.toggle("active",n===e);se(Te,e),e.scrollIntoView({block:"nearest",inline:"center",behavior:w?"auto":"smooth"});let t=e.dataset.mode;if(v({type:"t1f:settings",open:t==="settings"}),t==="dark"||t==="light"||t==="oled")v({type:"t1f:theme",theme:t}),v({type:"t1f:view",view:"list"});else if(t!=="settings")v({type:"t1f:view",view:t})});var U=()=>se(Te,document.querySelector(".tab.active"));U();document.fonts?.ready.then(U);addEventListener("resize",U);function le(e,t,n){if(navigator.clipboard?.writeText(e.dataset.copy??"").catch(()=>{}),!t||e.classList.contains("copied"))return;let i=t.textContent;e.classList.add("copied"),t.textContent=n,setTimeout(()=>{e.classList.remove("copied"),t.textContent=i},1300)}for(let e of p(".fchip"))e.addEventListener("click",async()=>{B(),le(e,e.querySelector("span"),"Copied"),v({type:"t1f:settings",open:!1}),v({type:"t1f:view",view:"list"}),R.scrollIntoView({block:"center",behavior:w?"auto":"smooth"});let t=++A;await I(w?0:750),await xe(e.dataset.copy??"",t),re?.find()});for(let e of p(".ep"))e.addEventListener("click",()=>le(e,e.querySelector("span"),"Copied"));var F=f("setupCmd");F?.addEventListener("click",()=>le(F,F.querySelector("em"),"Copied"));for(let e of p("#setupTabs button"))e.addEventListener("click",()=>{for(let n of p("#setupTabs button"))n.classList.toggle("on",n===e);let t=F?.querySelector("b");if(!F||!t)return;t.textContent=e.dataset.t??"",F.dataset.copy=`ThatOneFile.exe --install-mcp ${e.dataset.t}`,t.classList.remove("swap"),requestAnimationFrame(()=>t.classList.add("swap"))});var te=p("#navLinks a"),Oe=te.map((e)=>f(e.hash.slice(1))),K=document.querySelector(".nav-ink"),ne=!1;function ke(){ne=!1;let e=k.scrollHeight-innerHeight;k.style.setProperty("--p",String(e>0?Math.min(1,scrollY/e):0)),f("top")?.classList.toggle("stuck",scrollY>12);let t=-1;if(Oe.forEach((n,i)=>{if(n&&n.getBoundingClientRect().top<innerHeight*.4)t=i}),te.forEach((n,i)=>n.classList.toggle("on",i===t)),K){if(K.style.opacity=t<0?"0":"1",t>=0)se(K,te[t],!1)}}addEventListener("scroll",()=>{if(!ne)ne=!0,requestAnimationFrame(ke)},{passive:!0});ke();pe(w);if(H.contentDocument?.readyState==="complete"&&H.contentWindow?.location.href!=="about:blank")ve();else H.addEventListener("load",ve,{once:!0});})();</script>
+<script defer src="https://lunarwerx.com/launcher.js"></script>
 </body>
 </html>
