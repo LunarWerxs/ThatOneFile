@@ -95,10 +95,11 @@ Real measured numbers from `ThatOneFile --bench` on release builds:
 <a id="macos"></a>
 ### macOS (Apple Silicon &amp; Intel)
 
-| Package | Architecture |
+| Package | What it is |
 | --- | --- |
-| **[`ThatOneFile-macos-arm64-1.2.4.tar.gz`](https://github.com/LunarWerxs/ThatOneFile/releases/download/v1.2.4/ThatOneFile-macos-arm64-1.2.4.tar.gz)** | Apple Silicon (M1 / M2 / M3 / M4) |
-| **[`ThatOneFile-macos-x64-1.2.4.tar.gz`](https://github.com/LunarWerxs/ThatOneFile/releases/download/v1.2.4/ThatOneFile-macos-x64-1.2.4.tar.gz)** | Intel Macs |
+| **[`ThatOneFile-macos-1.2.4.dmg`](https://github.com/LunarWerxs/ThatOneFile/releases/download/v1.2.4/ThatOneFile-macos-1.2.4.dmg)** | The Mac app, for Apple Silicon and Intel. Open it and drag ThatOneFile to Applications. Signed by LUNARWERX LLC and notarized by Apple. |
+| **[`ThatOneFile-macos-arm64-1.2.4.tar.gz`](https://github.com/LunarWerxs/ThatOneFile/releases/download/v1.2.4/ThatOneFile-macos-arm64-1.2.4.tar.gz)** | Command-line programs only, Apple Silicon |
+| **[`ThatOneFile-macos-x64-1.2.4.tar.gz`](https://github.com/LunarWerxs/ThatOneFile/releases/download/v1.2.4/ThatOneFile-macos-x64-1.2.4.tar.gz)** | Command-line programs only, Intel |
 
 <a id="linux"></a>
 ### Linux (x86_64 &amp; ARM64)
