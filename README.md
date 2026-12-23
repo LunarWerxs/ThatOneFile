@@ -142,6 +142,11 @@ ThatOneFile.exe --mcp
 
 </details>
 
+## Guides
+
+- **[Command line and AI tools](docs/COMMAND_LINE_AND_MCP.md):** search from a terminal, a script or Claude.
+- **[Compared with Everything, WizTree, Listary and PowerToys](docs/COMPARISON.md)**
+
 ## Keyboard Shortcuts
 
 <details>
