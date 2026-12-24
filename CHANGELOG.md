@@ -10,6 +10,7 @@ What changed in ThatOneFile, newest first. Downloads are on the [releases page](
 - **Similar images.** Find pictures that look alike, not only exact copies.
 - **Calmer motion, and a setting for it.** Settings, Appearance, Animations: Normal, Faster or Minimal. Results slide to their new places when you sort a column.
 - **Settings has a side list you can resize.** Drag its edge, or double-click it to fit the names.
+- **Narrow windows keep every filter in reach.** Filters that do not fit (Video, Audio, Docs and so on) move into a `…` menu instead of hiding under the view icons.
 
 ## 1.2.5 (2026-12-23)
 
