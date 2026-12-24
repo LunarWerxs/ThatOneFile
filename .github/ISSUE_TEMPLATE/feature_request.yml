@@ -1,0 +1,22 @@
+name: Feature idea
+description: An idea for something ThatOneFile could do, or do better.
+title: "[Idea] "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What are you trying to do?
+      description: The situation and the result you want.
+      placeholder: I want to find every photo I took last summer and put them in one folder.
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: Your idea
+      description: How you imagine it working, if you have a picture of it.
+  - type: input
+    id: version
+    attributes:
+      label: ThatOneFile version and operating system (optional)

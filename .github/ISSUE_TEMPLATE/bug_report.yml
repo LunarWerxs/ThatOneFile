@@ -1,0 +1,59 @@
+name: Bug report
+description: Something in ThatOneFile crashes, looks wrong, or can't find a file it should.
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report a bug. Please check that it still happens on the
+        latest release first.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What you saw, and what you expected to see instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Search for ...
+        2. Click ...
+        3. ...
+    validations:
+      required: true
+  - type: dropdown
+    id: part
+    attributes:
+      label: Which part of ThatOneFile?
+      options:
+        - Desktop app
+        - Android app
+        - Browser search
+        - Command line (t1f), local API or MCP server
+        - Installer, updates or background service
+        - Something else, or not sure
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: ThatOneFile version
+      placeholder: 1.2.5
+    validations:
+      required: true
+  - type: input
+    id: os
+    attributes:
+      label: Operating system
+      description: For example Windows 11, macOS or Ubuntu.
+    validations:
+      required: true
+  - type: textarea
+    id: extra
+    attributes:
+      label: Anything else (optional)
+      description: Screenshots help. Search results show file names, so cover anything private before posting.

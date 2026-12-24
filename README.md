@@ -27,30 +27,37 @@ Instant file search for Windows, macOS and Linux. Type part of a name and see th
 
 | Package | Best for |
 | --- | --- |
-| **[`ThatOneFile-Setup-1.2.4.exe`](https://github.com/LunarWerxs/ThatOneFile/releases/download/v1.2.4/ThatOneFile-Setup-1.2.4.exe)** | Recommended x64 installer with Start Menu &amp; optional Windows Service |
-| **[`ThatOneFile-Portable-1.2.4.zip`](https://github.com/LunarWerxs/ThatOneFile/releases/download/v1.2.4/ThatOneFile-Portable-1.2.4.zip)** | Zero-install portable x64 bundle (`ThatOneFile.exe` + `t1f.exe`) |
-| **[`ThatOneFile-win-x64-1.2.4.exe`](https://github.com/LunarWerxs/ThatOneFile/releases/download/v1.2.4/ThatOneFile-win-x64-1.2.4.exe)** | Single x64 EXE (verified by `.sig` auto-updater) |
-| **[`ThatOneFile-win-arm64-1.2.4.exe`](https://github.com/LunarWerxs/ThatOneFile/releases/download/v1.2.4/ThatOneFile-win-arm64-1.2.4.exe)** | Native Windows on ARM64 binary (verified by `.sig` auto-updater) |
-| **[`ThatOneFile-Portable-arm64-1.2.4.zip`](https://github.com/LunarWerxs/ThatOneFile/releases/download/v1.2.4/ThatOneFile-Portable-arm64-1.2.4.zip)** | Portable ARM64 bundle (`ThatOneFile.exe` + `t1f.exe`) |
+| **[`ThatOneFile-Setup-1.2.5.exe`](https://github.com/LunarWerxs/ThatOneFile/releases/download/v1.2.5/ThatOneFile-Setup-1.2.5.exe)** | Recommended x64 installer with Start Menu &amp; optional Windows Service |
+| **[`ThatOneFile-Portable-1.2.5.zip`](https://github.com/LunarWerxs/ThatOneFile/releases/download/v1.2.5/ThatOneFile-Portable-1.2.5.zip)** | Zero-install portable x64 bundle (`ThatOneFile.exe` + `t1f.exe`) |
+| **[`ThatOneFile-win-x64-1.2.5.exe`](https://github.com/LunarWerxs/ThatOneFile/releases/download/v1.2.5/ThatOneFile-win-x64-1.2.5.exe)** | Single x64 EXE (verified by `.sig` auto-updater) |
+| **[`ThatOneFile-win-arm64-1.2.5.exe`](https://github.com/LunarWerxs/ThatOneFile/releases/download/v1.2.5/ThatOneFile-win-arm64-1.2.5.exe)** | Native Windows on ARM64 binary (verified by `.sig` auto-updater) |
+| **[`ThatOneFile-Portable-arm64-1.2.5.zip`](https://github.com/LunarWerxs/ThatOneFile/releases/download/v1.2.5/ThatOneFile-Portable-arm64-1.2.5.zip)** | Portable ARM64 bundle (`ThatOneFile.exe` + `t1f.exe`) |
 
 <a id="macos"></a>
 ### macOS (Apple Silicon &amp; Intel)
 
 | Package | What it is |
 | --- | --- |
-| **[`ThatOneFile-macos-1.2.4.dmg`](https://github.com/LunarWerxs/ThatOneFile/releases/download/v1.2.4/ThatOneFile-macos-1.2.4.dmg)** | The Mac app, for Apple Silicon and Intel. Open it and drag ThatOneFile to Applications. Signed by LUNARWERX LLC and notarized by Apple. |
-| **[`ThatOneFile-macos-arm64-1.2.4.tar.gz`](https://github.com/LunarWerxs/ThatOneFile/releases/download/v1.2.4/ThatOneFile-macos-arm64-1.2.4.tar.gz)** | Command-line programs only, Apple Silicon |
-| **[`ThatOneFile-macos-x64-1.2.4.tar.gz`](https://github.com/LunarWerxs/ThatOneFile/releases/download/v1.2.4/ThatOneFile-macos-x64-1.2.4.tar.gz)** | Command-line programs only, Intel |
+| **[`ThatOneFile-macos-1.2.5.dmg`](https://github.com/LunarWerxs/ThatOneFile/releases/download/v1.2.5/ThatOneFile-macos-1.2.5.dmg)** | The Mac app, for Apple Silicon and Intel. Open it and drag ThatOneFile to Applications. Signed by LUNARWERX LLC and notarized by Apple. |
+| **[`ThatOneFile-macos-arm64-1.2.5.tar.gz`](https://github.com/LunarWerxs/ThatOneFile/releases/download/v1.2.5/ThatOneFile-macos-arm64-1.2.5.tar.gz)** | Command-line programs only, Apple Silicon |
+| **[`ThatOneFile-macos-x64-1.2.5.tar.gz`](https://github.com/LunarWerxs/ThatOneFile/releases/download/v1.2.5/ThatOneFile-macos-x64-1.2.5.tar.gz)** | Command-line programs only, Intel |
 
 <a id="linux"></a>
 ### Linux (x86_64 &amp; ARM64)
 
 | Package | Format |
 | --- | --- |
-| **[`thatonefile_1.2.4_amd64.deb`](https://github.com/LunarWerxs/ThatOneFile/releases/download/v1.2.4/thatonefile_1.2.4_amd64.deb)** | Native Debian/Ubuntu x64 package (includes `systemd` user unit) |
-| **[`thatonefile_1.2.4_arm64.deb`](https://github.com/LunarWerxs/ThatOneFile/releases/download/v1.2.4/thatonefile_1.2.4_arm64.deb)** | Native Debian/Ubuntu ARM64 package (includes `systemd` user unit) |
-| **[`ThatOneFile-linux-x64-1.2.4.tar.gz`](https://github.com/LunarWerxs/ThatOneFile/releases/download/v1.2.4/ThatOneFile-linux-x64-1.2.4.tar.gz)** | Portable Linux x86_64 tarball |
-| **[`ThatOneFile-linux-arm64-1.2.4.tar.gz`](https://github.com/LunarWerxs/ThatOneFile/releases/download/v1.2.4/ThatOneFile-linux-arm64-1.2.4.tar.gz)** | Portable Linux ARM64 tarball |
+| **[`thatonefile_1.2.5_amd64.deb`](https://github.com/LunarWerxs/ThatOneFile/releases/download/v1.2.5/thatonefile_1.2.5_amd64.deb)** | Native Debian/Ubuntu x64 package (includes `systemd` user unit) |
+| **[`thatonefile_1.2.5_arm64.deb`](https://github.com/LunarWerxs/ThatOneFile/releases/download/v1.2.5/thatonefile_1.2.5_arm64.deb)** | Native Debian/Ubuntu ARM64 package (includes `systemd` user unit) |
+| **[`ThatOneFile-linux-x64-1.2.5.tar.gz`](https://github.com/LunarWerxs/ThatOneFile/releases/download/v1.2.5/ThatOneFile-linux-x64-1.2.5.tar.gz)** | Portable Linux x86_64 tarball |
+| **[`ThatOneFile-linux-arm64-1.2.5.tar.gz`](https://github.com/LunarWerxs/ThatOneFile/releases/download/v1.2.5/ThatOneFile-linux-arm64-1.2.5.tar.gz)** | Portable Linux ARM64 tarball |
+
+<a id="android"></a>
+### Android (ARM64)
+
+| Package | What it is |
+| --- | --- |
+| **[`ThatOneFile-android-arm64-1.2.5.apk`](https://github.com/LunarWerxs/ThatOneFile/releases/download/v1.2.5/ThatOneFile-android-arm64-1.2.5.apk)** | The Android app, signed by LUNARWERX LLC |
 
 On macOS and Linux, run `./ThatOneFile --install-service` to start automatically at login, or run `./ThatOneFile --headless --port 17420` and open `http://127.0.0.1:17420/` (or [thatonefile.com/search](https://thatonefile.com/search/)). Use `./t1f <query>` for instant CLI search or `./ThatOneFile --mcp` for MCP agents.
 
@@ -165,54 +172,18 @@ ThatOneFile.exe --mcp
 
 </details>
 
-## What's new in 1.2.4
+## What's new
 
-<details>
-<summary>1.2.4 and earlier</summary>
+**1.2.5** (December 23, 2026)
 
-- **One-click "Files" button next to "Folders"** across desktop, browser search, and Android so you no longer have to open the search box menu to show files only.
-- **No more hanging on Android or mobile browsers.** Android file scanning now runs off the main UI thread in native code, results load in pages instead of all at once, sorting and filtering large libraries is instant, and the mobile browser app yields smoothly while scanning.
-- **Reliability & polish.** Cleaned up compiler, linter, and static-analysis findings across the Rust codebase, plus a small fix for the Windows app bundle and smoke tests.
+- **Select many pictures at once** in the thumbnail grid: click, `Ctrl`, `Shift`, or draw a box around them.
+- **Huge folders scroll smoothly**, and thumbnails load faster and stay loaded between sessions.
+- **It opens where you left off**, with the same search, view and scroll position.
+- **`Esc` closes a menu or clears a selection** instead of hiding the window.
 
-### Earlier highlights (1.2.3)
+**Coming next:** drag files out of ThatOneFile into other Windows programs, rename many files at once, and find pictures that look alike.
 
-- **Open in Explorer goes inside the folder.** On a folder it used to open the one above it.
-- **ThatOneFile Plus.** Reading text in pictures, cleaning up many duplicates at once and cleaning up app leftovers are now part of Plus, $2 a month or $20 a year, each with a 14-day trial and no card. [Pricing](https://thatonefile.com/pricing/)
-- **Buying is simpler.** A plan turns on by itself after you pay, with no key to paste.
-
-### Earlier highlights (1.2.2)
-
-- **New logo.** A 1 with a magnifying glass at its foot, in the app, the taskbar, the installer and the phone app.
-- **Delete and copy like in File Explorer.** `Delete` hands the file to Windows, with its own prompt and Recycle Bin. `Ctrl+C` copies the file itself, ready to paste into a folder or an email.
-- **Results that keep up.** New, deleted and moved files show up in open results within seconds, also on network drives.
-- **Less memory, better answers.** Snapshots are read straight from disk, searches read exactly what you typed, and hard links and moved-in folders are followed.
-- **Safer cleanup.** Files are compared in full before a duplicate is recycled, and folders are no longer called safe to clean when they are not.
-- **A smoother app.** Menus and dialogs settle in and out, opening a folder in the Space Map zooms into its tile, and an empty search says what may be limiting it. All of it is off when your system shows no animations.
-- **Many fixes** in Spotlight, QuickLook, content search in Office files and PDFs, the background service, the installer, macOS, Linux and the Android app.
-
-### Earlier highlights (1.2.0)
-
-- **1.84 GB lower peak memory.** Eliminated a per-volume rollup retention spike during disk diagnostics and trimmed binary size by 265 KB.
-- **Faster cold startup.** Lazy Spotlight WebView2 initialization, parallel snapshot bootstrap, non-blocking API boot, and lazy UI caches.
-- **Security and crypto upgrades.** Patched `libsqlite3-sys` and upgraded `ed25519-dalek` and `sha2`, clearing every Clippy warning and documenting Win32/FFI safety invariants.
-- **Grid, Duplicates, and UI polish.** Themed Windows 11 titlebar, faster Grid thumbnails with new hide-tiny and hide-broken image toggles, cancellable lock-free Full SHA-256 duplicate scanning, Spotlight Origin/lazy-load race fixes, Space Map toggle fix, immediate live-index pruning of deleted paths, and Anomalies cold-start fix.
-
-### Earlier highlights (1.1.0)
-
-- **Real OS shell + category-distinct file-type icons.** Windows Explorer icons are served live via `/file/icon` (with smart fallback to a crisp 24-category vector icon pack for unknown extensions so every row looks sharp instead of a blank sheet).
-- **Unified resizable tables everywhere.** Replaced ad-hoc column resizers with a shared `wireResizableTable` primitive across Search List, Disk Usage, Top Culprits, and Web Search — dragging any divider resizes that exact column 1:1 with synced horizontal scrolling and double-click reset.
-- **Cleaner submenu navigation.** Reorganized the hamburger menu into compact `View`, `Search & Sort`, `Theme`, and `Tools` submenus powered by a shared flyout/submenu component.
-- **Production-hardened v1.1.0.** Includes all holistic audit fixes (strict loopback/allowlist CORS & CSRF protection, USN/snapshot correctness, zero-warning cleanups across Windows, macOS, and Linux, and Ed25519-signed updates across all 5 release targets).
-
-### Earlier highlights (0.5.0)
-
-- **Parallel OS-native fast scanning.** `getattrlistbulk(2)` bulk reads on macOS (eliminating ~99% of `lstat` calls on APFS), `opendir` + `fstatfs` pseudo-FS filtering + `fstatat(dir_fd)` on Linux, and multi-threaded 3-tier work stealing across all CPU cores.
-- **O(1) incremental live updates on macOS &amp; Linux.** No more full-drive rescans on file edits or deletes — creates, modifies, nested subdirs, and deletions update the index and folder sizes in place with burst storm protection.
-- **Smart Linux `inotify` watching.** Skips massive build/cache trees (`node_modules`, `.git`, `target`, `.cache`) and handles `ENOSPC` gracefully.
-- **Native OS background services.** `--install-service` now installs `ThatOneFileService` on Windows, a `launchd` LaunchAgent on macOS, or a `systemd --user` unit (`Nice=10`, `IOSchedulingClass=idle`) on Linux.
-- **Native `.deb` packages &amp; Windows ARM64.** Added `thatonefile_1.2.4_amd64.deb`, `thatonefile_1.2.4_arm64.deb`, and native `ThatOneFile-win-arm64-1.2.4.exe` (Ed25519 signed).
-
-</details>
+Everything, version by version: [CHANGELOG.md](CHANGELOG.md)
 
 ## Verified Updates
 
@@ -225,14 +196,6 @@ Every Windows release binary (x64 &amp; ARM64) is signed offline with Ed25519. B
 2. Exact byte size and `sha256:` digest from GitHub release metadata.
 3. Valid detached `.sig` signature against the compiled-in Ed25519 public key ring (primary + offline backup key).
 4. Windows `VS_VERSIONINFO` version stamp strictly matches the offered release tag and is newer than the running version.
-
-<div align="center">
-
-Made by [LunarWerx Studios](https://lunarwerx.com) &middot; [SageThumbs 2K](https://sagethumbs.lunarwerx.com) &middot; [QuickDictate](https://quickdictate.lunarwerx.com) &middot; [rbittorrent](https://github.com/LunarWerxs/rbittorrent)
-
-<sub>Bug reports and feature requests are welcome on the <a href="https://github.com/LunarWerxs/ThatOneFile/issues">Issues tab</a>.</sub>
-
-</div>
 
 </details>
 
@@ -271,3 +234,15 @@ It is an alternative to Everything on Windows, and to Spotlight and `locate` on 
 ## Star history
 
 <a href="https://www.star-history.com/?repos=lunarwerxs%2Fthatonefile&type=date&legend=bottom-right"><img src="https://api.star-history.com/svg?repos=lunarwerxs/thatonefile&type=Date&theme=dark&legend=bottom-right" width="100%" alt="ThatOneFile GitHub stars over time"></a>
+
+## Licence
+
+Free for personal use, with no account. T1F Plus adds extra tools for US$2 a month or US$20 a year, each with a 14-day trial. Using it for work needs a commercial licence, US$5 a month or US$50 a year per computer: [pricing](https://thatonefile.com/pricing/) and [terms](LICENSE.md). The source code is not in this repository.
+
+<div align="center">
+
+Made by [LunarWerx Studios](https://lunarwerx.com) &middot; [SageThumbs 2K](https://sagethumbs.lunarwerx.com) &middot; [QuickDictate](https://quickdictate.lunarwerx.com) &middot; [rbittorrent](https://github.com/LunarWerxs/rbittorrent)
+
+<sub>Bug reports and feature requests are welcome on the <a href="https://github.com/LunarWerxs/ThatOneFile/issues">Issues tab</a>.</sub>
+
+</div>
