@@ -8,6 +8,8 @@ What changed in ThatOneFile, newest first. Downloads are on the [releases page](
 - **Drag onto a folder in the list (Windows).** It moves the files there, or copies them with `Ctrl`.
 - **Batch Rename.** Rename many files at once with rules, see the new names first, and undo it afterwards.
 - **Similar images.** Find pictures that look alike, not only exact copies.
+- **Calmer motion, and a setting for it.** Settings, Appearance, Animations: Normal, Faster or Minimal. Results slide to their new places when you sort a column.
+- **Settings has a side list you can resize.** Drag its edge, or double-click it to fit the names.
 
 ## 1.2.5 (2026-12-23)
 
