@@ -2,15 +2,24 @@
 
 What changed in ThatOneFile, newest first. Downloads are on the [releases page](https://github.com/LunarWerxs/ThatOneFile/releases).
 
-## Coming in the next version
+## 1.2.6 (2026-12-25)
 
+For Windows, macOS and Linux. The Android app stays at 1.2.5 for now.
+
+- **Batch Rename.** Rename many files at once with rules, see the new names first, and undo it afterwards. The basic version is free: 50 files at a time. It never replaces another file, and it names every file it could not rename.
 - **Drag files out of ThatOneFile (Windows).** Drag results into File Explorer or another program. The left button copies; with the right button, Windows asks whether to copy, move or make a shortcut. `Shift` moves, `Alt` makes a shortcut and `Esc` cancels. Selected files go together.
 - **Drag onto a folder in the list (Windows).** It moves the files there, or copies them with `Ctrl`.
-- **Batch Rename.** Rename many files at once with rules, see the new names first, and undo it afterwards.
-- **Similar images.** Find pictures that look alike, not only exact copies.
-- **Calmer motion, and a setting for it.** Settings, Appearance, Animations: Normal, Faster or Minimal. Results slide to their new places when you sort a column.
-- **Settings has a side list you can resize.** Drag its edge, or double-click it to fit the names.
-- **Narrow windows keep every filter in reach.** Filters that do not fit (Video, Audio, Docs and so on) move into a `…` menu instead of hiding under the view icons.
+- **Similar images (Windows).** Find pictures that look alike, not only exact copies. Finding them, and deleting one at a time, is free.
+- **Safer Cleanup.** Every group of duplicates keeps one proven copy. "Leftovers" no longer lists data of apps you still have, and a folder that is merely called Trash is left alone.
+- **More private on shared PCs (Windows).** The background service no longer changes files, and it only shows people files they could open themselves.
+- **Better search.** Searches ignore accents (`cafe` finds `café`), your saved filters work, and results that only look alike are marked as such. A search that can't be answered now says why. `content:`, `ocr:` and `fuzzy:` can no longer be one side of a `|`; write `(red | blue) content:sky` instead.
+- **Truer Disk Usage.** Files with several names count once, and files kept online only count as the space they really take.
+- **Keyboard and screen reader support** in results, menus, Disk Usage and Diagnostics, and buttons that are easier to read.
+- **Calmer motion, and a setting for it.** Settings, Appearance, Animations: Normal, Faster or Minimal.
+- **Settings has a side list you can resize,** and narrow windows keep every filter in reach in a `…` menu.
+- **Linux: starts on Ubuntu 22.04 and Debian 12 too.** Folders left out by their full path stay out, on macOS as well.
+- **Updates and uninstalling.** An update now brings the `t1f` command along from this version on, and the uninstaller asks before it removes your index and settings.
+- **More is part of T1F Plus from this version.** Two things that were free until now are paid: searching the text inside files (`content:`), and cleaning up build caches and junk files in bulk. So are Batch Rename without limits and bulk cleaning of similar images. Each has a free 14-day trial that starts when you first use it. Commercial licenses include them.
 
 ## 1.2.5 (2026-12-23)
 
