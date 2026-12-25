@@ -231,10 +231,6 @@ It is an alternative to Everything on Windows, and to Spotlight and `locate` on 
 
 </details>
 
-## Star history
-
-<a href="https://www.star-history.com/?repos=lunarwerxs%2Fthatonefile&type=date&legend=bottom-right"><img src="https://api.star-history.com/svg?repos=lunarwerxs/thatonefile&type=Date&theme=dark&legend=bottom-right" width="100%" alt="ThatOneFile GitHub stars over time"></a>
-
 ## Licence
 
 Free for personal use, with no account. T1F Plus adds extra tools for US$2 a month or US$20 a year, each with a 14-day trial. Using it for work needs a commercial licence, US$5 a month or US$50 a year per computer: [pricing](https://thatonefile.com/pricing/) and [terms](LICENSE.md). The source code is not in this repository.
