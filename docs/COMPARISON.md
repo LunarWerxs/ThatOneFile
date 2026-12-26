@@ -8,7 +8,7 @@ ThatOneFile finds files by name, instantly, on Windows, macOS and Linux. It also
 | Shows what fills the disk | Yes | No | Yes | No | No |
 | Quick-launch box | Yes, on Windows | No | No | Yes | Yes |
 | Preview with Space | Yes | With a plugin | No | With a plugin | Yes, with Peek |
-| Finds duplicates by content | Yes | No | No | No | No |
+| Finds duplicates by content | Yes | Yes, with a search (version 1.5) | No | No | No |
 | macOS and Linux | Yes | No | No | No | No |
 | MCP server for AI tools | Yes | No | No | No | No |
 

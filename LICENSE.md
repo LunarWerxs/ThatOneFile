@@ -28,4 +28,4 @@ To the maximum extent permitted by law, LunarWerx LLC shall not be liable for an
 
 ## 6. Changes & Contact
 
-We may update these terms as ThatOneFile evolves. Questions? Contact [support@thatonefile.com](mailto:support@thatonefile.com) or visit [lunarwerx.com](https://lunarwerx.com/).
+We may update these terms as ThatOneFile evolves. Questions? Contact [contact@lunarwerx.com](mailto:contact@lunarwerx.com) or visit [lunarwerx.com](https://lunarwerx.com/).

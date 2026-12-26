@@ -94,10 +94,10 @@ regex:^log_\d+\.txt$        Regex match
 | **OS-Native Fast Scanning** | NTFS MFT on Windows, parallel `getattrlistbulk(2)` on macOS, parallel `fstatat` + `fstatfs` on Linux. |
 | **O(1) Live Incremental Updates** | Coalesced USN journal (Windows), FSEvents (macOS), and smart `inotify` (Linux) with storm protection. |
 | **Smart Top Picks + Hide Clutter** | Heuristic + fuzzy ranking highlights likely hits at the top; one-click clutter icon hides build junk and temp folders. |
-| **Native Dark &amp; Light UI** | Zero Electron. Folder-first sorting, tabs, pinning (`Ctrl+Shift+P`), live scan progress bar. |
+| **Native Dark &amp; Light UI** | Zero Electron. Folder-first sorting, tabs, pinned files, live scan progress bar. |
 | **Spacebar QuickLook** | Instant preview for code, text, images, and metadata. Automatically hooks SageThumbs 2K if installed. |
 | **Native Background Services** | `ThatOneFileService` (Windows), `launchd` LaunchAgent (macOS), `systemd --user` unit (Linux). |
-| **Browser Search, CLI &amp; MCP** | Auto All-Drives web UI on `127.0.0.1:17420`, tiny `t1f` CLI bridge, and stdio MCP server (`--mcp`). |
+| **Browser Search, CLI &amp; MCP** | Search page for every drive on `127.0.0.1:17420`, tiny `t1f` CLI bridge, and stdio MCP server (`--mcp`). |
 | **Ed25519 Signed Updates** | Two-key Ed25519 ring + mandatory SHA-256 + strict HTTPS origin + Windows PE version verification. |
 
 </details>
@@ -124,7 +124,7 @@ Real measured numbers from `ThatOneFile --bench` on release builds:
 <details>
 <summary>Connect it to scripts and assistants</summary>
 
-ThatOneFile includes a built-in **29-tool MCP server** (stdio &amp; Streamable HTTP) and an **OpenAPI 3.1** local REST API at `http://127.0.0.1:17420` so AI agents and scripts can search files, audit disk bloat, compare duplicate folders, and check S.M.A.R.T. drive health directly from the live index.
+ThatOneFile includes a built-in **32-tool MCP server** (stdio &amp; Streamable HTTP) and an **OpenAPI 3.1** local REST API at `http://127.0.0.1:17420` so AI agents and scripts can search files, audit disk bloat, compare duplicate folders, and check S.M.A.R.T. drive health directly from the live index.
 
 ```powershell
 # Wire ThatOneFile straight into your AI client
@@ -161,27 +161,30 @@ ThatOneFile.exe --mcp
 
 | Shortcut | Action |
 | --- | --- |
-| `Alt+Space` | Global show / hide hotkey (configurable) |
-| `Space` | QuickLook preview for selected file |
+| `Alt+Space` | Open or close the Spotlight launcher from anywhere (Windows, configurable) |
+| `Space` | QuickLook preview of the selected file |
+| `Enter` / `Alt+Enter` | Open the selected file / show its properties |
+| `Ctrl+C` / `Delete` | Copy / delete the selected files |
+| `Ctrl+L` or `Ctrl+F` | Jump to the search box |
+| `Ctrl+T` | New tab |
+| `Alt+Left` / `Alt+Right` | Back / forward |
+| `Alt+P` | Show or hide the preview pane |
+| `Ctrl+Shift+E` | Show or hide the folders sidebar |
 | `Ctrl+P` | Settings |
-| `Ctrl+T` / `Ctrl+W` | New / close tab |
-| `Ctrl+Shift+P` | Pin / unpin selected item |
-| `F2` | Rename (single or batch rename) |
-| `F5` | Refresh / rescan |
-| `Esc` | Clear search or hide window |
+| `Esc` | Close a menu or clear the selection |
+| `Ctrl+Q` | Quit |
 
 </details>
 
 ## What's new
 
-**1.2.6** (December 23, 2026)
+**1.2.6** (December 25, 2026)
 
-- **Select many pictures at once** in the thumbnail grid: click, `Ctrl`, `Shift`, or draw a box around them.
-- **Huge folders scroll smoothly**, and thumbnails load faster and stay loaded between sessions.
-- **It opens where you left off**, with the same search, view and scroll position.
-- **`Esc` closes a menu or clears a selection** instead of hiding the window.
-
-**Coming next:** drag files out of ThatOneFile into other Windows programs, rename many files at once, and find pictures that look alike.
+- **Batch Rename.** Rename many files at once, see the new names first, and undo it afterwards.
+- **Drag files out** into File Explorer and other Windows programs.
+- **Similar images (Windows).** Find pictures that look alike, not only exact copies.
+- **Safer Cleanup.** Every group of duplicates keeps one proven copy.
+- **More is part of T1F Plus**, including searching the text inside files. Each extra has a free 14-day trial.
 
 Everything, version by version: [CHANGELOG.md](CHANGELOG.md)
 
@@ -207,7 +210,14 @@ Every Windows release binary (x64 &amp; ARM64) is signed offline with Ed25519. B
 <details>
 <summary><b>How does Auto (All Drives) work in the browser?</b></summary>
 
-Open [thatonefile.com/search](https://thatonefile.com/search/) and click **Auto (All Drives)**. If `ThatOneFile` is running locally on `127.0.0.1:17420`, it connects and searches every drive immediately. Without the desktop app installed, browsers block websites from silently reading `C:\`, so Auto offers one-click folder presets saved locally in IndexedDB.
+Open [thatonefile.com/search](https://thatonefile.com/search/). If ThatOneFile is running on this computer (`127.0.0.1:17420`), the page connects to it and searches every drive by name; you can also choose **Connect Desktop Service** in its menu. Without the desktop app, a browser cannot read your drives, so you pick a folder with **Index My Folder**. Searching inside files works in the app, not from the website.
+
+</details>
+
+<details>
+<summary><b>Can it search inside files?</b></summary>
+
+Yes, in the app, as part of T1F Plus: type `content:` and a word to search inside text and code files. On Windows, the local API and AI tools can also search inside Word, Excel, PowerPoint and PDF files and pictures.
 
 </details>
 

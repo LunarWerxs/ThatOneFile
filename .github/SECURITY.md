@@ -6,7 +6,7 @@ ThatOneFile reads the names of your files, can move and delete them when you ask
 
 Please report it privately, not in a public issue:
 
-- **Email** [support@thatonefile.com](mailto:support@thatonefile.com), or
+- **Email** [contact@lunarwerx.com](mailto:contact@lunarwerx.com), or
 - **open an issue asking us to contact you**, without the details, or
 - **message the maintainers on [Discord](https://discord.gg/PsWpeNUzhk)** and ask for a private channel.
 

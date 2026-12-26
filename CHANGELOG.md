@@ -38,7 +38,7 @@ For Windows, macOS and Linux. The Android app stays at 1.2.5 for now.
 ## 1.2.3 (2026-12-22)
 
 - **Open in Explorer goes inside the folder.** On a folder it used to open the one above it. Files still open their folder with the file selected.
-- **New: ThatOneFile Plus**, $2 a month or $20 a year for each computer. These three tools were free until now and are part of Plus from this version:
+- **New: T1F Plus**, $2 a month or $20 a year for each computer. These three tools were free until now and are part of Plus from this version:
   - reading the text in pictures (Windows)
   - recycling or hardlinking many duplicates at once (finding them, and recycling one at a time, is still in the free version)
   - cleaning up the folders uninstalled apps leave behind (Windows)
