@@ -27,37 +27,37 @@ Instant file search for Windows, macOS and Linux. Type part of a name and see th
 
 | Package | Best for |
 | --- | --- |
-| **[`ThatOneFile-Setup-1.2.6.exe`](https://github.com/LunarWerxs/ThatOneFile/releases/download/v1.2.6/ThatOneFile-Setup-1.2.6.exe)** | Recommended x64 installer with Start Menu &amp; optional Windows Service |
-| **[`ThatOneFile-Portable-1.2.6.zip`](https://github.com/LunarWerxs/ThatOneFile/releases/download/v1.2.6/ThatOneFile-Portable-1.2.6.zip)** | Zero-install portable x64 bundle (`ThatOneFile.exe` + `t1f.exe`) |
-| **[`ThatOneFile-win-x64-1.2.6.exe`](https://github.com/LunarWerxs/ThatOneFile/releases/download/v1.2.6/ThatOneFile-win-x64-1.2.6.exe)** | Single x64 EXE (verified by `.sig` auto-updater) |
-| **[`ThatOneFile-win-arm64-1.2.6.exe`](https://github.com/LunarWerxs/ThatOneFile/releases/download/v1.2.6/ThatOneFile-win-arm64-1.2.6.exe)** | Native Windows on ARM64 binary (verified by `.sig` auto-updater) |
-| **[`ThatOneFile-Portable-arm64-1.2.6.zip`](https://github.com/LunarWerxs/ThatOneFile/releases/download/v1.2.6/ThatOneFile-Portable-arm64-1.2.6.zip)** | Portable ARM64 bundle (`ThatOneFile.exe` + `t1f.exe`) |
+| **[`ThatOneFile-Setup-1.2.7.exe`](https://github.com/LunarWerxs/ThatOneFile/releases/download/v1.2.7/ThatOneFile-Setup-1.2.7.exe)** | Recommended x64 installer with Start Menu &amp; optional Windows Service |
+| **[`ThatOneFile-Portable-1.2.7.zip`](https://github.com/LunarWerxs/ThatOneFile/releases/download/v1.2.7/ThatOneFile-Portable-1.2.7.zip)** | Zero-install portable x64 bundle (`ThatOneFile.exe` + `t1f.exe`) |
+| **[`ThatOneFile-win-x64-1.2.7.exe`](https://github.com/LunarWerxs/ThatOneFile/releases/download/v1.2.7/ThatOneFile-win-x64-1.2.7.exe)** | Single x64 EXE (verified by `.sig` auto-updater) |
+| **[`ThatOneFile-win-arm64-1.2.7.exe`](https://github.com/LunarWerxs/ThatOneFile/releases/download/v1.2.7/ThatOneFile-win-arm64-1.2.7.exe)** | Native Windows on ARM64 binary (verified by `.sig` auto-updater) |
+| **[`ThatOneFile-Portable-arm64-1.2.7.zip`](https://github.com/LunarWerxs/ThatOneFile/releases/download/v1.2.7/ThatOneFile-Portable-arm64-1.2.7.zip)** | Portable ARM64 bundle (`ThatOneFile.exe` + `t1f.exe`) |
 
 <a id="macos"></a>
 ### macOS (Apple Silicon &amp; Intel)
 
 | Package | What it is |
 | --- | --- |
-| **[`ThatOneFile-macos-1.2.6.dmg`](https://github.com/LunarWerxs/ThatOneFile/releases/download/v1.2.6/ThatOneFile-macos-1.2.6.dmg)** | The Mac app, for Apple Silicon and Intel. Open it and drag ThatOneFile to Applications. Signed by LUNARWERX LLC and notarized by Apple. |
-| **[`ThatOneFile-macos-arm64-1.2.6.tar.gz`](https://github.com/LunarWerxs/ThatOneFile/releases/download/v1.2.6/ThatOneFile-macos-arm64-1.2.6.tar.gz)** | Command-line programs only, Apple Silicon |
-| **[`ThatOneFile-macos-x64-1.2.6.tar.gz`](https://github.com/LunarWerxs/ThatOneFile/releases/download/v1.2.6/ThatOneFile-macos-x64-1.2.6.tar.gz)** | Command-line programs only, Intel |
+| **[`ThatOneFile-macos-1.2.7.dmg`](https://github.com/LunarWerxs/ThatOneFile/releases/download/v1.2.7/ThatOneFile-macos-1.2.7.dmg)** | The Mac app, for Apple Silicon and Intel. Open it and drag ThatOneFile to Applications. Signed by LUNARWERX LLC and notarized by Apple. |
+| **[`ThatOneFile-macos-arm64-1.2.7.tar.gz`](https://github.com/LunarWerxs/ThatOneFile/releases/download/v1.2.7/ThatOneFile-macos-arm64-1.2.7.tar.gz)** | Command-line programs only, Apple Silicon |
+| **[`ThatOneFile-macos-x64-1.2.7.tar.gz`](https://github.com/LunarWerxs/ThatOneFile/releases/download/v1.2.7/ThatOneFile-macos-x64-1.2.7.tar.gz)** | Command-line programs only, Intel |
 
 <a id="linux"></a>
 ### Linux (x86_64 &amp; ARM64)
 
 | Package | Format |
 | --- | --- |
-| **[`thatonefile_1.2.6_amd64.deb`](https://github.com/LunarWerxs/ThatOneFile/releases/download/v1.2.6/thatonefile_1.2.6_amd64.deb)** | Native Debian/Ubuntu x64 package (includes `systemd` user unit) |
-| **[`thatonefile_1.2.6_arm64.deb`](https://github.com/LunarWerxs/ThatOneFile/releases/download/v1.2.6/thatonefile_1.2.6_arm64.deb)** | Native Debian/Ubuntu ARM64 package (includes `systemd` user unit) |
-| **[`ThatOneFile-linux-x64-1.2.6.tar.gz`](https://github.com/LunarWerxs/ThatOneFile/releases/download/v1.2.6/ThatOneFile-linux-x64-1.2.6.tar.gz)** | Portable Linux x86_64 tarball |
-| **[`ThatOneFile-linux-arm64-1.2.6.tar.gz`](https://github.com/LunarWerxs/ThatOneFile/releases/download/v1.2.6/ThatOneFile-linux-arm64-1.2.6.tar.gz)** | Portable Linux ARM64 tarball |
+| **[`thatonefile_1.2.7_amd64.deb`](https://github.com/LunarWerxs/ThatOneFile/releases/download/v1.2.7/thatonefile_1.2.7_amd64.deb)** | Native Debian/Ubuntu x64 package (includes `systemd` user unit) |
+| **[`thatonefile_1.2.7_arm64.deb`](https://github.com/LunarWerxs/ThatOneFile/releases/download/v1.2.7/thatonefile_1.2.7_arm64.deb)** | Native Debian/Ubuntu ARM64 package (includes `systemd` user unit) |
+| **[`ThatOneFile-linux-x64-1.2.7.tar.gz`](https://github.com/LunarWerxs/ThatOneFile/releases/download/v1.2.7/ThatOneFile-linux-x64-1.2.7.tar.gz)** | Portable Linux x86_64 tarball |
+| **[`ThatOneFile-linux-arm64-1.2.7.tar.gz`](https://github.com/LunarWerxs/ThatOneFile/releases/download/v1.2.7/ThatOneFile-linux-arm64-1.2.7.tar.gz)** | Portable Linux ARM64 tarball |
 
 <a id="android"></a>
 ### Android (ARM64)
 
 | Package | What it is |
 | --- | --- |
-| **[`ThatOneFile-android-arm64-1.2.5.apk`](https://github.com/LunarWerxs/ThatOneFile/releases/download/v1.2.5/ThatOneFile-android-arm64-1.2.5.apk)** | The Android app, signed by LUNARWERX LLC |
+| **[`ThatOneFile-android-arm64-1.2.7.apk`](https://github.com/LunarWerxs/ThatOneFile/releases/download/v1.2.7/ThatOneFile-android-arm64-1.2.7.apk)** | The Android app, signed by LUNARWERX LLC |
 
 On macOS and Linux, run `./ThatOneFile --install-service` to start automatically at login, or run `./ThatOneFile --headless --port 17420` and open `http://127.0.0.1:17420/` (or [thatonefile.com/search](https://thatonefile.com/search/)). Use `./t1f <query>` for instant CLI search or `./ThatOneFile --mcp` for MCP agents.
 
@@ -178,13 +178,13 @@ ThatOneFile.exe --mcp
 
 ## What's new
 
-**1.2.6** (December 25, 2026)
+**1.2.7** (December 26, 2026)
 
-- **Batch Rename.** Rename many files at once, see the new names first, and undo it afterwards.
-- **Drag files out** into File Explorer and other Windows programs.
-- **Similar images (Windows).** Find pictures that look alike, not only exact copies.
-- **Safer Cleanup.** Every group of duplicates keeps one proven copy.
-- **More is part of T1F Plus**, including searching the text inside files. Each extra has a free 14-day trial.
+- **Words in pictures and documents.** `ocr:` finds words in pictures (Windows), and `content:` now also looks inside Word, Excel, PowerPoint and PDF files. Part of T1F Plus.
+- **Keys act only on the file you picked.** `Ctrl+C`, `Enter` and `Delete` can't hit a file that is only highlighted.
+- **Far fewer writes to your disks.** The Windows background service writes about a tenth of what it wrote before.
+- **New files show up at once,** also on a busy PC.
+- **Android:** up to 100,000 files and folders, your list stays between visits, and seven languages.
 
 Everything, version by version: [CHANGELOG.md](CHANGELOG.md)
 
@@ -217,7 +217,7 @@ Open [thatonefile.com/search](https://thatonefile.com/search/). If ThatOneFile i
 <details>
 <summary><b>Can it search inside files?</b></summary>
 
-Yes, in the app, as part of T1F Plus: type `content:` and a word to search inside text and code files. On Windows, the local API and AI tools can also search inside Word, Excel, PowerPoint and PDF files and pictures.
+Yes, in the app, as part of T1F Plus. Type `content:` and a word to search inside text, code, Word, Excel, PowerPoint and PDF files. On Windows, type `ocr:` and a word to find it in pictures and screenshots. Documents and pictures have to be read once first: the app tells you how many are left and reads them when you press a button. The search page at thatonefile.com searches names only.
 
 </details>
 

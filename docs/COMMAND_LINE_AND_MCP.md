@@ -19,7 +19,8 @@ t1f "size:>1gb dm:today"
 | `folder:` or `file:` | Only folders, or only files |
 | `path:projects\` | A match anywhere in the full path |
 | `regex:^log_\d+\.txt$` | A regular expression |
-| `content:invoice` | Text and code files that contain the word (T1F Plus) |
+| `content:invoice` | Text, code, Word, Excel, PowerPoint and PDF files that contain the word (T1F Plus) |
+| `ocr:invoice` | Pictures that contain the word (Windows, T1F Plus) |
 
 ## AI assistants (MCP)
 

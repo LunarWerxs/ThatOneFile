@@ -2,6 +2,26 @@
 
 What changed in ThatOneFile, newest first. Downloads are on the [releases page](https://github.com/LunarWerxs/ThatOneFile/releases).
 
+## 1.2.7 (2026-12-26)
+
+For Windows, macOS, Linux and Android.
+
+- **Words in pictures and documents, in the window.** `ocr:` finds words in pictures and screenshots (Windows). `content:` now also looks inside Word, Excel, PowerPoint and PDF files, on Windows, macOS and Linux. They have to be read once first: ThatOneFile says how many are left and reads them when you press a button. It also says when a file is too long to be read to the end. Part of T1F Plus.
+- **Keys act only on the file you picked.** `Ctrl+C`, `Enter` and `Delete` can no longer hit a file that is only highlighted, also far down a large thumbnail grid.
+- **Safer Batch Rename.** The undo record is saved before the first rename. A rename that was cut off is put right at the next start, and ThatOneFile tells you.
+- **Similar images are told apart better (Windows).** Two pages of text, or two versions of a page with one word changed, no longer count as the same picture.
+- **Far fewer writes to your disks (Windows).** Changes are kept in a small file beside the index, so a resting PC is no longer woken to rewrite every index. In our test the background service wrote 26 MB where 1.2.6 wrote 325 MB.
+- **New files show up at once, also on a busy PC.** While another program wrote thousands of files, such as when unpacking a zip, a new file took about two seconds to show up in search. Now it takes about a quarter of a second.
+- **Honest counts.** Deleting, recycling and moving say how many files really went, also when a drive disappears halfway.
+- **Long lists draw only what you see,** columns fit narrow windows, and long paths keep their start and end.
+- **Tabs stay apart.** Switching tabs no longer overwrites the other one.
+- **Works better by keyboard and with a screen reader:** splitters, columns, dialogs and menus.
+- **A window that recovers.** If Windows' browser engine stops, ThatOneFile restarts its window. If it was ended by force, its log on your computer says so. Nothing is sent anywhere.
+- **More private on shared PCs.** Programs asking the background service only read files their own user can open, and another account can no longer use your running copy. The text read from your files, and the small pictures of them, are kept where other accounts can't open them; what 1.2.6 had saved in the shared folder is removed and read again when you ask for it. Turning the background service on or off also means that pictures and documents have to be read again. Settings now says plainly that everyone with an account on the PC can search file names while the service is on.
+- **Android:** finds up to 100,000 files and folders, keeps your list between visits, speaks seven languages, and Back closes the open file before it leaves a folder. The ✕ in the search box really empties it, and an empty search still says so when you come back from another tab. Messages such as "Path copied" now show over an open file instead of behind it.
+- **`ThatOneFile --cli` asks the running app or service,** so it answers at once and finds the text already read from your files. The switches in the window don't change what it finds.
+- **Uninstalling with "Yes" removes the data of every account on the PC.** `/REMOVEDATA` does the same for a silent uninstall.
+
 ## 1.2.6 (2026-12-25)
 
 For Windows, macOS and Linux. The Android app stays at 1.2.5 for now.
