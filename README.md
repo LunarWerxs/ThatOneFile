@@ -27,30 +27,30 @@ Instant file search for Windows, macOS and Linux. Type part of a name and see th
 
 | Package | Best for |
 | --- | --- |
-| **[`ThatOneFile-Setup-1.2.7.exe`](https://github.com/LunarWerxs/ThatOneFile/releases/download/v1.2.7/ThatOneFile-Setup-1.2.7.exe)** | Recommended x64 installer with Start Menu &amp; optional Windows Service |
-| **[`ThatOneFile-Portable-1.2.7.zip`](https://github.com/LunarWerxs/ThatOneFile/releases/download/v1.2.7/ThatOneFile-Portable-1.2.7.zip)** | Zero-install portable x64 bundle (`ThatOneFile.exe` + `t1f.exe`) |
-| **[`ThatOneFile-win-x64-1.2.7.exe`](https://github.com/LunarWerxs/ThatOneFile/releases/download/v1.2.7/ThatOneFile-win-x64-1.2.7.exe)** | Single x64 EXE (verified by `.sig` auto-updater) |
-| **[`ThatOneFile-win-arm64-1.2.7.exe`](https://github.com/LunarWerxs/ThatOneFile/releases/download/v1.2.7/ThatOneFile-win-arm64-1.2.7.exe)** | Native Windows on ARM64 binary (verified by `.sig` auto-updater) |
-| **[`ThatOneFile-Portable-arm64-1.2.7.zip`](https://github.com/LunarWerxs/ThatOneFile/releases/download/v1.2.7/ThatOneFile-Portable-arm64-1.2.7.zip)** | Portable ARM64 bundle (`ThatOneFile.exe` + `t1f.exe`) |
+| **[`ThatOneFile-Setup-1.2.8.exe`](https://github.com/LunarWerxs/ThatOneFile/releases/download/v1.2.8/ThatOneFile-Setup-1.2.8.exe)** | Recommended x64 installer with Start Menu &amp; optional Windows Service |
+| **[`ThatOneFile-Portable-1.2.8.zip`](https://github.com/LunarWerxs/ThatOneFile/releases/download/v1.2.8/ThatOneFile-Portable-1.2.8.zip)** | Zero-install portable x64 bundle (`ThatOneFile.exe` + `t1f.exe`) |
+| **[`ThatOneFile-win-x64-1.2.8.exe`](https://github.com/LunarWerxs/ThatOneFile/releases/download/v1.2.8/ThatOneFile-win-x64-1.2.8.exe)** | Single x64 EXE (verified by `.sig` auto-updater) |
+| **[`ThatOneFile-win-arm64-1.2.8.exe`](https://github.com/LunarWerxs/ThatOneFile/releases/download/v1.2.8/ThatOneFile-win-arm64-1.2.8.exe)** | Native Windows on ARM64 binary (verified by `.sig` auto-updater) |
+| **[`ThatOneFile-Portable-arm64-1.2.8.zip`](https://github.com/LunarWerxs/ThatOneFile/releases/download/v1.2.8/ThatOneFile-Portable-arm64-1.2.8.zip)** | Portable ARM64 bundle (`ThatOneFile.exe` + `t1f.exe`) |
 
 <a id="macos"></a>
 ### macOS (Apple Silicon &amp; Intel)
 
 | Package | What it is |
 | --- | --- |
-| **[`ThatOneFile-macos-1.2.7.dmg`](https://github.com/LunarWerxs/ThatOneFile/releases/download/v1.2.7/ThatOneFile-macos-1.2.7.dmg)** | The Mac app, for Apple Silicon and Intel. Open it and drag ThatOneFile to Applications. Signed by LUNARWERX LLC and notarized by Apple. |
-| **[`ThatOneFile-macos-arm64-1.2.7.tar.gz`](https://github.com/LunarWerxs/ThatOneFile/releases/download/v1.2.7/ThatOneFile-macos-arm64-1.2.7.tar.gz)** | Command-line programs only, Apple Silicon |
-| **[`ThatOneFile-macos-x64-1.2.7.tar.gz`](https://github.com/LunarWerxs/ThatOneFile/releases/download/v1.2.7/ThatOneFile-macos-x64-1.2.7.tar.gz)** | Command-line programs only, Intel |
+| **[`ThatOneFile-macos-1.2.8.dmg`](https://github.com/LunarWerxs/ThatOneFile/releases/download/v1.2.8/ThatOneFile-macos-1.2.8.dmg)** | The Mac app, for Apple Silicon and Intel. Open it and drag ThatOneFile to Applications. Signed by LUNARWERX LLC and notarized by Apple. |
+| **[`ThatOneFile-macos-arm64-1.2.8.tar.gz`](https://github.com/LunarWerxs/ThatOneFile/releases/download/v1.2.8/ThatOneFile-macos-arm64-1.2.8.tar.gz)** | Command-line programs only, Apple Silicon |
+| **[`ThatOneFile-macos-x64-1.2.8.tar.gz`](https://github.com/LunarWerxs/ThatOneFile/releases/download/v1.2.8/ThatOneFile-macos-x64-1.2.8.tar.gz)** | Command-line programs only, Intel |
 
 <a id="linux"></a>
 ### Linux (x86_64 &amp; ARM64)
 
 | Package | Format |
 | --- | --- |
-| **[`thatonefile_1.2.7_amd64.deb`](https://github.com/LunarWerxs/ThatOneFile/releases/download/v1.2.7/thatonefile_1.2.7_amd64.deb)** | Native Debian/Ubuntu x64 package (includes `systemd` user unit) |
-| **[`thatonefile_1.2.7_arm64.deb`](https://github.com/LunarWerxs/ThatOneFile/releases/download/v1.2.7/thatonefile_1.2.7_arm64.deb)** | Native Debian/Ubuntu ARM64 package (includes `systemd` user unit) |
-| **[`ThatOneFile-linux-x64-1.2.7.tar.gz`](https://github.com/LunarWerxs/ThatOneFile/releases/download/v1.2.7/ThatOneFile-linux-x64-1.2.7.tar.gz)** | Portable Linux x86_64 tarball |
-| **[`ThatOneFile-linux-arm64-1.2.7.tar.gz`](https://github.com/LunarWerxs/ThatOneFile/releases/download/v1.2.7/ThatOneFile-linux-arm64-1.2.7.tar.gz)** | Portable Linux ARM64 tarball |
+| **[`thatonefile_1.2.8_amd64.deb`](https://github.com/LunarWerxs/ThatOneFile/releases/download/v1.2.8/thatonefile_1.2.8_amd64.deb)** | Native Debian/Ubuntu x64 package (includes `systemd` user unit) |
+| **[`thatonefile_1.2.8_arm64.deb`](https://github.com/LunarWerxs/ThatOneFile/releases/download/v1.2.8/thatonefile_1.2.8_arm64.deb)** | Native Debian/Ubuntu ARM64 package (includes `systemd` user unit) |
+| **[`ThatOneFile-linux-x64-1.2.8.tar.gz`](https://github.com/LunarWerxs/ThatOneFile/releases/download/v1.2.8/ThatOneFile-linux-x64-1.2.8.tar.gz)** | Portable Linux x86_64 tarball |
+| **[`ThatOneFile-linux-arm64-1.2.8.tar.gz`](https://github.com/LunarWerxs/ThatOneFile/releases/download/v1.2.8/ThatOneFile-linux-arm64-1.2.8.tar.gz)** | Portable Linux ARM64 tarball |
 
 <a id="android"></a>
 ### Android (ARM64)
@@ -124,7 +124,7 @@ Real measured numbers from `ThatOneFile --bench` on release builds:
 <details>
 <summary>Connect it to scripts and assistants</summary>
 
-ThatOneFile includes a built-in **32-tool MCP server** (stdio &amp; Streamable HTTP) and an **OpenAPI 3.1** local REST API at `http://127.0.0.1:17420` so AI agents and scripts can search files, audit disk bloat, compare duplicate folders, and check S.M.A.R.T. drive health directly from the live index.
+ThatOneFile includes a built-in **33-tool MCP server** (stdio &amp; Streamable HTTP) and an **OpenAPI 3.1** local REST API at `http://127.0.0.1:17420` so AI agents and scripts can search files, audit disk bloat, compare duplicate folders, and check S.M.A.R.T. drive health directly from the live index.
 
 ```powershell
 # Wire ThatOneFile straight into your AI client
@@ -177,6 +177,13 @@ ThatOneFile.exe --mcp
 </details>
 
 ## What's new
+
+**1.2.8** (December 27, 2026)
+
+- **What Grew:** which folders grew or shrank over a day, week, month or year.
+- **Big folders go to the Recycle Bin at once** on Windows: 5,000 files in 0.09 seconds.
+- **Filters in plain words,** such as `is:empty` and `kind:image`.
+- **It updates itself,** and asks once for a free account after 30 days.
 
 **1.2.7** (December 26, 2026)
 
@@ -243,7 +250,7 @@ It is an alternative to Everything on Windows, and to Spotlight and `locate` on 
 
 ## Licence
 
-Free for personal use, with no account. T1F Plus adds extra tools for US$2 a month or US$20 a year, each with a 14-day trial. Using it for work needs a commercial licence, US$5 a month or US$50 a year per computer: [pricing](https://thatonefile.com/pricing/) and [terms](LICENSE.md). The source code is not in this repository.
+Free for personal use. After 30 days the window asks once for a free account. T1F Plus adds extra tools for US$2 a month or US$20 a year, each with a 14-day trial. Using it for work needs a commercial licence, US$5 a month or US$50 a year per computer: [pricing](https://thatonefile.com/pricing/) and [terms](LICENSE.md). The source code is not in this repository.
 
 <div align="center">
 

@@ -2,6 +2,17 @@
 
 What changed in ThatOneFile, newest first. Downloads are on the [releases page](https://github.com/LunarWerxs/ThatOneFile/releases).
 
+## 1.2.8 (2026-12-27)
+
+For Windows, macOS and Linux. The Android app stays at 1.2.7.
+
+- **What Grew, a new page in Disk Diagnostics.** It shows how the used space changed over a day, week, month or year, and which folders grew or shrank. ThatOneFile notes the folder sizes once a day; until the first note is a day old, it shows where new files went.
+- **Big folders go to the Recycle Bin at once (Windows).** A folder with 5,000 files took 0.09 seconds instead of 1.5. Windows restores it as usual.
+- **Filters in plain words.** `is:empty`, `is:hidden`, `is:readonly`, `is:system`, `is:noext`, `kind:image` and the like, and `date:`, `modified:` and `created:`.
+- **It updates itself.** Once a day it looks for a new version, checks that it really comes from us, and puts it in place while the window is closed. You can turn that off in Settings. Before, it only told you.
+- **A free account after 30 days.** The window then asks once for a free account. One account is enough for all our desktop programs, and it goes on working without the internet. A paid plan or license needs none, and neither do the `t1f` command, the local API and the MCP server.
+- **For AI assistants:** a 33rd tool, `t1f_changes`, says what grew.
+
 ## 1.2.7 (2026-12-26)
 
 For Windows, macOS, Linux and Android.

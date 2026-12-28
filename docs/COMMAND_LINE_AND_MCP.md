@@ -24,7 +24,7 @@ t1f "size:>1gb dm:today"
 
 ## AI assistants (MCP)
 
-ThatOneFile has an MCP server with 32 tools. This connects it to Claude:
+ThatOneFile has an MCP server with 33 tools. This connects it to Claude:
 
 ```powershell
 ThatOneFile.exe --install-mcp claude
