@@ -27,30 +27,30 @@ Instant file search for Windows, macOS and Linux. Type part of a name and see th
 
 | Package | Best for |
 | --- | --- |
-| **[`ThatOneFile-Setup-1.2.8.exe`](https://github.com/LunarWerxs/ThatOneFile/releases/download/v1.2.8/ThatOneFile-Setup-1.2.8.exe)** | Recommended x64 installer with Start Menu &amp; optional Windows Service |
-| **[`ThatOneFile-Portable-1.2.8.zip`](https://github.com/LunarWerxs/ThatOneFile/releases/download/v1.2.8/ThatOneFile-Portable-1.2.8.zip)** | Zero-install portable x64 bundle (`ThatOneFile.exe` + `t1f.exe`) |
-| **[`ThatOneFile-win-x64-1.2.8.exe`](https://github.com/LunarWerxs/ThatOneFile/releases/download/v1.2.8/ThatOneFile-win-x64-1.2.8.exe)** | Single x64 EXE (verified by `.sig` auto-updater) |
-| **[`ThatOneFile-win-arm64-1.2.8.exe`](https://github.com/LunarWerxs/ThatOneFile/releases/download/v1.2.8/ThatOneFile-win-arm64-1.2.8.exe)** | Native Windows on ARM64 binary (verified by `.sig` auto-updater) |
-| **[`ThatOneFile-Portable-arm64-1.2.8.zip`](https://github.com/LunarWerxs/ThatOneFile/releases/download/v1.2.8/ThatOneFile-Portable-arm64-1.2.8.zip)** | Portable ARM64 bundle (`ThatOneFile.exe` + `t1f.exe`) |
+| **[`ThatOneFile-Setup-1.2.9.exe`](https://github.com/LunarWerxs/ThatOneFile/releases/download/v1.2.9/ThatOneFile-Setup-1.2.9.exe)** | Recommended x64 installer with Start Menu &amp; optional Windows Service |
+| **[`ThatOneFile-Portable-1.2.9.zip`](https://github.com/LunarWerxs/ThatOneFile/releases/download/v1.2.9/ThatOneFile-Portable-1.2.9.zip)** | Zero-install portable x64 bundle (`ThatOneFile.exe` + `t1f.exe`) |
+| **[`ThatOneFile-win-x64-1.2.9.exe`](https://github.com/LunarWerxs/ThatOneFile/releases/download/v1.2.9/ThatOneFile-win-x64-1.2.9.exe)** | Single x64 EXE (verified by `.sig` auto-updater) |
+| **[`ThatOneFile-win-arm64-1.2.9.exe`](https://github.com/LunarWerxs/ThatOneFile/releases/download/v1.2.9/ThatOneFile-win-arm64-1.2.9.exe)** | Native Windows on ARM64 binary (verified by `.sig` auto-updater) |
+| **[`ThatOneFile-Portable-arm64-1.2.9.zip`](https://github.com/LunarWerxs/ThatOneFile/releases/download/v1.2.9/ThatOneFile-Portable-arm64-1.2.9.zip)** | Portable ARM64 bundle (`ThatOneFile.exe` + `t1f.exe`) |
 
 <a id="macos"></a>
 ### macOS (Apple Silicon &amp; Intel)
 
 | Package | What it is |
 | --- | --- |
-| **[`ThatOneFile-macos-1.2.8.dmg`](https://github.com/LunarWerxs/ThatOneFile/releases/download/v1.2.8/ThatOneFile-macos-1.2.8.dmg)** | The Mac app, for Apple Silicon and Intel. Open it and drag ThatOneFile to Applications. Signed by LUNARWERX LLC and notarized by Apple. |
-| **[`ThatOneFile-macos-arm64-1.2.8.tar.gz`](https://github.com/LunarWerxs/ThatOneFile/releases/download/v1.2.8/ThatOneFile-macos-arm64-1.2.8.tar.gz)** | Command-line programs only, Apple Silicon |
-| **[`ThatOneFile-macos-x64-1.2.8.tar.gz`](https://github.com/LunarWerxs/ThatOneFile/releases/download/v1.2.8/ThatOneFile-macos-x64-1.2.8.tar.gz)** | Command-line programs only, Intel |
+| **[`ThatOneFile-macos-1.2.9.dmg`](https://github.com/LunarWerxs/ThatOneFile/releases/download/v1.2.9/ThatOneFile-macos-1.2.9.dmg)** | The Mac app, for Apple Silicon and Intel. Open it and drag ThatOneFile to Applications. Signed by LUNARWERX LLC and notarized by Apple. |
+| **[`ThatOneFile-macos-arm64-1.2.9.tar.gz`](https://github.com/LunarWerxs/ThatOneFile/releases/download/v1.2.9/ThatOneFile-macos-arm64-1.2.9.tar.gz)** | Command-line programs only, Apple Silicon |
+| **[`ThatOneFile-macos-x64-1.2.9.tar.gz`](https://github.com/LunarWerxs/ThatOneFile/releases/download/v1.2.9/ThatOneFile-macos-x64-1.2.9.tar.gz)** | Command-line programs only, Intel |
 
 <a id="linux"></a>
 ### Linux (x86_64 &amp; ARM64)
 
 | Package | Format |
 | --- | --- |
-| **[`thatonefile_1.2.8_amd64.deb`](https://github.com/LunarWerxs/ThatOneFile/releases/download/v1.2.8/thatonefile_1.2.8_amd64.deb)** | Native Debian/Ubuntu x64 package (includes `systemd` user unit) |
-| **[`thatonefile_1.2.8_arm64.deb`](https://github.com/LunarWerxs/ThatOneFile/releases/download/v1.2.8/thatonefile_1.2.8_arm64.deb)** | Native Debian/Ubuntu ARM64 package (includes `systemd` user unit) |
-| **[`ThatOneFile-linux-x64-1.2.8.tar.gz`](https://github.com/LunarWerxs/ThatOneFile/releases/download/v1.2.8/ThatOneFile-linux-x64-1.2.8.tar.gz)** | Portable Linux x86_64 tarball |
-| **[`ThatOneFile-linux-arm64-1.2.8.tar.gz`](https://github.com/LunarWerxs/ThatOneFile/releases/download/v1.2.8/ThatOneFile-linux-arm64-1.2.8.tar.gz)** | Portable Linux ARM64 tarball |
+| **[`thatonefile_1.2.9_amd64.deb`](https://github.com/LunarWerxs/ThatOneFile/releases/download/v1.2.9/thatonefile_1.2.9_amd64.deb)** | Native Debian/Ubuntu x64 package (includes `systemd` user unit) |
+| **[`thatonefile_1.2.9_arm64.deb`](https://github.com/LunarWerxs/ThatOneFile/releases/download/v1.2.9/thatonefile_1.2.9_arm64.deb)** | Native Debian/Ubuntu ARM64 package (includes `systemd` user unit) |
+| **[`ThatOneFile-linux-x64-1.2.9.tar.gz`](https://github.com/LunarWerxs/ThatOneFile/releases/download/v1.2.9/ThatOneFile-linux-x64-1.2.9.tar.gz)** | Portable Linux x86_64 tarball |
+| **[`ThatOneFile-linux-arm64-1.2.9.tar.gz`](https://github.com/LunarWerxs/ThatOneFile/releases/download/v1.2.9/ThatOneFile-linux-arm64-1.2.9.tar.gz)** | Portable Linux ARM64 tarball |
 
 <a id="android"></a>
 ### Android (ARM64)
@@ -163,6 +163,7 @@ ThatOneFile.exe --mcp
 | --- | --- |
 | `Alt+Space` | Open or close the Spotlight launcher from anywhere (Windows, configurable) |
 | `Space` | QuickLook preview of the selected file |
+| `F2` | Rename the selected file or folder |
 | `Enter` / `Alt+Enter` | Open the selected file / show its properties |
 | `Ctrl+C` / `Delete` | Copy / delete the selected files |
 | `Ctrl+L` or `Ctrl+F` | Jump to the search box |
@@ -178,20 +179,19 @@ ThatOneFile.exe --mcp
 
 ## What's new
 
+**1.2.9** (December 30, 2026)
+
+- **A hardened background service** on Windows. We recommend this update.
+- **Rename with `F2`,** right in the list or the grid.
+- **Save As dialogs** can be taken to another folder from the launcher too (Windows).
+- **More PDF files are read correctly** when you search inside them.
+
 **1.2.8** (December 27, 2026)
 
 - **What Grew:** which folders grew or shrank over a day, week, month or year.
 - **Big folders go to the Recycle Bin at once** on Windows: 5,000 files in 0.09 seconds.
 - **Filters in plain words,** such as `is:empty` and `kind:image`.
 - **It updates itself,** and asks once for a free account after 30 days.
-
-**1.2.7** (December 26, 2026)
-
-- **Words in pictures and documents.** `ocr:` finds words in pictures (Windows), and `content:` now also looks inside Word, Excel, PowerPoint and PDF files. Part of T1F Plus.
-- **Keys act only on the file you picked.** `Ctrl+C`, `Enter` and `Delete` can't hit a file that is only highlighted.
-- **Far fewer writes to your disks.** The Windows background service writes about a tenth of what it wrote before.
-- **New files show up at once,** also on a busy PC.
-- **Android:** up to 100,000 files and folders, your list stays between visits, and seven languages.
 
 Everything, version by version: [CHANGELOG.md](CHANGELOG.md)
 

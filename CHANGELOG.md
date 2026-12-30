@@ -2,6 +2,20 @@
 
 What changed in ThatOneFile, newest first. Downloads are on the [releases page](https://github.com/LunarWerxs/ThatOneFile/releases).
 
+## 1.2.9 (2026-12-30)
+
+For Windows, macOS and Linux. The Android app stays at 1.2.7.
+
+**We recommend this update to everyone on Windows.** It hardens the background service. If you use the service, ThatOneFile moves it over by itself.
+
+- **Rename with F2.** Pick a file or folder in the list or the grid, press `F2`, type the new name. It never replaces another file.
+- **Save dialogs too (Windows).** The launcher (`Alt+Space`) now also takes Save As to the folder you pick, and your file name stays.
+- **Quicker previews by key.** After the arrow keys, `Space` opens the preview at once. `Esc` closes it and leaves your place in the list.
+- **Sorting big lists is quicker.** On our test PC, putting 1.4 million files in order of size took 16 ms instead of 50.
+- **More PDF files are read correctly.** Some fonts came out as wrong letters in `content:` searches. PDFs you already had read have to be read once more; ThatOneFile says how many.
+- **Right-click entries that work again (Windows).** "Analyze" on a drive could say "Application not found" after the program had moved. ThatOneFile repairs that when it starts.
+- **For AI assistants:** tools that only look are marked as such, so your assistant can ask less often.
+
 ## 1.2.8 (2026-12-27)
 
 For Windows, macOS and Linux. The Android app stays at 1.2.7.
