@@ -2,6 +2,15 @@
 
 What changed in ThatOneFile, newest first. Downloads are on the [releases page](https://github.com/LunarWerxs/ThatOneFile/releases).
 
+## 1.2.10 (2026-12-30)
+
+For Windows, macOS and Linux. The Android app stays at 1.2.7.
+
+- **Faster, smarter search & Spotlight:** added Spotlight frecency ranking so your frequently opened files and folders rise to the top, plus Pass 2/3 speed and memory improvements across the query engine, index, and treemap.
+- **Better PDF & cleanup tools:** added PDF predictor and encoding support, smarter cleanup candidate detection, non-C: drive uninstaller discovery, and a dialog switcher.
+- **Safer background service lifecycle:** the background service now runs from its own protected folder and cleanly removes itself when its app is removed (including older uninstallers).
+- **Updated shared crates:** synced `lw-account`, `lw-perf`, and `lw-updater` with Passes 1–3 fixes.
+
 ## 1.2.9 (2026-12-30)
 
 For Windows, macOS and Linux. The Android app stays at 1.2.7.
