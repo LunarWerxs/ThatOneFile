@@ -2,6 +2,16 @@
 
 What changed in ThatOneFile, newest first. Downloads are on the [releases page](https://github.com/LunarWerxs/ThatOneFile/releases).
 
+## 1.2.11 (2027-01-01)
+
+For Windows and Linux. The Mac app stays at 1.2.10, the Android app at 1.2.7.
+
+- **Buying and licence keys work again.** Plus and Commercial can be bought in the app, and keys are accepted.
+- **The launcher (`Alt+Space`) now really puts what you open often on top.** It was announced for 1.2.10, but its page was missing there.
+- **Updates go through more reliably (Windows).** If another program, such as a virus scanner, has a file open for a moment, ThatOneFile tries again instead of giving up.
+- **Uninstalling leaves nothing behind (Windows).** If you choose to remove your data too, the search index and the background service's folder go with it, also when an update was just running.
+- **Clean-up knows more caches:** those of Nx, Clojure, Nitro, Astro and Terragrunt.
+
 ## 1.2.10 (2026-12-30)
 
 For Windows, macOS and Linux. The Android app stays at 1.2.7.

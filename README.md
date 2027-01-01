@@ -27,30 +27,30 @@ Instant file search for Windows, macOS and Linux. Type part of a name and see th
 
 | Package | Best for |
 | --- | --- |
-| **[`ThatOneFile-Setup-1.2.9.exe`](https://github.com/LunarWerxs/ThatOneFile/releases/download/v1.2.9/ThatOneFile-Setup-1.2.9.exe)** | Recommended x64 installer with Start Menu &amp; optional Windows Service |
-| **[`ThatOneFile-Portable-1.2.9.zip`](https://github.com/LunarWerxs/ThatOneFile/releases/download/v1.2.9/ThatOneFile-Portable-1.2.9.zip)** | Zero-install portable x64 bundle (`ThatOneFile.exe` + `t1f.exe`) |
-| **[`ThatOneFile-win-x64-1.2.9.exe`](https://github.com/LunarWerxs/ThatOneFile/releases/download/v1.2.9/ThatOneFile-win-x64-1.2.9.exe)** | Single x64 EXE (verified by `.sig` auto-updater) |
-| **[`ThatOneFile-win-arm64-1.2.9.exe`](https://github.com/LunarWerxs/ThatOneFile/releases/download/v1.2.9/ThatOneFile-win-arm64-1.2.9.exe)** | Native Windows on ARM64 binary (verified by `.sig` auto-updater) |
-| **[`ThatOneFile-Portable-arm64-1.2.9.zip`](https://github.com/LunarWerxs/ThatOneFile/releases/download/v1.2.9/ThatOneFile-Portable-arm64-1.2.9.zip)** | Portable ARM64 bundle (`ThatOneFile.exe` + `t1f.exe`) |
+| **[`ThatOneFile-Setup-1.2.11.exe`](https://github.com/LunarWerxs/ThatOneFile/releases/download/v1.2.11/ThatOneFile-Setup-1.2.11.exe)** | Recommended x64 installer with Start Menu &amp; optional Windows Service |
+| **[`ThatOneFile-Portable-1.2.11.zip`](https://github.com/LunarWerxs/ThatOneFile/releases/download/v1.2.11/ThatOneFile-Portable-1.2.11.zip)** | Zero-install portable x64 bundle (`ThatOneFile.exe` + `t1f.exe`) |
+| **[`ThatOneFile-win-x64-1.2.11.exe`](https://github.com/LunarWerxs/ThatOneFile/releases/download/v1.2.11/ThatOneFile-win-x64-1.2.11.exe)** | Single x64 EXE (verified by `.sig` auto-updater) |
+| **[`ThatOneFile-win-arm64-1.2.11.exe`](https://github.com/LunarWerxs/ThatOneFile/releases/download/v1.2.11/ThatOneFile-win-arm64-1.2.11.exe)** | Native Windows on ARM64 binary (verified by `.sig` auto-updater) |
+| **[`ThatOneFile-Portable-arm64-1.2.11.zip`](https://github.com/LunarWerxs/ThatOneFile/releases/download/v1.2.11/ThatOneFile-Portable-arm64-1.2.11.zip)** | Portable ARM64 bundle (`ThatOneFile.exe` + `t1f.exe`) |
 
 <a id="macos"></a>
 ### macOS (Apple Silicon &amp; Intel)
 
 | Package | What it is |
 | --- | --- |
-| **[`ThatOneFile-macos-1.2.9.dmg`](https://github.com/LunarWerxs/ThatOneFile/releases/download/v1.2.9/ThatOneFile-macos-1.2.9.dmg)** | The Mac app, for Apple Silicon and Intel. Open it and drag ThatOneFile to Applications. Signed by LUNARWERX LLC and notarized by Apple. |
-| **[`ThatOneFile-macos-arm64-1.2.9.tar.gz`](https://github.com/LunarWerxs/ThatOneFile/releases/download/v1.2.9/ThatOneFile-macos-arm64-1.2.9.tar.gz)** | Command-line programs only, Apple Silicon |
-| **[`ThatOneFile-macos-x64-1.2.9.tar.gz`](https://github.com/LunarWerxs/ThatOneFile/releases/download/v1.2.9/ThatOneFile-macos-x64-1.2.9.tar.gz)** | Command-line programs only, Intel |
+| **[`ThatOneFile-macos-1.2.10.dmg`](https://github.com/LunarWerxs/ThatOneFile/releases/download/v1.2.10/ThatOneFile-macos-1.2.10.dmg)** | The Mac app, for Apple Silicon and Intel. Open it and drag ThatOneFile to Applications. Signed by LUNARWERX LLC and notarized by Apple. |
+| **[`ThatOneFile-macos-arm64-1.2.10.tar.gz`](https://github.com/LunarWerxs/ThatOneFile/releases/download/v1.2.10/ThatOneFile-macos-arm64-1.2.10.tar.gz)** | Command-line programs only, Apple Silicon |
+| **[`ThatOneFile-macos-x64-1.2.10.tar.gz`](https://github.com/LunarWerxs/ThatOneFile/releases/download/v1.2.10/ThatOneFile-macos-x64-1.2.10.tar.gz)** | Command-line programs only, Intel |
 
 <a id="linux"></a>
 ### Linux (x86_64 &amp; ARM64)
 
 | Package | Format |
 | --- | --- |
-| **[`thatonefile_1.2.9_amd64.deb`](https://github.com/LunarWerxs/ThatOneFile/releases/download/v1.2.9/thatonefile_1.2.9_amd64.deb)** | Native Debian/Ubuntu x64 package (includes `systemd` user unit) |
-| **[`thatonefile_1.2.9_arm64.deb`](https://github.com/LunarWerxs/ThatOneFile/releases/download/v1.2.9/thatonefile_1.2.9_arm64.deb)** | Native Debian/Ubuntu ARM64 package (includes `systemd` user unit) |
-| **[`ThatOneFile-linux-x64-1.2.9.tar.gz`](https://github.com/LunarWerxs/ThatOneFile/releases/download/v1.2.9/ThatOneFile-linux-x64-1.2.9.tar.gz)** | Portable Linux x86_64 tarball |
-| **[`ThatOneFile-linux-arm64-1.2.9.tar.gz`](https://github.com/LunarWerxs/ThatOneFile/releases/download/v1.2.9/ThatOneFile-linux-arm64-1.2.9.tar.gz)** | Portable Linux ARM64 tarball |
+| **[`thatonefile_1.2.11_amd64.deb`](https://github.com/LunarWerxs/ThatOneFile/releases/download/v1.2.11/thatonefile_1.2.11_amd64.deb)** | Native Debian/Ubuntu x64 package (includes `systemd` user unit) |
+| **[`thatonefile_1.2.11_arm64.deb`](https://github.com/LunarWerxs/ThatOneFile/releases/download/v1.2.11/thatonefile_1.2.11_arm64.deb)** | Native Debian/Ubuntu ARM64 package (includes `systemd` user unit) |
+| **[`ThatOneFile-linux-x64-1.2.11.tar.gz`](https://github.com/LunarWerxs/ThatOneFile/releases/download/v1.2.11/ThatOneFile-linux-x64-1.2.11.tar.gz)** | Portable Linux x86_64 tarball |
+| **[`ThatOneFile-linux-arm64-1.2.11.tar.gz`](https://github.com/LunarWerxs/ThatOneFile/releases/download/v1.2.11/ThatOneFile-linux-arm64-1.2.11.tar.gz)** | Portable Linux ARM64 tarball |
 
 <a id="android"></a>
 ### Android (ARM64)
@@ -178,6 +178,16 @@ ThatOneFile.exe --mcp
 </details>
 
 ## What's new
+
+**1.2.11** (January 1, 2027, Windows and Linux)
+
+- **Buying and licence keys work again.**
+- **The launcher puts what you open often on top.**
+- **Updates and uninstalling are more reliable** on Windows.
+
+**1.2.10** (December 30, 2026)
+
+- **More PDF files can be searched,** and clean-up finds more.
 
 **1.2.9** (December 30, 2026)
 
