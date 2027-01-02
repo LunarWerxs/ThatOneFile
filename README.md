@@ -7,6 +7,8 @@ Instant file search for Windows, macOS and Linux. Type part of a name and see th
 **[Download](https://github.com/LunarWerxs/ThatOneFile/releases/latest)** · [Website](https://thatonefile.com/) · [Search in your browser](https://thatonefile.com/search/) · [Pricing](https://thatonefile.com/pricing/) · [FAQ](#faq)
 
 [![Release](https://img.shields.io/github/v/release/LunarWerxs/ThatOneFile?sort=semver&color=2e7df6)](https://github.com/LunarWerxs/ThatOneFile/releases) [![Stars](https://img.shields.io/github/stars/LunarWerxs/ThatOneFile?color=f6b02e)](https://github.com/LunarWerxs/ThatOneFile/stargazers) [![Discord](https://img.shields.io/badge/Discord-join_the_community-5865F2?logo=discord&logoColor=white)](https://discord.gg/PsWpeNUzhk)
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-lunarwerxs-thatonefile-d3709331/badge.svg)](https://www.tensorblock.co/mcp/servers/github-lunarwerxs-thatonefile-d3709331)
+
 
 ## TL;DR
 
